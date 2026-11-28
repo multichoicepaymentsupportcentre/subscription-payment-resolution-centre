@@ -772,7 +772,7 @@ document.querySelectorAll('a[href="#payment-complaint"]').forEach(button => {
   required
 >
 
-<button type="button" id="verify-iuc">
+<button type="button" class="verify-iuc">
   Verify IUC Number
 </button>
 
@@ -821,56 +821,68 @@ document.querySelectorAll('a[href="#payment-complaint"]').forEach(button => {
   </form>
 
 </section>
-    <script>
-document.getElementById("verify-iuc").addEventListener("click", async function () {
-  const form = document.getElementById("subscription-form");
-  const service = form.elements.namedItem("service").value;
-  const account = form.elements.namedItem("iuc_number").value.trim();
-  const result = document.getElementById("verification-result");
-  const button = this;
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-  if (!service || !account) {
-    result.textContent = "Select your decoder and enter your IUC number.";
-    return;
-  }
+  document.querySelectorAll(".verify-iuc").forEach(button => {
 
-  const biller = service.toLowerCase() === "dstv" ? "dstv" :
-                 service.toLowerCase() === "gotv" ? "gotv" : "";
+    button.addEventListener("click", async function () {
 
-  if (!biller) {
-    result.textContent = "Please select DStv or GOtv.";
-    return;
-  }
+      const form = button.closest("form");
 
-  button.disabled = true;
-  result.textContent = "Verifying account...";
+      if (!form) return;
 
-  try {
-    const response = await fetch(
-      `/api/arhms/lookup?biller=${biller}&account=${encodeURIComponent(account)}`
-    );
+      const result = form.querySelector("#verification-result");
+      const service = form.elements.namedItem("service")?.value.toLowerCase();
+      const account = form.elements.namedItem("iuc_number")?.value.trim();
+      const nameField = form.elements.namedItem("full_name");
 
-    const data = await response.json();
+      if (!["dstv", "gotv"].includes(service)) {
+        result.textContent = "Please select DStv or GOtv.";
+        return;
+      }
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Account verification failed.");
-    }
+      if (!account) {
+        result.textContent = "Please enter your IUC number.";
+        return;
+      }
 
-    const customerName = data.data.account_name;
+      button.disabled = true;
+      button.textContent = "Verifying...";
 
-    if (customerName && form.elements.namedItem("full_name")) {
-      form.elements.namedItem("full_name").value = customerName;
-    }
+      try {
+        const response = await fetch("/api/verify-iuc", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            biller: service,
+            account: account
+          })
+        });
 
-    result.textContent = customerName
-      ? "Account verified. Registered name: " + customerName
-      : "Account verified successfully.";
+        const data = await response.json();
 
-  } catch (error) {
-    result.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Verification failed.");
+        }
+
+        nameField.value = data.account_name;
+        result.textContent = "Account verified successfully!";
+
+      } catch (error) {
+        result.textContent = error.message;
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Verify IUC Number";
+      }
+
+    });
+
+  });
+
 });
 </script>
  <script>

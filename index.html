@@ -739,7 +739,7 @@ document.querySelectorAll('a[href="#payment-complaint"]').forEach(button => {
 }
 </style>
 
-<section id="subscription-payment">
+<section id="subscription-payment" style="display: none;">
 
   <div class="sub-header">
     <span class="sub-badge">SUBSCRIPTION SERVICES</span>
@@ -945,7 +945,30 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
-</script>   
+</script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const section = document.getElementById("subscription-payment");
+    const button = document.querySelector('a[href="#subscription-payment"]');
+
+    if (!section || !button) return;
+
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        section.style.display = "block";
+
+        setTimeout(function() {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 100);
+    });
+
+});
+</script>
 </body>
 </html>
 ription-payment" style="max-width:600px;margin:40px auto;padding:25px;background:#fff;border-radius:12px;">

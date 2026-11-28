@@ -594,7 +594,71 @@ Keep your submission reference number for future follow-up.
 </div>
 
 </section>
+    
+<section class="container" id="complaint" style="display:none;">
 
+  <a href="#home" class="back-home">
+    ← Back to Home
+  </a>
+
+  <div class="form-section">
+
+    <h2>Customer Enquiries</h2>
+
+    <p>
+      Send us your questions or request assistance
+      with your services.
+    </p>
+
+    <form id="supportForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Full Name *</label>
+          <input type="text" name="fullname" required>
+        </div>
+
+        <div class="field">
+          <label>Phone Number *</label>
+          <input type="tel" name="phone" required>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email">
+        </div>
+
+        <div class="field">
+          <label>Enquiry Category *</label>
+          <select name="service" required>
+            <option value="">Select Category</option>
+            <option value="General Enquiry">General Enquiry</option>
+            <option value="Subscription Enquiry">Subscription Enquiry</option>
+            <option value="Payment Enquiry">Payment Enquiry</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Your Message *</label>
+          <textarea name="complaint"
+                    rows="5"
+                    placeholder="How can we assist you?"
+                    required></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit Enquiry →
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
 <footer id="home-footer" class="professional-footer">
 
   <div class="footer-content">
@@ -651,17 +715,15 @@ document.getElementById("supportForm").addEventListener("submit", async function
     const button = form.querySelector("button[type='submit']");
 
     button.disabled = true;
-    button.textContent = "Submitting...";
+    button.textContent = "Submitting Enquiry...";
 
-   const data = {
-    full_name: form.elements.namedItem("fullname").value.trim(),
-    phone: form.elements.namedItem("phone").value.trim(),
-    iuc_number: form.elements.namedItem("iuc_number").value.trim(),
-    amount_paid: parseFloat(form.elements.namedItem("amount_paid").value),
-    verification_code: form.elements.namedItem("verification_code").value.trim(),
-    email: form.elements.namedItem("email").value.trim() || null,
-    service: form.elements.namedItem("service").value,
-};
+    const data = {
+        full_name: form.elements.namedItem("fullname").value.trim(),
+        phone: form.elements.namedItem("phone").value.trim(),
+        email: form.elements.namedItem("email").value.trim() || null,
+        service: form.elements.namedItem("service").value,
+        complaint: form.elements.namedItem("complaint").value.trim()
+    };
 
     try {
         const { error } = await supabaseClient
@@ -670,16 +732,16 @@ document.getElementById("supportForm").addEventListener("submit", async function
 
         if (error) throw error;
 
-        alert("Your support enquiry was submitted successfully!");
+        alert("Your enquiry has been submitted successfully!");
         form.reset();
 
     } catch (error) {
-        console.error(error);
-        alert("Submission failed. Please try again.");
+        console.error("Enquiry submission error:", error);
+        alert("Enquiry submission failed. Please try again.");
 
     } finally {
         button.disabled = false;
-        button.textContent = "Submit Support Request →";
+        button.textContent = "Submit Enquiry →";
     }
 });
 document.getElementById("paymentComplaintForm").addEventListener("submit", async function(e) {

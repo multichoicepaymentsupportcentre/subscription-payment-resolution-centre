@@ -969,6 +969,110 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const pageIds = [
+        "home",
+        "services",
+        "subscription-payment",
+        "payment-complaint",
+        "tracking",
+        "complaint"
+    ];
+
+    function showPage(pageId, updateHistory = true) {
+
+        // Hide all page sections
+        pageIds.forEach(id => {
+            const section = document.getElementById(id);
+            if (section) {
+                section.style.display = "none";
+            }
+        });
+
+        // Show homepage and services together
+        if (pageId === "home") {
+
+            document.getElementById("home").style.display = "block";
+            document.getElementById("services").style.display = "block";
+
+        } else {
+
+            const selectedSection = document.getElementById(pageId);
+
+            if (!selectedSection) {
+                document.getElementById("home").style.display = "block";
+                document.getElementById("services").style.display = "block";
+                return;
+            }
+
+            selectedSection.style.display = "block";
+        }
+
+        // Update browser navigation
+        if (updateHistory) {
+            history.pushState(
+                { page: pageId },
+                "",
+                "#" + pageId
+            );
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    // Handle service buttons and navigation links
+    document.addEventListener("click", function(event) {
+
+        const link = event.target.closest('a[href^="#"]');
+
+        if (!link) return;
+
+        const pageId = link.getAttribute("href").substring(1);
+
+        if (!pageIds.includes(pageId)) return;
+
+        if (!document.getElementById(pageId)) return;
+
+        event.preventDefault();
+
+        showPage(pageId);
+    });
+
+    // Open the correct section on page loading
+    const currentPage = window.location.hash.substring(1);
+
+    if (
+        pageIds.includes(currentPage) &&
+        document.getElementById(currentPage)
+    ) {
+        showPage(currentPage, false);
+    } else {
+        showPage("home", false);
+    }
+
+    // Support browser back and forward buttons
+    window.addEventListener("popstate", function() {
+
+        const pageId = window.location.hash.substring(1);
+
+        if (
+            pageIds.includes(pageId) &&
+            document.getElementById(pageId)
+        ) {
+            showPage(pageId, false);
+        } else {
+            showPage("home", false);
+        }
+
+    });
+
+});
+</script>
 </body>
 </html>
 ription-payment" style="max-width:600px;margin:40px auto;padding:25px;background:#fff;border-radius:12px;">

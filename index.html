@@ -873,6 +873,67 @@ document.getElementById("verify-iuc").addEventListener("click", async function (
   }
 });
 </script>
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("subscription-form");
+  const button = document.getElementById("verify-iuc");
+  const result = document.getElementById("verification-result");
+
+  if (!form || !button || !result) return;
+
+  button.addEventListener("click", async function () {
+
+    const service = form.elements.namedItem("service").value.toLowerCase();
+    const account = form.elements.namedItem("iuc_number").value.trim();
+    const nameField = form.elements.namedItem("full_name");
+
+    if (!["dstv", "gotv"].includes(service)) {
+      result.textContent = "Please select DStv or GOtv.";
+      return;
+    }
+
+    if (!account) {
+      result.textContent = "Please enter your IUC number.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Verifying...";
+    result.textContent = "Checking your decoder details...";
+
+    try {
+      const response = await fetch("/api/verify-iuc", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          biller: service,
+          account: account
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Verification failed.");
+      }
+
+      nameField.value = data.account_name;
+      result.textContent = "Account verified successfully!";
+
+    } catch (error) {
+      result.textContent = error.message;
+    }
+
+    button.disabled = false;
+    button.textContent = "Verify IUC Number";
+
+  });
+
+});
+</script>   
 </body>
 </html>
 ription-payment" style="max-width:600px;margin:40px auto;padding:25px;background:#fff;border-radius:12px;">

@@ -567,7 +567,7 @@ Keep your submission reference number for future follow-up.
 
 </section>
 
-<footer class="professional-footer">
+<footer id="home-footer" class="professional-footer">
 
   <div class="footer-content">
 
@@ -1077,7 +1077,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             selectedSection.style.display = "block";
         }
+// Show footer only on homepage
+const footer = document.getElementById("home-footer");
 
+if (footer) {
+    footer.style.display = pageId === "home" ? "block" : "none";
+}
         // Update browser navigation
         if (updateHistory) {
             history.pushState(

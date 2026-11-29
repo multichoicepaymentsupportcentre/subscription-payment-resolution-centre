@@ -1,0 +1,26 @@
+:root {
+  --navy: #071b35;
+  --navy-light: #102b4c;
+  --blue: #0878d1;
+  --blue-light: #e8f4ff;
+  --green: #19a66a;
+  --green-light: #e8f8f0;
+
+  --white: #ffffff;
+  --background: #f4f7fb;
+  --text: #172b45;
+  --muted: #718096;
+  --border: #e1e8f0;
+
+  --success: #168653;
+  --warning: #d99517;
+  --danger: #d94343;
+
+  --radius: 14px;
+  --radius-small: 8px;
+
+  --shadow: 0 8px 28px rgba(7, 27, 53, 0.08);
+  --transition: all 0.25s ease;
+
+  --font-family: Arial, Helvetica, sans-serif;
+}

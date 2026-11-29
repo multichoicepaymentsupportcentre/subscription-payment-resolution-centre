@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Assistance Centre</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">Customer <span>Assistance</span></div>
+
+    <nav class="header-nav">
+      <a href="#services">Services</a>
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#enquiry">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Customer Assistance Centre</h1>
+    <p>
+      Get assistance with subscriptions, payment complaints,
+      account enquiries and service-related issues.
+    </p>
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <h2>How can we help you?</h2>
+      <p>Select the service you need assistance with.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <h3>Subscription Support</h3>
+        <p>Get assistance with DStv and GOtv subscription requests.</p>
+        <a href="#subscriptions">Get Assistance →</a>
+      </article>
+
+      <article class="service-card">
+        <h3>Payment Complaints</h3>
+        <p>Report a payment issue or request payment verification.</p>
+        <a href="#enquiry">Report an Issue →</a>
+      </article>
+
+      <article class="service-card">
+        <h3>Request Tracking</h3>
+        <p>Check the progress of an existing support request.</p>
+        <a href="#tracking">Track Request →</a>
+      </article>
+
+      <article class="service-card">
+        <h3>Customer Enquiries</h3>
+        <p>Get help with general service-related questions.</p>
+        <a href="#enquiry">Send Enquiry →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="subscriptions">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Subscription Assistance</h2>
+      <p>Select your decoder service to continue.</p>
+    </div>
+
+    <div class="decoder-grid">
+
+      <button class="decoder-card" type="button"
+        onclick="selectDecoder('DStv', this)">
+        <h3>DStv</h3>
+        <p>Subscription assistance</p>
+      </button>
+
+      <button class="decoder-card" type="button"
+        onclick="selectDecoder('GOtv', this)">
+        <h3>GOtv</h3>
+        <p>Subscription assistance</p>
+      </button>
+
+    </div>
+
+    <div id="decoder-result" class="form-card" hidden
+      style="margin-top:25px">
+
+      <h3 id="decoder-title">Subscription Packages</h3>
+
+      <p style="margin-top:12px;color:var(--muted)">
+        The verified package catalogue will appear here once
+        the package database is connected.
+      </p>
+
+      <div class="notice notice-warning" style="margin-top:20px">
+        Package prices are not yet connected. We will display
+        verified Ghana package prices before enabling requests.
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="enquiry">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Payment Complaints & Customer Enquiries</h2>
+      <p>Provide your details so the support team can review your enquiry.</p>
+    </div>
+
+    <form class="form-card" id="assistance-form">
+
+      <div class="notice notice-warning">
+        This is a testing preview. Customer submissions are
+        temporarily disabled while the secure testing database
+        is being prepared.
+      </div>
+
+      <div class="form-group">
+        <label for="full_name">Full Name *</label>
+        <input id="full_name" type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input id="phone" type="tel" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email">
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service *</label>
+        <select id="service" required>
+          <option value="">Select service</option>
+          <option value="DStv">DStv</option>
+          <option value="GOtv">GOtv</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="iuc_number">Smartcard / IUC Number</label>
+        <input id="iuc_number" type="text">
+      </div>
+
+      <div class="form-group">
+        <label for="amount_paid">Amount Paid (GHS)</label>
+        <input id="amount_paid" type="number" min="0" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label for="transaction_reference">Transaction Reference</label>
+        <input id="transaction_reference" type="text"
+          placeholder="Enter your payment transaction reference">
+      </div>
+
+      <div class="form-group">
+        <label for="complaint">Describe Your Enquiry *</label>
+        <textarea id="complaint" required></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-full" type="submit" disabled>
+        Submissions Temporarily Disabled
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+<section class="section" id="tracking">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Track Your Request</h2>
+      <p>Request tracking will be activated after the secure tracking system is connected.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="notice notice-warning">
+        Request tracking is currently under development.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Customer Assistance Centre</p>
+    <p>© 2026. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function selectDecoder(decoder, button) {
+  document.querySelectorAll(".decoder-card").forEach(card => {
+    card.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("decoder-title").textContent =
+    decoder + " Subscription Packages";
+
+  document.getElementById("decoder-result").hidden = false;
+}
+</script>
+
+</body>
+</html>

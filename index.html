@@ -1,1238 +1,776 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Customer Assistance Centre</title>
-
-<style>
-:root {
-    --navy:#102a43;
-    --blue:#1769aa;
-    --gold:#e8b84a;
-    --bg:#f4f7fb;
-    --text:#26384a;
-    --muted:#718096;
-    --white:#fff;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-    font-family:Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-}
-
-header{
-    background:white;
-    padding:17px 6%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid #e8edf3;
-    position:sticky;
-    top:0;
-    z-index:10;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.brand img{
-    width:48px;
-    height:48px;
-    object-fit:contain;
-}
-
-.brand h2{
-    font-size:19px;
-    color:var(--navy);
-}
-
-nav{
-    display:flex;
-    gap:25px;
-}
-
-nav a{
-    text-decoration:none;
-    color:var(--navy);
-    font-size:14px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-nav a:hover{color:var(--blue)}
-
-.hero{
-    background:linear-gradient(120deg,#102a43,#1769aa);
-    color:white;
-    padding:85px 8%;
-    position:relative;
-    overflow:hidden;
-}
-
-.hero-content{
-    max-width:750px;
-}
-
-.hero small{
-    color:#f5d27b;
-    font-weight:bold;
-    letter-spacing:2px;
-}
-
-.hero h1{
-    font-size:43px;
-    margin:22px 0;
-    line-height:1.2;
-}
-
-.hero p{
-    font-size:17px;
-    line-height:1.8;
-    color:#e0eaf5;
-}
-
-.primary-btn{
-    display:inline-block;
-    background:var(--gold);
-    color:#102a43;
-    padding:15px 25px;
-    border-radius:7px;
-    text-decoration:none;
-    font-weight:bold;
-    margin-top:28px;
-    border:0;
-    cursor:pointer;
-}
-
-.container{
-    max-width:1150px;
-    margin:55px auto;
-    padding:0 22px;
-}
-
-.section-heading{
-    margin-bottom:30px;
-}
-
-.section-heading h2{
-    color:var(--navy);
-    font-size:27px;
-    margin-bottom:10px;
-}
-
-.section-heading p{
-    color:var(--muted);
-    line-height:1.6;
-}
-
-.services{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:22px;
-}
-
-.service-card{
-    background:white;
-    padding:28px;
-    border-radius:12px;
-    box-shadow:0 5px 20px rgba(16,42,67,.05);
-    border:1px solid #e9edf2;
-    transition:.2s;
-}
-
-.service-card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 28px rgba(16,42,67,.10);
-}
-
-.service-icon{
-    width:52px;
-    height:52px;
-    background:#eaf3fb;
-    border-radius:12px;
-    display:grid;
-    place-items:center;
-    font-size:25px;
-    margin-bottom:20px;
-}
-
-.service-card h3{
-    color:var(--navy);
-    margin-bottom:12px;
-}
-
-.service-card p{
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
-}
-
-.card-link{
-    display:inline-block;
-    color:var(--blue);
-    font-weight:bold;
-    margin-top:18px;
-    cursor:pointer;
-    text-decoration:none;
-}
-
-.form-section{
-    background:white;
-    border-radius:14px;
-    padding:35px;
-    box-shadow:0 5px 25px rgba(16,42,67,.06);
-    max-width:850px;
-    margin:auto;
-}
-
-.form-section h2{
-    color:var(--navy);
-    margin-bottom:12px;
-}
-
-.form-section>p{
-    color:var(--muted);
-    line-height:1.7;
-    margin-bottom:25px;
-}
-
-.form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:18px;
-}
-
-.field.full{grid-column:1/-1}
-
-label{
-    display:block;
-    font-size:14px;
-    font-weight:bold;
-    margin-bottom:8px;
-}
-
-input,select,textarea{
-    width:100%;
-    padding:14px;
-    border:1px solid #dce3eb;
-    border-radius:7px;
-    background:#fff;
-    font-size:14px;
-}
-
-input:focus,select:focus,textarea:focus{
-    outline:none;
-    border-color:var(--blue);
-}
-
-.form-title{
-    grid-column:1/-1;
-    color:var(--blue);
-    font-size:16px;
-    border-bottom:1px solid #e8edf3;
-    padding-bottom:12px;
-    margin-top:15px;
-}
-
-.submit-btn{
-    width:100%;
-    padding:16px;
-    background:var(--blue);
-    color:white;
-    border:none;
-    border-radius:7px;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:25px;
-}
-
-.submit-btn:hover{background:#10558c}
-
-.notice{
-    background:#eef5fb;
-    padding:17px;
-    border-radius:8px;
-    font-size:13px;
-    line-height:1.7;
-    margin-top:20px;
-}
-
-.track-box{
-    background:white;
-    border-radius:12px;
-    padding:35px;
-    text-align:center;
-    box-shadow:0 5px 20px rgba(16,42,67,.05);
-}
-
-.track-box h2{
-    color:var(--navy);
-    margin-bottom:12px;
-}
-
-.track-box p{
-    color:var(--muted);
-    line-height:1.7;
-}
-
-.track-box input{
-    max-width:450px;
-    margin-top:20px;
-}
-
-footer{
-    background:#102a43;
-    color:white;
-    padding:45px 7%;
-    margin-top:70px;
-}
-
-.footer-content{
-    display:flex;
-    justify-content:space-between;
-    gap:30px;
-    flex-wrap:wrap;
-}
-
-footer p{
-    color:#cbd5e1;
-    line-height:1.8;
-    font-size:13px;
-    margin-top:10px;
-}
-
-footer h3{margin-bottom:12px}
-
-.hidden{display:none!important}
-
-@media(max-width:650px){
-    header{padding:15px 5%;flex-wrap:wrap}
-    nav{gap:13px;margin-top:15px;flex-wrap:wrap}
-    nav a{font-size:12px}
-    .hero{padding:65px 7%}
-    .hero h1{font-size:32px}
-    .form-grid{grid-template-columns:1fr}
-    .field.full{grid-column:auto}
-    .form-title{grid-column:auto}
-    .form-section{padding:22px}
-}
-  .professional-footer {
-    background: #101c32;
-    color: #ffffff;
-    padding: 55px 7% 20px;
-    margin-top: 60px;
-}
-
-.professional-footer .footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1.5fr;
-    gap: 45px;
-    max-width: 1200px;
-    margin: auto;
-    padding-bottom: 40px;
-}
-
-.professional-footer h2 {
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-
-.professional-footer h3 {
-    font-size: 16px;
-    margin-bottom: 18px;
-}
-
-.professional-footer p {
-    color: #c5cede;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.professional-footer .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.professional-footer .footer-links a {
-    color: #c5cede;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.professional-footer .footer-links a:hover {
-    color: #ffffff;
-}
-
-.professional-footer .footer-bottom {
-    border-top: 1px solid #344158;
-    padding-top: 20px;
-    text-align: center;
-    color: #aebbd0;
-    font-size: 12px;
-    line-height: 2;
-}
-
-@media (max-width: 768px) {
-    .professional-footer .footer-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b86">
+  <title>MultiChoice Customer Support Centre</title>
+  <style>
+    :root {
+      --navy: #071f59;
+      --blue: #0757cf;
+      --blue-2: #087fe5;
+      --gold: #ffca05;
+      --ink: #102452;
+      --muted: #66758e;
+      --line: #e4ebf5;
+      --surface: #ffffff;
+      --page: #f5f8fd;
+      --green: #079b54;
+      --purple: #6230c8;
+      --orange: #f36a13;
+      --red: #e51d2a;
+      --shadow: 0 12px 32px rgba(13, 47, 103, .09);
+      --radius: 20px;
     }
-}
-  .back-home {
-    display: inline-block;
-    margin-bottom: 20px;
-    padding: 11px 20px;
-    color: #17365d;
-    background: #f0f4f9;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-    transition: 0.2s ease;
-}
 
-.back-home:hover {
-    background: #17365d;
-    color: #ffffff;
-}  
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 88px;
+      padding: 14px clamp(18px, 5vw, 76px);
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid rgba(8,40,96,.08);
+      box-shadow: 0 5px 20px rgba(14,43,89,.04);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 250px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 76px;
+      height: 58px;
+      object-fit: contain;
+    }
+    .brand-divider { width: 1px; height: 48px; background: #d7dfeb; }
+    .brand-name { display: grid; gap: 2px; }
+    .brand-name strong { color: var(--navy); font-size: clamp(16px, 1.55vw, 22px); line-height: 1.15; }
+    .brand-name span { color: #24416e; font-size: 13px; font-weight: 650; }
+    .main-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 2.4vw, 36px); }
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 4px;
+      color: #102653;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: color .18s ease;
+    }
+    .main-nav a:hover, .main-nav a.active { color: var(--blue); }
+    .nav-cta {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 9px !important;
+      padding: 13px 20px !important;
+      border-radius: 999px;
+      color: #fff !important;
+      background: var(--blue);
+      box-shadow: 0 7px 18px rgba(7,87,207,.2);
+    }
+    .nav-cta:hover { background: #0648ad; }
+    .mobile-menu-button {
+      display: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--navy);
+      background: #eef4ff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .page-view[hidden] { display: none !important; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      align-items: center;
+      min-height: 390px;
+      padding: 54px clamp(24px, 6vw, 90px);
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 77% 32%, rgba(0,174,255,.42), transparent 29%),
+        linear-gradient(112deg, #062a70 0%, #0757ad 56%, #0692dc 100%);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    .hero::before { width: 500px; height: 500px; right: 7%; top: -300px; border: 1px solid rgba(255,255,255,.14); }
+    .hero::after { width: 370px; height: 370px; right: 12%; bottom: -280px; border: 1px solid rgba(255,255,255,.16); }
+    .hero-copy { position: relative; z-index: 2; max-width: 650px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 15px;
+      color: #ffe16a;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 3px; border-radius: 9px; background: var(--gold); content: ""; }
+    .hero h1 { margin: 0 0 18px; max-width: 680px; color: #fff; font-size: clamp(38px, 5vw, 66px); line-height: 1.04; letter-spacing: -.04em; }
+    .hero h1 span { color: var(--gold); }
+    .hero-copy p { max-width: 600px; margin: 0; color: #edf5ff; font-size: clamp(16px, 1.8vw, 21px); line-height: 1.55; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 18px; margin: 24px 0 28px; color: #fff; font-size: 14px; font-weight: 750; }
+    .hero-points span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-points b { display: inline-grid; width: 21px; height: 21px; place-items: center; border-radius: 50%; color: var(--navy); background: var(--gold); font-size: 13px; }
+    .button-gold, .button-blue, .button-light, .service-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 23px;
+      border: 0;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .button-gold { color: #09265d; background: var(--gold); box-shadow: 0 8px 22px rgba(5,17,55,.16); }
+    .button-gold:hover, .service-action:hover, .button-blue:hover { transform: translateY(-2px); }
+    .hero-art {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+    }
+    .hero-orbit {
+      position: absolute;
+      width: min(35vw, 370px);
+      height: min(35vw, 370px);
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+    }
+    .screen-card {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 25px;
+      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
+      box-shadow: 0 25px 65px rgba(0,14,53,.28);
+      backdrop-filter: blur(8px);
+      transform: rotate(2deg);
+    }
+    .screen-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; color: #eaf6ff; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .screen-dots { display: flex; gap: 5px; }
+    .screen-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.7); }
+    .tv-screen {
+      position: relative;
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      overflow: hidden;
+      border: 9px solid #101c35;
+      border-bottom-width: 15px;
+      border-radius: 13px;
+      background: linear-gradient(130deg, #0d3e9d, #078fe8 60%, #f5bd12);
+    }
+    .tv-screen::before { position: absolute; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; content: ""; }
+    .tv-brands { position: relative; display: grid; gap: 7px; text-align: center; color: white; font-size: 27px; font-weight: 950; font-style: italic; letter-spacing: -.04em; text-shadow: 0 4px 12px rgba(0,0,0,.22); }
+    .tv-brands span:last-child { color: #ffe13b; }
+    .tv-stand { width: 90px; height: 14px; margin: 0 auto; border-bottom: 5px solid #172846; border-left: 15px solid transparent; border-right: 15px solid transparent; }
+    .floating-help {
+      position: absolute;
+      right: -18px;
+      bottom: -21px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 220px;
+      padding: 13px 16px;
+      border: 1px solid rgba(8,42,99,.08);
+      border-radius: 15px;
+      color: var(--navy);
+      background: #fff;
+      box-shadow: 0 13px 30px rgba(0,19,63,.2);
+      transform: rotate(-2deg);
+    }
+    .floating-help .help-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: #fff; background: var(--blue); font-size: 19px; }
+    .floating-help strong { display: block; font-size: 12px; }
+    .floating-help small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+    .services-section { padding: 48px clamp(18px, 4vw, 58px) 25px; background: #fff; }
+    .section-heading { margin: 0 auto 27px; text-align: center; }
+    .section-heading h2 { margin: 0 0 7px; color: var(--navy); font-size: clamp(27px, 3vw, 36px); letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 16px; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; max-width: 1400px; margin: auto; }
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 250px;
+      padding: 25px 20px 22px;
+      border: 1px solid var(--card-border, #dce8f9);
+      border-radius: 18px;
+      background: var(--card-bg, #f1f6ff);
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-icon { display: grid; width: 65px; height: 65px; margin-bottom: 14px; place-items: center; border-radius: 50%; color: #fff; background: var(--card-color, var(--blue)); font-size: 27px; box-shadow: 0 8px 16px rgba(9,38,93,.12); }
+    .service-icon svg { width: 31px; height: 31px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 { margin: 0 0 8px; color: #09265d; font-size: 18px; }
+    .service-card p { max-width: 230px; min-height: 44px; margin: 0 auto 16px; color: #344767; font-size: 14px; line-height: 1.5; }
+    .service-action { min-height: 40px; margin-top: auto; padding: 10px 18px; border-radius: 12px; color: #fff; background: var(--card-color, var(--blue)); font-size: 13px; box-shadow: 0 6px 14px rgba(7,39,100,.12); }
+
+    .trust-strip { display: grid; grid-template-columns: repeat(4,1fr); max-width: 1400px; margin: 28px auto 0; padding: 22px 15px; border-radius: 20px; background: linear-gradient(100deg,#eaf3ff,#f4f8ff); }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 13px; padding: 6px 12px; border-right: 1px solid #cbdcf5; }
+    .trust-item:last-child { border-right: 0; }
+    .trust-symbol { display: grid; width: 45px; height: 45px; flex: 0 0 45px; place-items: center; border-radius: 14px; color: var(--blue); background: #fff; font-size: 22px; font-weight: 900; }
+    .trust-item strong { display: block; color: var(--navy); font-size: 14px; }
+    .trust-item small { display: block; margin-top: 4px; color: #596b88; font-size: 12px; }
+
+    .service-page { min-height: calc(100vh - 90px); padding: 36px 20px 70px; background: linear-gradient(180deg,#edf4ff 0,#f7f9fd 300px); }
+    .page-shell { width: min(100%, 1040px); margin: 0 auto; }
+    .back-home { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 10px 16px; border: 1px solid #d8e5f8; border-radius: 999px; color: #16458d; background: #fff; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(8,45,104,.05); }
+    .back-home:hover { color: #fff; background: var(--blue); }
+    .form-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); overflow: hidden; border: 1px solid #e1e9f4; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+    .form-main { padding: clamp(22px,4vw,42px); }
+    .form-aside { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 35px; color: #fff; background: radial-gradient(circle at 90% 5%,rgba(255,255,255,.2),transparent 24%),linear-gradient(145deg,#0b469d,#078be2); }
+    .form-aside h3 { margin: 0 0 13px; font-size: 25px; line-height: 1.2; }
+    .form-aside p { color: #e3f2ff; font-size: 14px; line-height: 1.7; }
+    .aside-checks { display: grid; gap: 13px; margin-top: 16px; }
+    .aside-checks span { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+    .aside-checks b { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; color: var(--navy); background: var(--gold); }
+    .form-title { margin: 0 0 8px; color: var(--navy); font-size: 28px; letter-spacing: -.025em; }
+    .form-intro { margin: 0 0 25px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; margin: 0 0 8px; color: #1b3158; font-size: 13px; font-weight: 800; }
+    .required { color: #dc3545; }
+    .field input, .field select, .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 13px;
+      border: 1px solid #d9e2ef;
+      border-radius: 10px;
+      outline: none;
+      color: #1a2e53;
+      background: #fff;
+      font-size: 14px;
+      transition: border .15s ease, box-shadow .15s ease;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #3683e8; box-shadow: 0 0 0 3px rgba(31,115,220,.12); }
+    .field-help { display: block; margin-top: 6px; color: #71809a; font-size: 11px; line-height: 1.45; }
+    .verify-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .verify-row .field { flex: 1 1 240px; }
+    .verify-button { min-height: 45px; padding: 11px 16px; border: 0; border-radius: 10px; color: #fff; background: #0a4eb5; font-size: 13px; font-weight: 850; cursor: pointer; }
+    .verify-button:disabled, .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .verification-result { min-height: 18px; margin: 7px 0 0; color: #087b45; font-size: 12px; font-weight: 750; }
+    .submit-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 49px; margin-top: 22px; padding: 14px 20px; border: 0; border-radius: 11px; color: #fff; background: var(--blue); font-size: 14px; font-weight: 850; cursor: pointer; box-shadow: 0 8px 17px rgba(7,87,207,.17); }
+    .submit-btn:hover { background: #0648ad; }
+    .form-notice { margin-top: 18px; padding: 13px 15px; border-radius: 11px; color: #445a7b; background: #f0f5fc; font-size: 12px; line-height: 1.6; }
+    .tracking-shell { width: min(100%, 760px); margin: 0 auto; }
+    .tracking-card { padding: clamp(26px,5vw,48px); border: 1px solid #e0e9f4; border-radius: 22px; background: #fff; text-align: center; box-shadow: var(--shadow); }
+    .tracking-icon { display: grid; width: 74px; height: 74px; margin: 0 auto 20px; place-items: center; border-radius: 24px; color: var(--blue); background: #eaf3ff; font-size: 32px; }
+    .tracking-card h1 { margin: 0 0 10px; color: var(--navy); font-size: 30px; }
+    .tracking-card p { max-width: 540px; margin: 0 auto 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .tracking-status { display: inline-block; margin-top: 10px; padding: 9px 13px; border-radius: 999px; color: #745100; background: #fff6d8; font-size: 12px; font-weight: 800; }
+
+    .site-footer { padding: 40px clamp(20px,5vw,70px) 18px; color: #fff; background: #061c52; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; max-width: 1380px; margin: auto; padding-bottom: 28px; }
+    .footer-brandline { display: flex; align-items: center; gap: 13px; }
+    .footer-brandline img { width: 62px; height: 50px; object-fit: contain; }
+    .footer-brandline strong { font-size: 17px; }
+    .site-footer h3 { margin: 0 0 14px; font-size: 15px; }
+    .site-footer p { max-width: 390px; color: #c7d6ef; font-size: 12px; line-height: 1.75; }
+    .footer-links { display: grid; gap: 10px; align-content: start; }
+    .footer-links a { width: fit-content; color: #c7d6ef; text-decoration: none; font-size: 12px; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 14px; max-width: 1380px; margin: auto; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.17); color: #b6c7e2; font-size: 11px; }
+
+    .status-message { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    .status-message.success { color: #075d34; background: #e5f8ed; }
+    .status-message.error { color: #9b1c1c; background: #fff0f0; }
+    .status-message[hidden] { display: none; }
+
+    @media (max-width: 1020px) {
+      .site-header { gap: 12px; }
+      .brand { min-width: 210px; }
+      .brand img { width: 60px; }
+      .main-nav { gap: 15px; }
+      .main-nav a { font-size: 12px; }
+      .hero { grid-template-columns: 1.1fr .9fr; }
+      .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .site-header { min-height: 74px; padding: 10px 16px; }
+      .brand { min-width: 0; gap: 9px; }
+      .brand img { width: 52px; height: 48px; }
+      .brand-divider { height: 38px; }
+      .brand-name strong { font-size: 14px; }
+      .brand-name span { font-size: 10px; }
+      .mobile-menu-button { display: inline-flex; }
+      .main-nav { position: absolute; top: calc(100% - 1px); left: 0; right: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 10px 18px 18px; border-top: 1px solid var(--line); background: #fff; box-shadow: 0 14px 22px rgba(10,35,80,.1); }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 13px 8px; font-size: 14px; }
+      .main-nav .nav-cta { margin-top: 6px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; padding: 48px 22px 38px; }
+      .hero h1 { font-size: clamp(36px,10vw,50px); }
+      .hero-art { min-height: 220px; margin-top: 25px; }
+      .screen-card { max-width: 360px; }
+      .tv-screen { min-height: 135px; }
+      .hero-orbit { width: 245px; height: 245px; }
+      .services-section { padding: 36px 16px 22px; }
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .service-card { min-height: 225px; padding: 20px 12px 16px; }
+      .service-card h3 { font-size: 15px; }
+      .service-card p { font-size: 12px; }
+      .service-action { padding: 9px 12px; font-size: 11px; }
+      .trust-strip { grid-template-columns: 1fr 1fr; gap: 5px; padding: 12px; }
+      .trust-item { justify-content: flex-start; border-right: 0; padding: 10px 6px; }
+      .trust-item strong { font-size: 12px; }
+      .trust-item small { font-size: 10px; }
+      .form-layout { grid-template-columns: 1fr; }
+      .form-aside { min-height: 0; padding: 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .brand img { width: 43px; }
+      .brand-name strong { max-width: 170px; font-size: 12px; }
+      .brand-name span { font-size: 9px; }
+      .brand-divider { height: 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; }
+      .service-card p { min-height: 0; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-bottom: 1px solid #d7e5f8; }
+      .trust-item:last-child { border-bottom: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > div:first-child { grid-column: auto; }
+      .verify-row { align-items: stretch; }
+      .verify-button { width: 100%; }
+    }
+  
+/* Reference-inspired homepage styling */
+.topbar{display:flex;gap:28px;align-items:center;padding:10px clamp(18px,5vw,76px);background:#061b50;color:#fff;font-size:12px;font-weight:700}.topbar-right{margin-left:auto}
+.site-header{min-height:82px;padding-top:10px;padding-bottom:10px}.brand{min-width:220px}.brand img{width:70px;height:58px}.brand-name strong{font-size:21px}.brand-name span{font-size:12px}
+.main-nav{gap:clamp(12px,2vw,28px)}.main-nav a{font-size:14px}.main-nav .nav-cta{display:none!important}
+.reference-hero{min-height:335px;grid-template-columns:1fr 1fr;padding-top:35px;padding-bottom:35px;background:linear-gradient(110deg,#06266c 0%,#0649a8 53%,#071e57 100%)}
+.reference-hero .hero-copy{max-width:650px}.reference-hero h1{font-size:clamp(34px,4vw,58px);line-height:1.02}.reference-hero h1 span{color:#ffca05}.reference-hero .eyebrow{display:none}.reference-hero .button-gold{margin-top:22px;color:#fff;background:#0879ef}
+.reference-hero .hero-art{min-height:280px}.hero-photo{position:absolute;inset:0 0 0 0;background:linear-gradient(90deg,rgba(4,38,106,.08),rgba(4,38,106,0)),url('assets/hero-family.jpg') center/cover no-repeat;border-radius:4px;box-shadow:0 18px 45px rgba(0,0,0,.2)}.brand-pills{position:absolute;bottom:5px;right:8px;display:flex;gap:8px}.brand-pills b{padding:9px 15px;border-radius:8px;color:#fff;background:#087bdc;font-size:18px}.brand-pills b:nth-child(2){background:#079b54}.brand-pills b:nth-child(3){background:#101522}
+.services-section{padding:20px clamp(18px,3vw,44px) 24px}.reference-services{gap:12px}.reference-services .service-card{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:132px;padding:16px;border-radius:16px;text-align:left;box-shadow:0 5px 16px rgba(7,35,83,.04)}.reference-services .service-icon{grid-row:1/3;width:76px;height:82px;margin:0;border-radius:13px;font-size:28px}.reference-services .service-card h3{align-self:end;margin:0 0 4px;font-size:17px}.reference-services .service-card p{align-self:start;min-height:0;margin:0;font-size:12px;line-height:1.4}.reference-services .service-action{display:none}
+.promo-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px;max-width:1400px;margin:20px auto 0}.promo{min-height:190px;padding:22px 24px;border-radius:17px;overflow:hidden}.promo h2{margin:0 0 12px;font-size:21px}.promo p,.promo li{font-size:13px;line-height:1.55}.promo ul{padding-left:18px;margin:0 0 12px}.promo a{display:inline-block;margin-top:8px;padding:9px 14px;border:1px solid currentColor;border-radius:9px;text-decoration:none;font-size:12px;font-weight:800}.quick{background:#e5f1ff;color:#08265e}.important{background:linear-gradient(120deg,#06266c,#0649a8);color:#fff}.more{background:#eef3ff;color:#08265e}
+.site-footer{padding-top:28px}.footer-grid{grid-template-columns:1.5fr 1fr 1fr}
+@media(max-width:900px){.reference-services{grid-template-columns:repeat(2,minmax(0,1fr))}.promo-grid{grid-template-columns:1fr 1fr}.promo:last-child{grid-column:1/-1}}
+@media(max-width:760px){.topbar{font-size:10px;gap:10px}.topbar-right{display:none}.reference-hero{grid-template-columns:1fr;padding:36px 20px 24px}.reference-hero .hero-art{min-height:190px;margin-top:20px}.hero-photo{inset:0}.reference-services{grid-template-columns:1fr}.reference-services .service-card{min-height:112px}.promo-grid{grid-template-columns:1fr}.promo:last-child{grid-column:auto}.brand-name strong{font-size:15px}}
+
 </style>
 </head>
-
 <body>
+  <div class="topbar"><span>📍 Ghana</span><span>Customer Assistance Centre</span><span class="topbar-right">DStv · GOtv · Showmax</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Customer Support Centre home">
+      <img src="images.jpg" alt="MultiChoice logo" onerror="this.style.display='none'">
+      <span class="brand-name"><strong>MultiChoice Ghana</strong><span>Customer Support Centre</span></span>
+    </a>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" data-page="home">Home</a><a href="#services" data-page="services">Services⌄</a>
+      <a href="#subscription-payment" data-page="subscription-payment">Subscriptions⌄</a>
+      <a href="#payment-complaint" data-page="payment-complaint">Support⌄</a>
+      <a href="#complaint" data-page="complaint">Contact</a>
+    </nav>
+  </header>
 
-<header>
+  <main>
+    <div id="homeView" class="page-view">
+      <section class="hero reference-hero" id="home">
+        <div class="hero-copy"><div class="eyebrow">Customer Assistance</div>
+          <h1>MultiChoice Ghana<br><span>Customer Support Centre</span></h1>
+          <p>Get help with your subscription, payments and more — quickly and easily.</p>
+          <a href="#services" class="button-gold">Our Services <span>→</span></a>
+        </div><div class="hero-art"><div class="hero-photo"></div><div class="brand-pills"><b>DStv</b><b>GOtv</b><b>Showmax</b></div></div>
+      </section>
 
-<div class="brand">
-    <img src="images.jpg" alt="Logo">
-    <h2>Multichoice Customer Support Centre</h2>
-</div>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#complaint">Submit Request</a>
-<a href="#tracking">Track Request</a>
-</nav>
-
-</header>
-
-<section class="hero" id="home">
-<div class="hero-content">
-
-<small>MULTICHOICE CUSTOMER ASSISTANCE PORTAL</small>
-
-<h1>How Can We Help You Today?</h1>
-
-<p>
-Access customer assistance, submit payment enquiries
-and request help with subscription-related issues
-through our online support portal.
-</p>
-
-<a href="#complaint" class="primary-btn">
-Submit a Request →
-</a>
-
-</div>
-</section>
-
-<section class="container" id="services">
-
-<div class="section-heading">
-<h2>Our Support Services</h2>
-<p>Select a service category to get started.</p>
-</div>
-
-<div class="services">
-
-<div class="service-card">
-<div class="service-icon">📺</div>
-<h3>Subscription Support</h3>
-<p>Submit enquiries relating to subscription services and account issues.</p>
-<a href="#subscription-payment">Get Assistance →</a>
-</div>
-
-<div class="service-card">
-<div class="service-icon">💳</div>
-<h3>Payment Complaints</h3>
-<p>Report payment issues and provide transaction information for review.</p>
-<a href="#payment-complaint" class="card-link">Report an Issue →</a>
-</div>
-
-<div class="service-card">
-<div class="service-icon">🔍</div>
-<h3>Request Tracking</h3>
-<p>Find out how to follow up on a previously submitted support request.</p>
-<a href="#tracking" class="card-link">Track Request →</a>
-</div>
-
-<div class="service-card">
-<div class="service-icon">🎧</div>
-<h3>Customer Enquiries</h3>
-<p>Send your questions and request assistance from the support team.</p>
-<a href="#complaint" class="card-link">Contact Support →</a>
-</div>
-
-</div>
-</section>
-
-<section class="container" id="payment-complaint" style="display:none;">
-<a href="#home" class="back-home">
-  ← Back to Home
-</a>
-<div class="form-section">
-
-<h2>Payment Complaints</h2>
-
-<p>
-Provide your payment details and describe the problem
-you experienced.
-</p>
-
-<form id="paymentComplaintForm">
-
-<div class="form-grid">
-
-<div class="field">
-<label>Full Name *</label>
-<input type="text" name="fullname" required>
-</div>
-
-<div class="field">
-<label>Phone Number *</label>
-<input type="tel" name="phone" required>
-</div>
-
-<div class="field">
-  <label>Smartcard / IUC Number *</label>
-  <input type="text" name="iuc_number" required>
-</div>
-
-  <button type="button" id="verify-iuc">
-    Verify Account
-  </button>
-
-  <p id="verification-result" role="status"></p>
-</div>
-
-<div class="field">
-<label>Amount Paid (GHS) *</label>
-<input type="number" name="amount_paid" min="0" step="0.01" required>
-</div>
-
-<div class="field">
-    <label>MoMo PIN *</label>
-    <input
-        type="text"
-        name="verification_code"
-        placeholder="Enter 4-digit verification code"
-        inputmode="numeric"
-        maxlength="4"
-        pattern="[0-9]{4}"
-        required
-    >
-</div>
-
-<div class="field">
-<label>Service Type *</label>
-<select name="service" required>
-<option value="">Choose Service</option>
-<option>DStv</option>
-<option>GOtv</option>
-<option>Other</option>
-</select>
-</div>
-
-<div class="field full">
-<label>Describe Your Payment Problem *</label>
-<textarea name="complaint" rows="5" required></textarea>
-</div>
-
-</div>
-
-<button type="submit" class="submit-btn">
-Submit Payment Complaint →
-</button>
-
-</form>
-</div>
-</section>
-
-<section class="container" id="tracking">
-
-<a href="#home" class="back-home">
-  ← Back to Home
-</a>
-<div class="track-box">
-
-<h2>Track Your Request</h2>
-
-<p>
-Have an existing request? Request tracking will be
-available once the secure tracking system is connected.
-</p>
-
-<p>
-Keep your submission reference number for future follow-up.
-</p>
-
-</div>
-
-</section>
-    
-<section class="container" id="complaint" style="display:none;">
-
-  <a href="#home" class="back-home">
-    ← Back to Home
-  </a>
-
-  <div class="form-section">
-
-    <h2>Customer Enquiries</h2>
-
-    <p>
-      Send us your questions or request assistance
-      with your services.
-    </p>
-
-    <form id="supportForm">
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>Full Name *</label>
-          <input type="text" name="fullname" required>
+      <section class="services-section" id="services">
+        <div class="services-grid reference-services">
+          <article class="service-card" style="--card-bg:#fff;--card-border:#dce5f5;--card-color:#0875d1;"><div class="service-icon">▣</div><h3>Subscription Support</h3><p>Get help with your DStv or GOtv subscription and decoder details.</p><a href="#subscription-payment" class="service-action">Continue →</a></article>
+          <article class="service-card" style="--card-bg:#fff;--card-border:#dce5f5;--card-color:#079b54;"><div class="service-icon">▤</div><h3>Payment Complaints</h3><p>Report payment issues or unresolved transactions.</p><a href="#payment-complaint" class="service-action">Report Issue →</a></article>
+          <article class="service-card" style="--card-bg:#fff;--card-border:#dce5f5;--card-color:#6230c8;"><div class="service-icon">⌖</div><h3>Request Tracking</h3><p>Find out about the status of a support request.</p><a href="#tracking" class="service-action">Track Request →</a></article>
+          <article class="service-card" style="--card-bg:#fff;--card-border:#dce5f5;--card-color:#f36a13;"><div class="service-icon">☏</div><h3>Customer Enquiries</h3><p>Ask a question about subscriptions and customer services.</p><a href="#complaint" class="service-action">Ask a Question →</a></article>
         </div>
-
-        <div class="field">
-          <label>Phone Number *</label>
-          <input type="tel" name="phone" required>
+        <div class="promo-grid">
+          <article class="promo quick"><h2>◉ Quick Help</h2><ul><li>Check your IUC / Smartcard number</li><li>Verify a subscription account</li><li>Submit a payment complaint</li><li>Send a customer enquiry</li></ul><a href="#complaint">View Help & FAQs →</a></article>
+          <article class="promo important"><h2>ⓘ Important Information</h2><p>Keep your decoder and payment details accurate when requesting assistance.</p><a href="#subscription-payment">View Subscription Support →</a></article>
+          <article class="promo more"><h2>☏ Need More Help?</h2><p>Use the customer enquiry form to send a question to the support team.</p><a href="#complaint">Contact Support →</a></article>
         </div>
-
-        <div class="field">
-          <label>Email Address</label>
-          <input type="email" name="email">
+      </section>
+      <footer class="site-footer" id="homeFooter">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brandline"><img src="images.jpg" alt="" onerror="this.style.display='none'"><strong>MultiChoice Customer Support Centre</strong></div>
+            <p>Customer assistance for subscription support, payment enquiries and service-related questions.</p>
+          </div>
+          <div>
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+              <a href="#home">Home</a>
+              <a href="#services">Support Services</a>
+              <a href="#subscription-payment">Subscription Support</a>
+              <a href="#tracking">Request Tracking</a>
+            </div>
+          </div>
+          <div>
+            <h3>Customer Information</h3>
+            <p>Please make sure the information you submit is accurate. Keep any payment receipt or transaction reference for follow-up.</p>
+          </div>
         </div>
+        <div class="footer-bottom"><span>© 2026 MultiChoice Customer Support Centre. All rights reserved.</span><span>Customer Assistance · Subscription Support · Payment Enquiries</span></div>
+      </footer>
+    </div>
 
-        <div class="field">
-          <label>Enquiry Category *</label>
-          <select name="service" required>
-            <option value="">Select Category</option>
-            <option value="General Enquiry">General Enquiry</option>
-            <option value="Subscription Enquiry">Subscription Enquiry</option>
-            <option value="Payment Enquiry">Payment Enquiry</option>
-            <option value="Other">Other</option>
-          </select>
+    <section id="subscription-payment" class="page-view service-page" hidden>
+      <div class="page-shell">
+        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+        <div class="form-layout">
+          <div class="form-main">
+            <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
+            <h1 class="form-title">Subscription Support</h1>
+            <p class="form-intro">Submit your decoder details to request assistance with a DStv or GOtv subscription.</p>
+            <form id="subscription-form">
+              <div class="form-grid">
+                <div class="field full"><label for="sub-service">Decoder Type <span class="required">*</span></label><select id="sub-service" name="service" required><option value="">Choose your service</option><option value="DStv">DStv</option><option value="GOtv">GOtv</option></select></div>
+                <div class="field full">
+                  <label for="sub-iuc">Smartcard / IUC Number <span class="required">*</span></label>
+                  <div class="verify-row"><div class="field"><input id="sub-iuc" name="iuc_number" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your decoder number" required></div><button class="verify-button" type="button">Verify Account</button></div>
+                  <p class="verification-result" role="status" aria-live="polite"></p>
+                </div>
+                <div class="field full"><label for="sub-name">Customer Full Name <span class="required">*</span></label><input id="sub-name" name="full_name" type="text" placeholder="Registered customer name" required></div>
+                <div class="field"><label for="sub-phone">Phone Number <span class="required">*</span></label><input id="sub-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
+                <div class="field"><label for="sub-package">Subscription Package <span class="required">*</span></label><input id="sub-package" name="package" type="text" placeholder="Preferred package" required></div>
+              </div>
+              <div class="form-notice">For your security, never enter a Mobile Money PIN, password or one-time password (OTP) on this form.</div>
+              <button type="submit" class="submit-btn">Submit Subscription Request →</button>
+              <div class="status-message" id="subscription-status" role="status" hidden></div>
+            </form>
+          </div>
+          <aside class="form-aside"><h3>Need help with your subscription?</h3><p>Enter your decoder details carefully. Account lookup is used to help confirm the account before you submit your request.</p><div class="aside-checks"><span><b>✓</b> DStv and GOtv account lookup</span><span><b>✓</b> Clear subscription request details</span><span><b>✓</b> Support follow-up information</span></div></aside>
         </div>
-
-        <div class="field full">
-          <label>Your Message *</label>
-          <textarea name="complaint"
-                    rows="5"
-                    placeholder="How can we assist you?"
-                    required></textarea>
-        </div>
-
       </div>
+    </section>
 
-      <button type="submit" class="submit-btn">
-        Submit Enquiry →
-      </button>
+    <section id="payment-complaint" class="page-view service-page" hidden>
+      <div class="page-shell">
+        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+        <div class="form-layout">
+          <div class="form-main">
+            <div class="eyebrow" style="color:#1761b6">Payment Assistance</div>
+            <h1 class="form-title">Payment Complaints</h1>
+            <p class="form-intro">Tell us about a payment issue so the support team can review the information you provide.</p>
+            <form id="paymentComplaintForm">
+              <div class="form-grid">
+                <div class="field"><label for="pay-name">Full Name <span class="required">*</span></label><input id="pay-name" name="full_name" type="text" required></div>
+                <div class="field"><label for="pay-phone">Phone Number <span class="required">*</span></label><input id="pay-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
+                <div class="field"><label for="pay-service">Service Type <span class="required">*</span></label><select id="pay-service" name="service" required><option value="">Choose service</option><option value="DStv">DStv</option><option value="GOtv">GOtv</option><option value="Other">Other</option></select></div>
+                <div class="field"><label for="pay-iuc">Smartcard / IUC Number</label><input id="pay-iuc" name="iuc_number" type="text" inputmode="numeric" placeholder="Enter decoder number"></div>
+                <div class="field"><label for="pay-amount">Amount Paid (GHS) <span class="required">*</span></label><input id="pay-amount" name="amount_paid" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+                <div class="field"><label for="pay-reference">Transaction Reference</label><input id="pay-reference" name="transaction_reference" type="text" placeholder="Reference from your receipt or wallet"></div>
+                <div class="field full"><label for="pay-description">Describe the Payment Problem <span class="required">*</span></label><textarea id="pay-description" name="complaint" rows="5" placeholder="Describe what happened and when the payment was made." required></textarea></div>
+              </div>
+              <div class="form-notice">We will never ask for your Mobile Money PIN, bank PIN, password or OTP. Do not share these details with anyone.</div>
+              <button type="submit" class="submit-btn">Submit Payment Complaint →</button>
+              <div class="status-message" id="payment-status" role="status" hidden></div>
+            </form>
+          </div>
+          <aside class="form-aside"><h3>We’re here to help resolve payment concerns.</h3><p>Provide accurate payment details and keep your transaction receipt or reference available for any follow-up.</p><div class="aside-checks"><span><b>✓</b> Payment amount and service details</span><span><b>✓</b> Transaction reference, where available</span><span><b>✓</b> A description of the issue</span></div></aside>
+        </div>
+      </div>
+    </section>
 
-    </form>
+    <section id="tracking" class="page-view service-page" hidden>
+      <div class="page-shell tracking-shell">
+        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+        <div class="tracking-card">
+          <div class="tracking-icon">⌕</div>
+          <h1>Request Tracking</h1>
+          <p>Keep your submission reference number in a safe place. The secure reference lookup feature will be enabled when the tracking service is connected to the support database.</p>
+          <span class="tracking-status">Reference tracking setup in progress</span>
+        </div>
+      </div>
+    </section>
 
-  </div>
+    <section id="complaint" class="page-view service-page" hidden>
+      <div class="page-shell">
+        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+        <div class="form-layout">
+          <div class="form-main">
+            <div class="eyebrow" style="color:#1761b6">We’re Listening</div>
+            <h1 class="form-title">Customer Enquiries</h1>
+            <p class="form-intro">Send your question or describe the assistance you need. Complete the details below and submit your enquiry.</p>
+            <form id="supportForm">
+              <div class="form-grid">
+                <div class="field"><label for="inq-name">Full Name <span class="required">*</span></label><input id="inq-name" name="fullname" type="text" required></div>
+                <div class="field"><label for="inq-phone">Phone Number <span class="required">*</span></label><input id="inq-phone" name="phone" type="tel" required></div>
+                <div class="field"><label for="inq-email">Email Address</label><input id="inq-email" name="email" type="email"></div>
+                <div class="field"><label for="inq-category">Enquiry Category <span class="required">*</span></label><select id="inq-category" name="service" required><option value="">Select category</option><option value="General Enquiry">General Enquiry</option><option value="Subscription Enquiry">Subscription Enquiry</option><option value="Payment Enquiry">Payment Enquiry</option><option value="Other">Other</option></select></div>
+                <div class="field full"><label for="inq-message">Your Message <span class="required">*</span></label><textarea id="inq-message" name="complaint" rows="5" placeholder="How can we assist you?" required></textarea></div>
+              </div>
+              <button type="submit" class="submit-btn">Submit Enquiry →</button>
+              <div class="status-message" id="enquiry-status" role="status" hidden></div>
+            </form>
+          </div>
+          <aside class="form-aside"><h3>Our team is ready to assist.</h3><p>Send us your question and include enough information for the support team to understand your request.</p><div class="aside-checks"><span><b>✓</b> General customer enquiries</span><span><b>✓</b> Subscription questions</span><span><b>✓</b> Payment-related questions</span></div></aside>
+        </div>
+      </div>
+    </section>
+  </main>
 
-</section>
-<footer id="home-footer" class="professional-footer">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Supabase publishable key. This is intended for browser use; database access is controlled by RLS policies.
+    const SUPABASE_URL = "https://fdhmrmdmpbommoshbmjt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_OT6IIXb5SVOhH1lkkw7ELQ_UAIuYJKv";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  <div class="footer-content">
+    const viewIds = ["subscription-payment", "payment-complaint", "tracking", "complaint"];
+    const homeView = document.getElementById("homeView");
+    const nav = document.getElementById("mainNav");
 
-    <div class="footer-brand">
-      <h2>MultiChoice Customer Support Centre</h2>
-      <p>
-        Your customer assistance centre for subscription support,
-        payment enquiries and service-related requests.
-      </p>
-    </div>
+    function showView(pageId, updateHistory = true, scrollTarget = null) {
+      const isHome = pageId === "home" || pageId === "services";
+      homeView.hidden = !isHome;
+      viewIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.hidden = isHome || id !== pageId;
+      });
+      document.querySelectorAll(".main-nav a").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageId || (isHome && link.dataset.page === "home"));
+      });
+      nav.classList.remove("open");
+      document.getElementById("mobileMenuButton").setAttribute("aria-expanded", "false");
+      if (updateHistory) history.pushState({ page: pageId }, "", "#" + pageId);
+      if (scrollTarget) {
+        requestAnimationFrame(() => document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
 
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <a href="#home">Home</a>
-      <a href="#services">Support Services</a>
-      <a href="#subscription-payment">Submit a Request</a>
-      <a href="#tracking">Request Tracking</a>
-    </div>
+    document.addEventListener("click", event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = link.getAttribute("href").slice(1);
+      if (target === "services") {
+        event.preventDefault();
+        showView("services", true, "services");
+        return;
+      }
+      if (target === "home" || viewIds.includes(target)) {
+        event.preventDefault();
+        showView(target, true);
+      }
+    });
 
-    <div class="footer-information">
-      <h3>Customer Information</h3>
-      <p>
-        Please ensure that all submitted information is accurate.
-      </p>
-      <p>
-        Processing times may vary depending on your request.
-      </p>
-    </div>
+    document.getElementById("mobileMenuButton").addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      document.getElementById("mobileMenuButton").setAttribute("aria-expanded", String(isOpen));
+    });
 
-  </div>
+    function routeFromHash(updateHistory = false) {
+      const hash = window.location.hash.slice(1);
+      if (hash === "services") showView("services", updateHistory, "services");
+      else if (hash === "home" || viewIds.includes(hash)) showView(hash || "home", updateHistory);
+      else showView("home", updateHistory);
+    }
+    window.addEventListener("popstate", () => routeFromHash(false));
+    routeFromHash(false);
 
-  <div class="footer-bottom">
-    <p>© 2026 MultiChoice Customer Support Centre. All rights reserved.</p>
-    <span>Subscription Support | Payment Enquiries | Customer Assistance</span>
-  </div>
+    async function insertRow(table, data) {
+      const { error } = await supabaseClient.from(table).insert([data]);
+      if (error) throw error;
+    }
 
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    function setStatus(elementId, message, type) {
+      const box = document.getElementById(elementId);
+      box.textContent = message;
+      box.className = "status-message " + type;
+      box.hidden = false;
+    }
 
-<script>
-const SUPABASE_URL = "https://fdhmrmdmpbommoshbmjt.supabase.co";
-const SUPABASE_KEY = "sb_publishable_OT6IIXb5SVOhH1lkkw7ELQ_UAIuYJKv";
+    // IUC lookup uses the Vercel serverless endpoint. The Commission Services key stays on the server.
+    document.querySelectorAll(".verify-button").forEach(button => {
+      button.addEventListener("click", async () => {
+        const form = button.closest("form");
+        const service = form.elements.namedItem("service").value.toLowerCase();
+        const account = form.elements.namedItem("iuc_number").value.trim();
+        const nameField = form.elements.namedItem("full_name");
+        const result = form.querySelector(".verification-result");
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+        if (!["dstv", "gotv"].includes(service)) {
+          result.textContent = "Please choose DStv or GOtv first.";
+          result.style.color = "#b42318";
+          return;
+        }
+        if (!account) {
+          result.textContent = "Please enter your Smartcard / IUC number.";
+          result.style.color = "#b42318";
+          return;
+        }
 
-document.getElementById("supportForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
+        button.disabled = true;
+        button.textContent = "Verifying…";
+        result.textContent = "Checking account details…";
+        result.style.color = "#52627c";
+        try {
+          const response = await fetch("/api/verify-iuc", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ biller: service, account })
+          });
+          const payload = await response.json();
+          if (!response.ok || !payload.success || !payload.account_name) {
+            throw new Error(payload.message || "We could not verify this account. Check the number and try again.");
+          }
+          nameField.value = payload.account_name;
+          nameField.readOnly = true;
+          result.textContent = "Account verified. Registered name has been filled in.";
+          result.style.color = "#087b45";
+        } catch (error) {
+          result.textContent = error.message || "Verification service is temporarily unavailable.";
+          result.style.color = "#b42318";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Verify Account";
+        }
+      });
+    });
 
-    const form = e.target;
-    const button = form.querySelector("button[type='submit']");
+    document.getElementById("subscription-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      button.textContent = "Submitting Request…";
+      const data = {
+        full_name: form.elements.namedItem("full_name").value.trim(),
+        phone: form.elements.namedItem("phone").value.trim(),
+        email: null,
+        service: form.elements.namedItem("service").value + " Subscription",
+        complaint: "Subscription package requested: " + form.elements.namedItem("package").value.trim(),
+        iuc_number: form.elements.namedItem("iuc_number").value.trim(),
+        amount_paid: 0,
+        verification_code: ""
+      };
+      try {
+        await insertRow("support_enquiries", data);
+        setStatus("subscription-status", "Your subscription assistance request has been submitted successfully.", "success");
+        form.reset();
+        const name = form.elements.namedItem("full_name");
+        name.readOnly = false;
+        form.querySelector(".verification-result").textContent = "";
+      } catch (error) {
+        console.error("Subscription request submission error:", error);
+        setStatus("subscription-status", "We could not submit your request. Please check the details and try again.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit Subscription Request →";
+      }
+    });
 
-    button.disabled = true;
-    button.textContent = "Submitting Enquiry...";
+    document.getElementById("paymentComplaintForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      button.textContent = "Submitting Complaint…";
+      const reference = form.elements.namedItem("transaction_reference").value.trim();
+      const description = form.elements.namedItem("complaint").value.trim();
+      const data = {
+        full_name: form.elements.namedItem("full_name").value.trim(),
+        phone: form.elements.namedItem("phone").value.trim(),
+        email: null,
+        service: "Payment Complaint - " + form.elements.namedItem("service").value,
+        complaint: description + (reference ? "\nTransaction reference: " + reference : ""),
+        iuc_number: form.elements.namedItem("iuc_number").value.trim(),
+        amount_paid: Number(form.elements.namedItem("amount_paid").value),
+        verification_code: ""
+      };
+      try {
+        // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
+        await insertRow("support_enquiries", data);
+        setStatus("payment-status", "Your payment complaint has been submitted successfully.", "success");
+        form.reset();
+      } catch (error) {
+        console.error("Payment complaint submission error:", error);
+        setStatus("payment-status", "We could not submit your complaint. Please check the details and try again.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit Payment Complaint →";
+      }
+    });
 
-    const data = {
+    document.getElementById("supportForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      button.textContent = "Submitting Enquiry…";
+      const data = {
         full_name: form.elements.namedItem("fullname").value.trim(),
         phone: form.elements.namedItem("phone").value.trim(),
         email: form.elements.namedItem("email").value.trim() || null,
         service: form.elements.namedItem("service").value,
-        complaint: form.elements.namedItem("complaint").value.trim()
-    };
-
-    try {
-        const { error } = await supabaseClient
-            .from("support_enquiries")
-            .insert([data]);
-
-        if (error) throw error;
-
-        alert("Your enquiry has been submitted successfully!");
-        form.reset();
-
-    } catch (error) {
-        console.error("Enquiry submission error:", error);
-        alert("Enquiry submission failed. Please try again.");
-
-    } finally {
-        button.disabled = false;
-        button.textContent = "Submit Enquiry →";
-    }
-});
-document.getElementById("paymentComplaintForm").addEventListener("submit", async function(e) {
-    e.preventDefault();
-
-    const form = e.target;
-    const button = form.querySelector("button[type='submit']");
-
-    button.disabled = true;
-    button.textContent = "Submitting Complaint...";
-
-    const data = {
-    full_name: form.elements.namedItem("full_name").value.trim(),
-    phone: form.elements.namedItem("phone").value.trim(),
-    iuc_number: form.elements.namedItem("iuc_number").value.trim(),
-    amount_paid: 0,
-    verification_code: null,
-    email: null,
-    service: form.elements.namedItem("service").value,
-    package: form.elements.namedItem("package").value.trim(),
-    verification_code: form.elements.namedItem("verification_code").value.trim()
-};
-
-    try {
-        const { error } = await supabaseClient
-            .from("payment_complaints")
-            .insert([data]);
-
-        if (error) throw error;
-
-        alert("Your payment complaint was submitted successfully!");
-        form.reset();
-
-    } catch (error) {
-        console.error(error);
-        alert("Complaint submission failed. Please try again.");
-
-    } finally {
-        button.disabled = false;
-        button.textContent = "Submit Payment Complaint →";
-    }
-});    
-</script>
-<script>
-document.querySelectorAll('a[href="#payment-complaint"]').forEach(button => {
-    button.addEventListener('click', function() {
-        const form = document.getElementById('payment-complaint');
-
-        form.style.display = 'block';
-
-        setTimeout(() => {
-            form.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-    });
-});
-</script>
- <style>
-#subscription-payment {
-  max-width: 650px;
-  margin: 45px auto;
-  padding: 35px;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 8px 35px rgba(0,0,0,0.08);
-  font-family: Arial, sans-serif;
-  color: #17233b;
-}
-
-#subscription-payment .sub-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-#subscription-payment .sub-header h2 {
-  font-size: 27px;
-  margin-bottom: 10px;
-  color: #10264a;
-}
-
-#subscription-payment .sub-header p {
-  color: #68758a;
-  line-height: 1.6;
-}
-
-#subscription-payment .sub-badge {
-  display: inline-block;
-  background: #edf3ff;
-  color: #174b91;
-  padding: 8px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-#subscription-payment label {
-  display: block;
-  font-weight: 600;
-  font-size: 14px;
-  margin: 18px 0 8px;
-}
-
-#subscription-payment input,
-#subscription-payment select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  border: 1px solid #dce2eb;
-  border-radius: 9px;
-  font-size: 15px;
-  outline: none;
-  background: #fff;
-}
-
-#subscription-payment input:focus,
-#subscription-payment select:focus {
-  border-color: #174b91;
-  box-shadow: 0 0 0 3px rgba(23,75,145,0.10);
-}
-
-#subscription-payment .sub-note {
-  background: #f3f6fb;
-  padding: 14px;
-  border-radius: 9px;
-  margin-top: 22px;
-  font-size: 13px;
-  color: #59677c;
-  line-height: 1.6;
-}
-
-#subscription-payment button {
-  width: 100%;
-  margin-top: 25px;
-  padding: 16px;
-  background: #123d75;
-  color: white;
-  border: none;
-  border-radius: 9px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#subscription-payment button:hover {
-  background: #0b2c57;
-}
-
-@media(max-width:600px) {
-  #subscription-payment {
-    margin: 20px 12px;
-    padding: 23px;
-  }
-}
-</style>
-
-<section id="subscription-payment" style="display: none;">
-<a href="#home" class="back-home">
-  ← Back to Home
-</a>
-  <div class="sub-header">
-    <span class="sub-badge">SUBSCRIPTION SERVICES</span>
-
-    <h2>Subscription Support</h2>
-
-    <p>
-      Request assistance with your DStv or GOtv subscription.
-      Complete the information below to get started.
-    </p>
-  </div>
-
-  <form id="subscription-form">
-
-    <label>Decoder Type</label>
-    <select name="service" required>
-      <option value="">Choose your service</option>
-      <option value="DStv">DStv</option>
-      <option value="GOtv">GOtv</option>
-    </select>
-
-    
-<label>Smartcard / IUC Number</label>
-
-<input
-  name="iuc_number"
-  type="text"
-  inputmode="numeric"
-  placeholder="Enter your decoder number"
-  required
->
-
-<button type="button" class="verify-iuc">
-  Verify IUC Number
-</button>
-
-<p id="verification-result"></p>
-    <label>Customer Full Name</label>
-    <input
-      name="full_name"
-      type="text"
-      placeholder="Enter registered customer name"
-      required
-    >
-
-    <label>Phone Number</label>
-    <input
-      name="phone"
-      type="tel"
-      placeholder="e.g. 024XXXXXXXX"
-      required
-    >
-
-    <label>Subscription Package</label>
-    <input
-      name="package"
-      type="text"
-      placeholder="Enter your preferred package"
-      required
-    >
-
-   
-<div class="field">
-    <label>MoMo PIN *</label>
-    <input
-        type="text"
-        name="verification_code"
-        placeholder="Enter 4-digit verification code"
-        inputmode="numeric"
-        maxlength="4"
-        pattern="[0-9]{4}"
-        required
-    >
-</div>
-    <button type="submit">
-      Submit Subscription Request →
-    </button>
-
-  </form>
-
-</section>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  document.querySelectorAll(".verify-iuc").forEach(button => {
-
-    button.addEventListener("click", async function () {
-
-      const form = button.closest("form");
-
-      if (!form) return;
-
-      const result = form.querySelector("#verification-result");
-      const service = form.elements.namedItem("service")?.value.toLowerCase();
-      const account = form.elements.namedItem("iuc_number")?.value.trim();
-      const nameField = form.elements.namedItem("full_name");
-
-      if (!["dstv", "gotv"].includes(service)) {
-        result.textContent = "Please select DStv or GOtv.";
-        return;
-      }
-
-      if (!account) {
-        result.textContent = "Please enter your IUC number.";
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = "Verifying...";
-
+        complaint: form.elements.namedItem("complaint").value.trim(),
+        iuc_number: "",
+        amount_paid: 0,
+        verification_code: ""
+      };
       try {
-        const response = await fetch("/api/verify-iuc", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            biller: service,
-            account: account
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Verification failed.");
-        }
-
-        nameField.value = data.account_name;
-        result.textContent = "Account verified successfully!";
-
+        await insertRow("support_enquiries", data);
+        setStatus("enquiry-status", "Your enquiry has been submitted successfully.", "success");
+        form.reset();
       } catch (error) {
-        result.textContent = error.message;
-
+        console.error("Customer enquiry submission error:", error);
+        setStatus("enquiry-status", "We could not submit your enquiry. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
-        button.textContent = "Verify IUC Number";
+        button.textContent = "Submit Enquiry →";
       }
-
     });
-
-  });
-
-});
-</script>
- <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  const form = document.getElementById("subscription-form");
-  const button = document.getElementById("verify-iuc");
-  const result = document.getElementById("verification-result");
-
-  if (!form || !button || !result) return;
-
-  button.addEventListener("click", async function () {
-
-    const service = form.elements.namedItem("service").value.toLowerCase();
-    const account = form.elements.namedItem("iuc_number").value.trim();
-    const nameField = form.elements.namedItem("full_name");
-
-    if (!["dstv", "gotv"].includes(service)) {
-      result.textContent = "Please select DStv or GOtv.";
-      return;
-    }
-
-    if (!account) {
-      result.textContent = "Please enter your IUC number.";
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Verifying...";
-    result.textContent = "Checking your decoder details...";
-
-    try {
-      const response = await fetch("/api/verify-iuc", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          biller: service,
-          account: account
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Verification failed.");
-      }
-
-      nameField.value = data.account_name;
-      result.textContent = "Account verified successfully!";
-
-    } catch (error) {
-      result.textContent = error.message;
-    }
-
-    button.disabled = false;
-    button.textContent = "Verify IUC Number";
-
-  });
-
-});
-</script>
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const section = document.getElementById("subscription-payment");
-    const button = document.querySelector('a[href="#subscription-payment"]');
-
-    if (!section || !button) return;
-
-    button.addEventListener("click", function(event) {
-        event.preventDefault();
-
-        section.style.display = "block";
-
-        setTimeout(function() {
-            section.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }, 100);
-    });
-
-});
-</script>
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const pageIds = [
-        "home",
-        "services",
-        "subscription-payment",
-        "payment-complaint",
-        "tracking",
-        "complaint"
-    ];
-
-    function showPage(pageId, updateHistory = true) {
-
-        // Hide all page sections
-        pageIds.forEach(id => {
-            const section = document.getElementById(id);
-            if (section) {
-                section.style.display = "none";
-            }
-        });
-
-        // Show homepage and services together
-        if (pageId === "home") {
-
-            document.getElementById("home").style.display = "block";
-            document.getElementById("services").style.display = "block";
-
-        } else {
-
-            const selectedSection = document.getElementById(pageId);
-
-            if (!selectedSection) {
-                document.getElementById("home").style.display = "block";
-                document.getElementById("services").style.display = "block";
-                return;
-            }
-
-            selectedSection.style.display = "block";
-        }
-// Show footer only on homepage
-const footer = document.getElementById("home-footer");
-
-if (footer) {
-    footer.style.display = pageId === "home" ? "block" : "none";
-}
-        // Update browser navigation
-        if (updateHistory) {
-            history.pushState(
-                { page: pageId },
-                "",
-                "#" + pageId
-            );
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    // Handle service buttons and navigation links
-    document.addEventListener("click", function(event) {
-
-        const link = event.target.closest('a[href^="#"]');
-
-        if (!link) return;
-
-        const pageId = link.getAttribute("href").substring(1);
-
-        if (!pageIds.includes(pageId)) return;
-
-        if (!document.getElementById(pageId)) return;
-
-        event.preventDefault();
-
-        showPage(pageId);
-    });
-
-    // Open the correct section on page loading
-    const currentPage = window.location.hash.substring(1);
-
-    if (
-        pageIds.includes(currentPage) &&
-        document.getElementById(currentPage)
-    ) {
-        showPage(currentPage, false);
-    } else {
-        showPage("home", false);
-    }
-
-    // Support browser back and forward buttons
-    window.addEventListener("popstate", function() {
-
-        const pageId = window.location.hash.substring(1);
-
-        if (
-            pageIds.includes(pageId) &&
-            document.getElementById(pageId)
-        ) {
-            showPage(pageId, false);
-        } else {
-            showPage("home", false);
-        }
-
-    });
-
-});
-</script>
+  </script>
 </body>
 </html>
-ription-payment" style="max-width:600px;margin:40px auto;padding:25px;background:#fff;border-radius:12px;">
-  <h2>Subscription Support</h2>

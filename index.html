@@ -397,7 +397,98 @@
 .site-footer{padding-top:28px}.footer-grid{grid-template-columns:1.5fr 1fr 1fr}
 @media(max-width:900px){.reference-services{grid-template-columns:repeat(2,minmax(0,1fr))}.promo-grid{grid-template-columns:1fr 1fr}.promo:last-child{grid-column:1/-1}}
 @media(max-width:760px){.topbar{font-size:10px;gap:10px}.topbar-right{display:none}.reference-hero{grid-template-columns:1fr;padding:36px 20px 24px}.reference-hero .hero-art{min-height:190px;margin-top:20px}.hero-photo{inset:0}.reference-services{grid-template-columns:1fr}.reference-services .service-card{min-height:112px}.promo-grid{grid-template-columns:1fr}.promo:last-child{grid-column:auto}.brand-name strong{font-size:15px}}
+/* MY ACCOUNT DASHBOARD */
+.account-dashboard {
+  margin-top: 30px;
+  padding: 26px;
+  background: #f4f7fc;
+  border: 1px solid #e2eaf5;
+  border-radius: 20px;
+}
 
+.account-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.account-dashboard-header h2 {
+  margin: 7px 0 0;
+  color: #071f59;
+  font-size: 23px;
+}
+
+.account-badge {
+  background: #fff3dc;
+  color: #946200;
+  padding: 8px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.account-card {
+  background: #fff;
+  padding: 21px;
+  border: 1px solid #e4eaf3;
+  border-radius: 15px;
+  min-height: 105px;
+  box-shadow: 0 5px 18px rgba(7, 31, 89, .04);
+}
+
+.account-card span {
+  display: block;
+  color: #65738a;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.account-card strong {
+  display: block;
+  color: #071f59;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.account-card small {
+  display: block;
+  margin-top: 7px;
+  color: #7b8799;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #073b86, #0874df);
+  border: none;
+}
+
+.balance-card span,
+.balance-card strong,
+.balance-card small {
+  color: #fff;
+}
+
+.balance-card strong {
+  font-size: 29px;
+}
+
+@media (max-width: 600px) {
+  .account-dashboard {
+    padding: 17px;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -584,6 +675,48 @@
             Subscription balance and expiry information are not currently available here.
           </div>
         </form>
+        <div class="account-dashboard" id="account-dashboard" hidden>
+  <div class="account-dashboard-header">
+    <div>
+      <span class="eyebrow">ACCOUNT OVERVIEW</span>
+      <h2>My Account Details</h2>
+    </div>
+    <span class="account-badge" id="account-verification-status">Not verified</span>
+  </div>
+
+  <div class="account-grid">
+    <div class="account-card">
+      <span>Registered Customer</span>
+      <strong id="dashboard-account-name">—</strong>
+    </div>
+
+    <div class="account-card">
+      <span>Smartcard / IUC Number</span>
+      <strong id="dashboard-iuc">—</strong>
+    </div>
+
+    <div class="account-card balance-card">
+      <span>Outstanding Balance</span>
+      <strong id="dashboard-balance">Awaiting API</strong>
+      <small>Ghana Cedis (GHS)</small>
+    </div>
+
+    <div class="account-card">
+      <span>Subscription Package</span>
+      <strong id="dashboard-package">Not available yet</strong>
+    </div>
+
+    <div class="account-card">
+      <span>Subscription Status</span>
+      <strong id="dashboard-subscription-status">Awaiting account data</strong>
+    </div>
+
+    <div class="account-card">
+      <span>Account Expiry</span>
+      <strong id="dashboard-expiry">Not available yet</strong>
+    </div>
+  </div>
+</div>
       </div>
     </div>
   </div>
@@ -722,6 +855,23 @@
           }
           nameField.value = payload.account_name;
           nameField.readOnly = true;
+          if (form.id === "account-lookup-form") {
+  document.getElementById("account-dashboard").hidden = false;
+
+  document.getElementById("dashboard-account-name").textContent =
+    payload.account_name;
+
+  document.getElementById("dashboard-iuc").textContent = account;
+
+  document.getElementById("account-verification-status").textContent =
+    "Account Verified";
+  
+  document.getElementById("account-verification-status").style.background =
+    "#dcfce7";
+
+  document.getElementById("account-verification-status").style.color =
+    "#087b45";
+}
           result.textContent = "Account verified. Registered name has been filled in.";
           result.style.color = "#087b45";
         } catch (error) {

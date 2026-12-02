@@ -855,22 +855,38 @@
           }
           nameField.value = payload.account_name;
           nameField.readOnly = true;
-          if (form.id === "account-lookup-form") {
+         if (form.id === "account-lookup-form") {
   document.getElementById("account-dashboard").hidden = false;
 
   document.getElementById("dashboard-account-name").textContent =
-    payload.account_name;
+    payload.account_name || "Not available";
 
-  document.getElementById("dashboard-iuc").textContent = account;
+  document.getElementById("dashboard-iuc").textContent =
+    payload.account_number || account;
 
-  document.getElementById("account-verification-status").textContent =
-    "Account Verified";
-  
-  document.getElementById("account-verification-status").style.background =
-    "#dcfce7";
+  document.getElementById("dashboard-balance").textContent =
+    payload.amount_due == null
+      ? "Not reported"
+      : Number.isFinite(Number(payload.amount_due))
+        ? new Intl.NumberFormat("en-GH", {
+            style: "currency",
+            currency: "GHS"
+          }).format(Number(payload.amount_due))
+        : "Not available";
 
-  document.getElementById("account-verification-status").style.color =
-    "#087b45";
+  document.getElementById("dashboard-package").textContent =
+    payload.bouquet || "Not reported";
+
+  document.getElementById("dashboard-subscription-status").textContent =
+    "Not provided by ARHMS";
+
+  document.getElementById("dashboard-expiry").textContent =
+    "Not provided by ARHMS";
+
+  const badge = document.getElementById("account-verification-status");
+  badge.textContent = "Account Verified";
+  badge.style.background = "#dcfce7";
+  badge.style.color = "#087b45";
 }
           result.textContent = "Account verified. Registered name has been filled in.";
           result.style.color = "#087b45";

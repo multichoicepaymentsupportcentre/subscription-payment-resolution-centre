@@ -43,7 +43,10 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      account_name: result.data.account_name
+      account_name: result.data.account_name,
+      account_number: result.data.account_number || account,
+      amount_due: result.data.amount_due ?? null,
+      bouquet: result.data.bouquet ?? null
     });
 
   } catch (error) {

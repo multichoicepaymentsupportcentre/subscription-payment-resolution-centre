@@ -958,15 +958,21 @@
       button.disabled = true;
       button.textContent = "Submitting Request…";
       const data = {
-        full_name: form.elements.namedItem("full_name").value.trim(),
-        phone: form.elements.namedItem("phone").value.trim(),
-        email: null,
-        service: form.elements.namedItem("service").value + " Subscription",
-        complaint: "Subscription package requested: " + form.elements.namedItem("package").value.trim(),
-        iuc_number: form.elements.namedItem("iuc_number").value.trim(),
-        amount_paid: 0,
-        verification_code: ""
-      };
+  full_name: form.elements.namedItem("full_name").value.trim(),
+  phone: form.elements.namedItem("phone").value.trim(),
+  email: null,
+  service: form.elements.namedItem("service").value + " Subscription",
+  complaint: "Subscription package requested: " + form.elements.namedItem("package").value.trim(),
+  iuc_number: form.elements.namedItem("iuc_number").value.trim(),
+  amount_paid: 0,
+  verification_code: "",
+  arhms_reference: null,
+  payment_method: null,
+  transaction_reference: null,
+  payment_status: "pending",
+  payment_verified_at: null,
+  verified_by: null
+};
       try {
         await insertRow("support_enquiries", data);
         setStatus("subscription-status", "Your subscription assistance request has been submitted successfully.", "success");

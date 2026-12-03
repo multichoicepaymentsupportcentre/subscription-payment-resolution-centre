@@ -1135,54 +1135,61 @@ document.addEventListener("DOMContentLoaded", function () {
         "complaint"
     ];
 
-    function showPage(pageId, updateHistory = true) {
+function showPage(pageId, updateHistory = true) {
 
-        // Hide all page sections
-        pageIds.forEach(id => {
+    // Hide all page sections
+    pageIds.forEach(id => {
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.hidden = true;
+            section.style.display = "none";
+        }
+    });
+
+    // Show selected page
+    if (pageId === "home") {
+
+        ["home", "services"].forEach(id => {
             const section = document.getElementById(id);
+
             if (section) {
-                section.style.display = "none";
+                section.hidden = false;
+                section.style.display = "block";
             }
         });
 
-        // Show homepage and services together
-        if (pageId === "home") {
+    } else {
 
-            document.getElementById("home").style.display = "block";
-            document.getElementById("services").style.display = "block";
+        const selectedSection = document.getElementById(pageId);
 
-        } else {
+        if (!selectedSection) return;
 
-            const selectedSection = document.getElementById(pageId);
-
-            if (!selectedSection) {
-                document.getElementById("home").style.display = "block";
-                document.getElementById("services").style.display = "block";
-                return;
-            }
-
-            selectedSection.style.display = "block";
-        }
-// Show footer only on homepage
-const footer = document.getElementById("home-footer");
-
-if (footer) {
-    footer.style.display = pageId === "home" ? "block" : "none";
-}
-        // Update browser navigation
-        if (updateHistory) {
-            history.pushState(
-                { page: pageId },
-                "",
-                "#" + pageId
-            );
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        selectedSection.hidden = false;
+        selectedSection.style.display = "block";
     }
+
+    // Show footer only on homepage
+    const footer = document.getElementById("home-footer");
+
+    if (footer) {
+        footer.style.display = pageId === "home" ? "block" : "none";
+    }
+
+    // Update browser navigation
+    if (updateHistory) {
+        history.pushState(
+            { page: pageId },
+            "",
+            "#" + pageId
+        );
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
 
     // Handle service buttons and navigation links
     document.addEventListener("click", function(event) {

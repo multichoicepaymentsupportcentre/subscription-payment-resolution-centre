@@ -622,7 +622,28 @@
                 <div class="field"><label for="pay-service">Service Type <span class="required">*</span></label><select id="pay-service" name="service" required><option value="">Choose service</option><option value="DStv">DStv</option><option value="GOtv">GOtv</option><option value="Other">Other</option></select></div>
                 <div class="field"><label for="pay-iuc">Smartcard / IUC Number</label><input id="pay-iuc" name="iuc_number" type="text" inputmode="numeric" placeholder="Enter decoder number"></div>
                 <div class="field"><label for="pay-amount">Amount Paid (GHS) <span class="required">*</span></label><input id="pay-amount" name="amount_paid" type="number" min="0" step="0.01" placeholder="0.00" required></div>
-                <div class="field"><label for="pay-reference">Transaction Reference</label><input id="pay-reference" name="transaction_reference" type="text" placeholder="Reference from your receipt or wallet"></div>
+                <div class="field">
+  <label for="pay-method">Payment Method <span class="required">*</span></label>
+  <select id="pay-method" name="payment_method" required>
+    <option value="">Select payment method</option>
+    <option value="ARHMS">ARHMS</option>
+    <option value="MTN MoMo">MTN MoMo</option>
+    <option value="Telecel Cash">Telecel Cash</option>
+    <option value="AT Money">AT Money</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+    <option value="Other">Other authorised channel</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="pay-reference">Transaction Reference</label>
+  <input
+    id="pay-reference"
+    name="transaction_reference"
+    type="text"
+    placeholder="Reference from your receipt or wallet"
+  >
+</div>
                 <div class="field full"><label for="pay-description">Describe the Payment Problem <span class="required">*</span></label><textarea id="pay-description" name="complaint" rows="5" placeholder="Describe what happened and when the payment was made." required></textarea></div>
               </div>
               <div class="form-notice">We will never ask for your Mobile Money PIN, bank PIN, password or OTP. Do not share these details with anyone.</div>
@@ -1023,16 +1044,29 @@ transaction_reference:
       button.textContent = "Submitting Complaint…";
       const reference = form.elements.namedItem("transaction_reference").value.trim();
       const description = form.elements.namedItem("complaint").value.trim();
-      const data = {
-        full_name: form.elements.namedItem("full_name").value.trim(),
-        phone: form.elements.namedItem("phone").value.trim(),
-        email: null,
-        service: "Payment Complaint - " + form.elements.namedItem("service").value,
-        complaint: description + (reference ? "\nTransaction reference: " + reference : ""),
-        iuc_number: form.elements.namedItem("iuc_number").value.trim(),
-        amount_paid: Number(form.elements.namedItem("amount_paid").value),
-        verification_code: ""
-      };
+     const paymentMethod = form.elements.namedItem("payment_method").value;
+const transactionReference = form.elements.namedItem("transaction_reference").value.trim();
+
+const data = {
+  full_name: form.elements.namedItem("full_name").value.trim(),
+  phone: form.elements.namedItem("phone").value.trim(),
+  email: null,
+  service: "Payment Complaint - " + form.elements.namedItem("service").value,
+  complaint: description + (transactionReference
+    ? "\nTransaction reference: " + transactionReference
+    : ""),
+  iuc_number: form.elements.namedItem("iuc_number").value.trim(),
+  amount_paid: Number(form.elements.namedItem("amount_paid").value),
+  verification_code: "",
+  arhms_reference: paymentMethod === "ARHMS"
+    ? transactionReference || null
+    : null,
+  payment_method: paymentMethod,
+  transaction_reference: transactionReference || null,
+  payment_status: "pending",
+  payment_verified_at: null,
+  verified_by: null
+};
       try {
         // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
         await insertRow("support_enquiries", data);

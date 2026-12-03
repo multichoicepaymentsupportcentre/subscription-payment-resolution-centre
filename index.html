@@ -6,24 +6,31 @@
   <meta name="theme-color" content="#073b86">
   <title>MultiChoice Customer Support Centre</title>
   <style>
-    :root {
-      --navy: #071f59;
-      --blue: #0757cf;
-      --blue-2: #087fe5;
-      --gold: #ffca05;
-      --ink: #102452;
-      --muted: #66758e;
-      --line: #e4ebf5;
-      --surface: #ffffff;
-      --page: #f5f8fd;
-      --green: #079b54;
-      --purple: #6230c8;
-      --orange: #f36a13;
-      --red: #e51d2a;
-      --shadow: 0 12px 32px rgba(13, 47, 103, .09);
-      --radius: 20px;
-    }
+:root {
+  /* DStv brand blues */
+  --navy: #003B5C;
+  --blue: #008AC5;
+  --blue-2: #009FDF;
+  --blue-light: #5BC2E7;
 
+  /* GOtv-inspired accents */
+  --gold: #FFC600;
+  --green: #009639;
+  --red: #E4002B;
+  --orange: #DE7C00;
+
+  /* Website foundation */
+  --ink: #102B3F;
+  --muted: #66758E;
+  --line: #E0EAF0;
+  --surface: #FFFFFF;
+  --page: #F4F9FC;
+
+  /* Supporting colours */
+  --purple: #6230C8;
+  --shadow: 0 12px 32px rgba(0, 59, 92, .10);
+  --radius: 16px;
+}
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -752,12 +759,19 @@
   display: inline-block;
   width: fit-content;
   padding: 6px 9px;
-  background: #0757cf;
+  background: var(--blue);
   color: white !important;
   text-decoration: none;
   font-weight: 700;
   font-size: 9px;
   border-radius: 15px;
+  border: 1px solid var(--blue);
+  transition: 0.2s ease;
+}
+
+.service-action:hover {
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .service-action:hover {

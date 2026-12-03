@@ -575,8 +575,28 @@
                 </div>
                 <div class="field full"><label for="sub-name">Customer Full Name <span class="required">*</span></label><input id="sub-name" name="full_name" type="text" placeholder="Registered customer name" required></div>
                 <div class="field"><label for="sub-phone">Phone Number <span class="required">*</span></label><input id="sub-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
-                <div class="field"><label for="sub-package">Subscription Package <span class="required">*</span></label><input id="sub-package" name="package" type="text" placeholder="Preferred package" required></div>
-              </div>
+              <div class="field">
+  <label for="sub-package">Subscription Package <span class="required">*</span></label>
+  <input id="sub-package" name="package" type="text" placeholder="Preferred package" required>
+</div>
+
+<div class="field">
+  <label for="payment-method">Payment Method <span class="required">*</span></label>
+  <select id="payment-method" name="payment_method" required>
+    <option value="">Select payment method</option>
+    <option value="ARHMS">ARHMS</option>
+    <option value="MTN MoMo">MTN MoMo</option>
+    <option value="Telecel Cash">Telecel Cash</option>
+    <option value="AT Money">AT Money</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+    <option value="Other">Other authorised channel</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="transaction-reference">Transaction Reference</label>
+  <input id="transaction-reference" name="transaction_reference" type="text" placeholder="Enter transaction reference if available">
+</div>
               <div class="form-notice">For your security, never enter a Mobile Money PIN, password or one-time password (OTP) on this form.</div>
               <button type="submit" class="submit-btn">Submit Subscription Request →</button>
               <div class="status-message" id="subscription-status" role="status" hidden></div>
@@ -966,9 +986,15 @@
   iuc_number: form.elements.namedItem("iuc_number").value.trim(),
   amount_paid: 0,
   verification_code: "",
-  arhms_reference: null,
-  payment_method: null,
-  transaction_reference: null,
+  arhms_reference:
+  form.elements.namedItem("payment_method").value === "ARHMS"
+    ? form.elements.namedItem("transaction_reference").value.trim() || null
+    : null,
+
+payment_method: form.elements.namedItem("payment_method").value,
+
+transaction_reference:
+  form.elements.namedItem("transaction_reference").value.trim() || null,
   payment_status: "pending",
   payment_verified_at: null,
   verified_by: null

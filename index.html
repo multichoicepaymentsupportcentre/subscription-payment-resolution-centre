@@ -615,17 +615,68 @@
       </div>
     </section>
 
-    <section id="tracking" class="page-view service-page" hidden>
-      <div class="page-shell tracking-shell">
-        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
-        <div class="tracking-card">
-          <div class="tracking-icon">⌕</div>
-          <h1>Request Tracking</h1>
-          <p>Keep your submission reference number in a safe place. The secure reference lookup feature will be enabled when the tracking service is connected to the support database.</p>
-          <span class="tracking-status">Reference tracking setup in progress</span>
-        </div>
+  <section id="tracking" class="page-view service-page" hidden>
+  <div class="page-shell tracking-shell">
+    <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+
+    <div class="tracking-card">
+      <div class="tracking-icon">⌕</div>
+
+      <h1>Track Your Payment</h1>
+
+      <p>
+        Enter your ARHMS payment reference below to check
+        the latest status of your transaction.
+      </p>
+
+      <form id="payment-tracking-form">
+
+        <label for="tracking-reference">
+          Payment Reference Number
+        </label>
+
+        <input
+          type="text"
+          id="tracking-reference"
+          placeholder="e.g. UTIL-DSTV-3f9a2b1c4d5e6f70"
+          required
+        >
+
+        <button type="submit" id="track-payment-btn">
+          Check Payment Status
+        </button>
+
+      </form>
+
+      <div id="tracking-result" hidden>
+        <h3>Payment Information</h3>
+
+        <p><strong>Reference:</strong>
+          <span id="track-ref"></span>
+        </p>
+
+        <p><strong>Status:</strong>
+          <span id="track-status"></span>
+        </p>
+
+        <p><strong>Service:</strong>
+          <span id="track-service">Not provided</span>
+        </p>
+
+        <p><strong>Amount:</strong>
+          <span id="track-amount">Not provided</span>
+        </p>
       </div>
-    </section>
+
+      <p id="tracking-message" role="status"></p>
+
+      <span class="tracking-status">
+        Secure Payment Tracking
+      </span>
+
+    </div>
+  </div>
+</section>
     
 <section id="my-account" class="page-view service-page" hidden>
   <div class="page-shell">

@@ -489,6 +489,35 @@
     grid-template-columns: 1fr;
   }
 }
+ /* FINAL SERVICE CARD LAYOUT OVERRIDE */
+
+.services-grid.visual-service-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.service-card.visual-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  min-height: 115px !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+.service-card.visual-card > img {
+  width: 75px !important;
+  min-width: 75px !important;
+  height: 115px !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 600px) {
+  .services-grid.visual-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}   
 </style>
 </head>
 <body>

@@ -1043,6 +1043,74 @@
         button.textContent = "Submit Enquiry →";
       }
     });
+    // ARHMS PAYMENT TRACKING
+document.getElementById("payment-tracking-form")
+  ?.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const input = document.getElementById("tracking-reference");
+    const button = document.getElementById("track-payment-btn");
+    const result = document.getElementById("tracking-result");
+    const message = document.getElementById("tracking-message");
+
+    const reference = input.value.trim();
+
+    result.hidden = true;
+    message.textContent = "";
+
+    if (!/^UTIL-[A-Za-z0-9-]{8,100}$/.test(reference)) {
+      message.textContent = "Enter a valid ARHMS payment reference.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Checking payment...";
+
+    try {
+      const response = await fetch("/api/arhms/status", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ reference })
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok || !payload.success) {
+        throw new Error(
+          payload.error?.message ||
+          payload.error ||
+          "Unable to retrieve payment status."
+        );
+      }
+
+      const payment = payload.data || {};
+
+      document.getElementById("track-ref").textContent =
+        reference;
+
+      document.getElementById("track-status").textContent =
+        payment.status || "Status not provided";
+
+      document.getElementById("track-service").textContent =
+        payment.biller || "Not provided";
+
+      document.getElementById("track-amount").textContent =
+        payment.amount != null
+          ? "GHS " + payment.amount
+          : "Not provided";
+
+      result.hidden = false;
+
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "Check Payment Status";
+    }
+  });
   </script>
 </body>
 </html>

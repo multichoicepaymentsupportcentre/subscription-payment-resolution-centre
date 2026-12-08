@@ -685,6 +685,74 @@ button {
 .service-card.visual-card:nth-child(4n+4) {
   background: #e8efff !important;
 }
+ /* SUBSCRIPTION SUPPORT SELECTION */
+
+#subscription-service-selection,
+#subscription-category-selection {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.decoder-choice-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.decoder-choice {
+  min-height: 110px;
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dstv-choice {
+  background: #0757cf;
+}
+
+.gotv-choice {
+  background: #e32636;
+}
+
+.subscription-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.subscription-category {
+  min-height: 75px;
+  padding: 12px;
+  border: 1px solid #dce5f2;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0757cf;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#subscription-service-selection[hidden],
+#subscription-category-selection[hidden],
+#subscription-form[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .decoder-choice {
+    min-height: 95px;
+    font-size: 22px;
+  }
+
+  .subscription-category-grid {
+    grid-template-columns: 1fr;
+  }
+}   
 </style>
 </head>
 <body>
@@ -852,7 +920,62 @@ button {
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
             <h1 class="form-title">Subscription Support</h1>
             <p class="form-intro">Submit your decoder details to request assistance with a DStv or GOtv subscription.</p>
-            <form id="subscription-form">
+            <div id="subscription-service-selection" class="subscription-service-selection">
+
+  <h2>Choose Your Decoder</h2>
+  <p>Select your television service to continue.</p>
+
+  <div class="decoder-choice-buttons">
+    <button type="button" class="decoder-choice dstv-choice"
+      data-service="DStv">
+      DStv
+    </button>
+
+    <button type="button" class="decoder-choice gotv-choice"
+      data-service="GOtv">
+      GOtv
+    </button>
+  </div>
+
+</div>
+
+<div id="subscription-category-selection" hidden>
+
+  <h2>What do you need help with?</h2>
+  <p>Select the type of assistance you require.</p>
+
+  <div class="subscription-category-grid">
+
+    <button type="button" class="subscription-category" data-category="Verify My Account">
+      Verify My Account
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Pay Subscription">
+      Pay Subscription
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Subscription Enquiry">
+      Subscription Enquiry
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Payment Assistance">
+      Payment Assistance
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Reconnection Assistance">
+      Reconnection Assistance
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Other Subscription Issues">
+      Other Subscription Issues
+    </button>
+
+  </div>
+</div>
+           <form id="subscription-form" hidden>
+              <input type="hidden" id="selected-subscription-service" name="selected_service">
+
+<input type="hidden" id="selected-subscription-category" name="support_category">
               <div class="form-grid">
                 <div class="field full"><label for="sub-service">Decoder Type <span class="required">*</span></label><select id="sub-service" name="service" required><option value="">Choose your service</option><option value="DStv">DStv</option><option value="GOtv">GOtv</option></select></div>
                 <div class="field full">
@@ -1587,5 +1710,46 @@ document.getElementById("payment-tracking-form")
     }
   });
   </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const serviceScreen = document.getElementById("subscription-service-selection");
+  const categoryScreen = document.getElementById("subscription-category-selection");
+  const subscriptionForm = document.getElementById("subscription-form");
+
+  const selectedService = document.getElementById("selected-subscription-service");
+  const selectedCategory = document.getElementById("selected-subscription-category");
+
+  // DStv and GOtv selection
+  document.querySelectorAll(".decoder-choice").forEach(button => {
+    button.addEventListener("click", function () {
+
+      selectedService.value = this.dataset.service;
+
+      serviceScreen.hidden = true;
+      categoryScreen.hidden = false;
+
+    });
+  });
+
+  // Assistance category selection
+  document.querySelectorAll(".subscription-category").forEach(button => {
+    button.addEventListener("click", function () {
+
+      selectedCategory.value = this.dataset.category;
+
+      categoryScreen.hidden = true;
+      subscriptionForm.hidden = false;
+
+      subscriptionForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    });
+  });
+
+});
+</script>
 </body>
 </html>

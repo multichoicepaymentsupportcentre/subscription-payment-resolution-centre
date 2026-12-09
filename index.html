@@ -857,7 +857,110 @@ button {
     grid-template-columns: 1fr;
   }
 }
-   
+/* SUBSCRIPTION SUPPORT - PREMIUM OPTION CARDS */
+
+#subscription-category-selection {
+  width: 100%;
+  max-width: 760px;
+  margin: 30px auto;
+}
+
+#subscription-category-selection h2 {
+  text-align: center;
+  color: #123d75;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+#subscription-category-selection > p {
+  text-align: center;
+  color: #68778a;
+  margin-bottom: 28px;
+}
+
+#subscription-category-selection .subscription-category-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#subscription-category-selection .subscription-category {
+  width: 100%;
+  min-height: 105px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e3eaf3;
+  border-left: 5px solid #1761b6;
+  border-radius: 17px;
+  box-shadow: 0 7px 22px rgba(20, 55, 100, 0.08);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#subscription-category-selection .subscription-category:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(20, 55, 100, 0.14);
+  border-color: #1761b6;
+}
+
+#subscription-category-selection .category-icon {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf5ff;
+  color: #1761b6;
+  border-radius: 14px;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+#subscription-category-selection .category-text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+#subscription-category-selection .category-text strong {
+  color: #173d70;
+  font-size: 17px;
+}
+
+#subscription-category-selection .category-text small {
+  color: #718096;
+  font-size: 13px;
+}
+
+#subscription-category-selection .category-arrow {
+  color: #1761b6;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  #subscription-category-selection .subscription-category {
+    min-height: 90px;
+    padding: 15px;
+    gap: 13px;
+  }
+
+  #subscription-category-selection .category-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  #subscription-category-selection .category-text strong {
+    font-size: 15px;
+  }
+}   
 </style>
 </head>
 <body>
@@ -1055,28 +1158,43 @@ button {
 
   <div class="subscription-category-grid">
 
-    <button type="button" class="subscription-category" data-category="Verify My Account">
-      Verify My Account
+    <button type="button" class="subscription-category"
+      data-category="Pay Subscription">
+
+      <span class="category-icon">💳</span>
+
+      <span class="category-text">
+        <strong>Pay Subscription</strong>
+        <small>Make a subscription payment</small>
+      </span>
+
+      <span class="category-arrow">→</span>
     </button>
 
-    <button type="button" class="subscription-category" data-category="Pay Subscription">
-      Pay Subscription
+    <button type="button" class="subscription-category"
+      data-category="Verify My Account">
+
+      <span class="category-icon">✓</span>
+
+      <span class="category-text">
+        <strong>Verify My Account</strong>
+        <small>Check your decoder account details</small>
+      </span>
+
+      <span class="category-arrow">→</span>
     </button>
 
-    <button type="button" class="subscription-category" data-category="Subscription Enquiry">
-      Subscription Enquiry
-    </button>
+    <button type="button" class="subscription-category"
+      data-category="Other Issues">
 
-    <button type="button" class="subscription-category" data-category="Payment Assistance">
-      Payment Assistance
-    </button>
+      <span class="category-icon">🎧</span>
 
-    <button type="button" class="subscription-category" data-category="Reconnection Assistance">
-      Reconnection Assistance
-    </button>
+      <span class="category-text">
+        <strong>Other Issues</strong>
+        <small>Get help with other subscription issues</small>
+      </span>
 
-    <button type="button" class="subscription-category" data-category="Other Subscription Issues">
-      Other Subscription Issues
+      <span class="category-arrow">→</span>
     </button>
 
   </div>

@@ -1289,7 +1289,26 @@ button {
 
 <input type="hidden" id="selected-subscription-category" name="support_category">
               <div class="form-grid">
-                <div class="field full"><label for="sub-service">Decoder Type <span class="required">*</span></label><select id="sub-service" name="service" required><option value="">Choose your service</option><option value="DStv">DStv</option><option value="GOtv">GOtv</option></select></div>
+              <div class="field full">
+  <label for="sub-service-display">
+    Decoder Type <span class="required">*</span>
+  </label>
+
+  <input
+    type="text"
+    id="sub-service-display"
+    value=""
+    placeholder="Automatically selected"
+    readonly
+  >
+
+  <input
+    type="hidden"
+    id="sub-service"
+    name="service"
+    required
+  >
+</div>
                 <div class="field full">
                   <label for="sub-iuc">Smartcard / IUC Number <span class="required">*</span></label>
                   <div class="verify-row"><div class="field"><input id="sub-iuc" name="iuc_number" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your decoder number" required></div><button class="verify-button" type="button">Verify Account</button></div>
@@ -1917,6 +1936,10 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
       selectedService.value = this.dataset.service;
+      document.getElementById("sub-service").value = selectedService.value;
+
+document.getElementById("sub-service-display").value =
+  selectedService.value;
 paymentDescription.textContent =
   "Renew your " + selectedService.value + " subscription securely.";
       serviceScreen.hidden = true;

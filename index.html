@@ -857,110 +857,173 @@ button {
     grid-template-columns: 1fr;
   }
 }
-/* SUBSCRIPTION SUPPORT - PREMIUM OPTION CARDS */
+/* PREMIUM CUSTOMER SUPPORT DESIGN */
 
 #subscription-category-selection {
+  max-width: 780px;
   width: 100%;
-  max-width: 760px;
-  margin: 30px auto;
+  margin: 35px auto;
+  padding: 10px;
 }
 
-#subscription-category-selection h2 {
+#subscription-category-selection .support-heading {
   text-align: center;
-  color: #123d75;
-  font-size: 26px;
-  margin-bottom: 10px;
+  margin-bottom: 32px;
 }
 
-#subscription-category-selection > p {
-  text-align: center;
-  color: #68778a;
-  margin-bottom: 28px;
+#subscription-category-selection .support-eyebrow {
+  display: inline-block;
+  color: #1761b6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
+
+#subscription-category-selection .support-heading h2 {
+  color: #102f59;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+#subscription-category-selection .support-heading p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
 }
 
 #subscription-category-selection .subscription-category-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
 #subscription-category-selection .subscription-category {
   width: 100%;
-  min-height: 105px;
-  padding: 20px 24px;
+  min-height: 118px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
+  padding: 22px 25px;
   text-align: left;
-  background: #ffffff;
-  border: 1px solid #e3eaf3;
-  border-left: 5px solid #1761b6;
-  border-radius: 17px;
-  box-shadow: 0 7px 22px rgba(20, 55, 100, 0.08);
+  background: linear-gradient(110deg, #ffffff, #f9fbff);
+  border: 1px solid #e7edf5;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(16, 47, 89, 0.07);
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
 
 #subscription-category-selection .subscription-category:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(20, 55, 100, 0.14);
-  border-color: #1761b6;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(16, 47, 89, 0.13);
 }
 
 #subscription-category-selection .category-icon {
-  width: 54px;
-  height: 54px;
-  min-width: 54px;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #edf5ff;
+  border-radius: 19px;
+}
+
+#subscription-category-selection .category-icon svg {
+  width: 31px;
+  height: 31px;
+}
+
+#subscription-category-selection .payment-icon {
+  background: #eaf2ff;
   color: #1761b6;
-  border-radius: 14px;
-  font-size: 27px;
-  font-weight: 800;
+}
+
+#subscription-category-selection .verify-icon {
+  background: #e9f8f1;
+  color: #15966a;
+}
+
+#subscription-category-selection .support-icon {
+  background: #fff1ed;
+  color: #e35b43;
 }
 
 #subscription-category-selection .category-text {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  flex: 1;
+  gap: 8px;
 }
 
 #subscription-category-selection .category-text strong {
-  color: #173d70;
-  font-size: 17px;
+  color: #122f55;
+  font-size: 18px;
+  font-weight: 750;
 }
 
 #subscription-category-selection .category-text small {
-  color: #718096;
+  color: #78879a;
   font-size: 13px;
+  line-height: 1.5;
 }
 
 #subscription-category-selection .category-arrow {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #1761b6;
-  font-size: 27px;
-  font-weight: bold;
+  background: #edf4ff;
+  border-radius: 50%;
+  font-size: 23px;
+  transition: .25s ease;
+}
+
+#subscription-category-selection .subscription-category:hover .category-arrow {
+  background: #1761b6;
+  color: #ffffff;
 }
 
 @media (max-width: 600px) {
+  #subscription-category-selection {
+    padding: 5px;
+  }
+
+  #subscription-category-selection .support-heading h2 {
+    font-size: 24px;
+  }
+
   #subscription-category-selection .subscription-category {
-    min-height: 90px;
-    padding: 15px;
-    gap: 13px;
+    min-height: 100px;
+    padding: 16px;
+    gap: 14px;
+    border-radius: 16px;
   }
 
   #subscription-category-selection .category-icon {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 15px;
+  }
+
+  #subscription-category-selection .category-icon svg {
+    width: 26px;
+    height: 26px;
   }
 
   #subscription-category-selection .category-text strong {
     font-size: 15px;
   }
-}   
+
+  #subscription-category-selection .category-text small {
+    font-size: 12px;
+  }
+} 
 </style>
 </head>
 <body>
@@ -1153,19 +1216,28 @@ button {
 
 <div id="subscription-category-selection" hidden>
 
-  <h2>What do you need help with?</h2>
-  <p>Select the type of assistance you require.</p>
+  <div class="support-heading">
+    <span class="support-eyebrow">CUSTOMER SUPPORT</span>
+    <h2>How can we assist you?</h2>
+    <p>Choose a service below to continue.</p>
+  </div>
 
   <div class="subscription-category-grid">
 
     <button type="button" class="subscription-category"
       data-category="Pay Subscription">
 
-      <span class="category-icon">💳</span>
+      <span class="category-icon payment-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="M2.5 10h19M6 15h3"/>
+        </svg>
+      </span>
 
       <span class="category-text">
         <strong>Pay Subscription</strong>
-        <small>Make a subscription payment</small>
+        <small>Renew your DStv or GOtv subscription securely.</small>
       </span>
 
       <span class="category-arrow">→</span>
@@ -1174,11 +1246,17 @@ button {
     <button type="button" class="subscription-category"
       data-category="Verify My Account">
 
-      <span class="category-icon">✓</span>
+      <span class="category-icon verify-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.8 20 6v5.5c0 5-3.4 8.2-8 9.7-4.6-1.5-8-4.7-8-9.7V6l8-3.2Z"/>
+          <path d="m8.5 12 2.3 2.3 4.7-4.8"/>
+        </svg>
+      </span>
 
       <span class="category-text">
         <strong>Verify My Account</strong>
-        <small>Check your decoder account details</small>
+        <small>Check your decoder and account information.</small>
       </span>
 
       <span class="category-arrow">→</span>
@@ -1187,11 +1265,18 @@ button {
     <button type="button" class="subscription-category"
       data-category="Other Issues">
 
-      <span class="category-icon">🎧</span>
+      <span class="category-icon support-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 13v-2a9 9 0 0 1 18 0v2"/>
+          <path d="M3 13h3v6H5a2 2 0 0 1-2-2v-4Zm18 0h-3v6h1a2 2 0 0 0 2-2v-4Z"/>
+          <path d="M18 19c-1 1.5-2.8 2-5 2"/>
+        </svg>
+      </span>
 
       <span class="category-text">
         <strong>Other Issues</strong>
-        <small>Get help with other subscription issues</small>
+        <small>Get assistance with other service-related issues.</small>
       </span>
 
       <span class="category-arrow">→</span>

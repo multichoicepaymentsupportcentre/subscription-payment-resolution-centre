@@ -710,12 +710,32 @@ button {
   cursor: pointer;
 }
 
-.dstv-choice {
-  background: #0757cf;
+.dstv-choice,
+.gotv-choice {
+  background: #ffffff;
+  border: 2px solid #e1e8f2;
+  border-radius: 16px;
+  min-height: 115px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.gotv-choice {
-  background: #e32636;
+.dstv-choice img,
+.gotv-choice img {
+  width: 85%;
+  max-width: 180px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.dstv-choice:hover {
+  border-color: #0095da;
+}
+
+.gotv-choice:hover {
+  border-color: #e32636;
 }
 
 .subscription-category-grid {
@@ -923,19 +943,23 @@ button {
             <div id="subscription-service-selection" class="subscription-service-selection">
 
   <h2>Choose Your Decoder</h2>
-  <p>Select your television service to continue.</p>
+  <p>Select your decoder service to continue.</p>
 
-  <div class="decoder-choice-buttons">
-    <button type="button" class="decoder-choice dstv-choice"
-      data-service="DStv">
-      DStv
-    </button>
+ <div class="decoder-choice-buttons">
 
-    <button type="button" class="decoder-choice gotv-choice"
-      data-service="GOtv">
-      GOtv
-    </button>
-  </div>
+  <button type="button" class="decoder-choice dstv-choice"
+    data-service="DStv">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/DStv_Logo_(2023).svg"
+         alt="DStv Logo">
+  </button>
+
+  <button type="button" class="decoder-choice gotv-choice"
+    data-service="GOtv">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GOtv_Africa_logo.png"
+         alt="GOtv Logo">
+  </button>
+
+</div>
 
 </div>
 

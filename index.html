@@ -1449,6 +1449,47 @@ button {
     min-height: 155px;
   }
 }
+   /* Subscription Support - Full Width Layout */
+
+#subscription-payment .subscription-full-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+#subscription-payment .subscription-full-layout .form-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+#subscription-payment #subscription-service-selection {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 25px 0 !important;
+    box-sizing: border-box !important;
+}
+
+#subscription-payment #subscription-service-selection .decoder-choice-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 24px !important;
+}
+
+#subscription-payment #subscription-service-selection .decoder-choice {
+    width: 100% !important;
+    min-height: 200px !important;
+    box-sizing: border-box !important;
+}
+
+@media(max-width:600px) {
+    #subscription-payment #subscription-service-selection .decoder-choice {
+        min-height: 150px !important;
+    }
+} 
   </style>
 </head>
 <body>
@@ -1611,7 +1652,7 @@ button {
     <section id="subscription-payment" class="page-view service-page" hidden>
       <div class="page-shell">
         <a href="#home" class="back-home">← &nbsp;Back to Home</a>
-        <div class="form-layout">
+        <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
             <h1 class="form-title">Subscription Support</h1>

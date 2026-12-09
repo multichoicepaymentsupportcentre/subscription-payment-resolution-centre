@@ -1023,8 +1023,167 @@ button {
   #subscription-category-selection .category-text small {
     font-size: 12px;
   }
-} 
-</style>
+}
+/* PREMIUM SUBSCRIPTION PAYMENT FORM */
+
+#subscription-form {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #e8edf4;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(18, 47, 85, 0.07);
+}
+
+#subscription-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+
+#subscription-form .field {
+  min-width: 0;
+}
+
+#subscription-form .field.full {
+  grid-column: 1 / -1;
+}
+
+#subscription-form label {
+  display: block;
+  color: #17385f;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+#subscription-form input,
+#subscription-form select {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  color: #243b58;
+  background: #f9fbfe;
+  border: 1px solid #dce5f0;
+  border-radius: 11px;
+  font-size: 14px;
+  outline: none;
+  transition: .25s ease;
+}
+
+#subscription-form input:focus,
+#subscription-form select:focus {
+  background: #ffffff;
+  border-color: #1761b6;
+  box-shadow: 0 0 0 4px rgba(23, 97, 182, .09);
+}
+
+#subscription-form input::placeholder {
+  color: #9aa8b9;
+}
+
+#subscription-form input[readonly] {
+  background: #edf4ff;
+  color: #1761b6;
+  font-weight: 700;
+  cursor: default;
+}
+
+#subscription-form .verify-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#subscription-form .verify-row .field {
+  flex: 1;
+}
+
+#subscription-form .verify-button {
+  min-height: 54px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 11px;
+  background: #1761b6;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#subscription-form .verify-button:hover {
+  background: #104b91;
+}
+
+#subscription-form .verification-result {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+#subscription-form .form-notice {
+  margin-top: 24px;
+  padding: 16px;
+  background: #fff8e9;
+  border: 1px solid #f2dfb4;
+  border-radius: 12px;
+  color: #76551b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#subscription-form .submit-btn {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #1761b6, #0c3f82);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(23, 97, 182, .2);
+  transition: .25s ease;
+}
+
+#subscription-form .submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(23, 97, 182, .28);
+}
+
+#subscription-form .status-message {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+/* MOBILE FORM */
+
+@media (max-width: 600px) {
+  #subscription-form {
+    padding: 18px 14px;
+    border-radius: 15px;
+  }
+
+  #subscription-form .form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #subscription-form .field.full {
+    grid-column: auto;
+  }
+
+  #subscription-form .verify-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #subscription-form .verify-button {
+    width: 100%;
+  }
+}
+  </style>
 </head>
 <body>
   <div class="topbar"><span>📍 Ghana</span><span>Customer Assistance Centre</span><span class="topbar-right">DStv · GOtv · Showmax</span></div>

@@ -1407,7 +1407,48 @@ button {
     font-size: 9px;
     letter-spacing: .5px;
   }
-} 
+}
+    /* FULL-WIDTH DECODER SELECTION LAYOUT */
+
+#subscription-payment #subscription-service-selection {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 25px 0 !important;
+  padding: 40px 35px !important;
+  background: #ffffff;
+  border: 1px solid #e5ebf3;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(16, 47, 89, .06);
+  box-sizing: border-box;
+}
+
+#subscription-payment #subscription-service-selection .decoder-choice-buttons {
+  width: 100%;
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 25px;
+}
+
+#subscription-payment #subscription-service-selection .decoder-choice {
+  width: 100%;
+  min-height: 210px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  #subscription-payment #subscription-service-selection {
+    padding: 25px 16px !important;
+  }
+
+  #subscription-payment #subscription-service-selection .decoder-choice-buttons {
+    gap: 12px;
+  }
+
+  #subscription-payment #subscription-service-selection .decoder-choice {
+    min-height: 155px;
+  }
+}
   </style>
 </head>
 <body>

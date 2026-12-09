@@ -1237,7 +1237,7 @@ button {
 
       <span class="category-text">
         <strong>Pay Subscription</strong>
-        <small>Renew your DStv or GOtv subscription securely.</small>
+        <small id="payment-description">Renew your subscription securely.</small>
       </span>
 
       <span class="category-arrow">→</span>
@@ -1909,6 +1909,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const subscriptionForm = document.getElementById("subscription-form");
 
   const selectedService = document.getElementById("selected-subscription-service");
+  const paymentDescription = document.getElementById("payment-description");
   const selectedCategory = document.getElementById("selected-subscription-category");
 
   // DStv and GOtv selection
@@ -1916,7 +1917,8 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
       selectedService.value = this.dataset.service;
-
+paymentDescription.textContent =
+  "Renew your " + selectedService.value + " subscription securely.";
       serviceScreen.hidden = true;
       categoryScreen.hidden = false;
 

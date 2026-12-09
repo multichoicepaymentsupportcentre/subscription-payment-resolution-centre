@@ -365,18 +365,47 @@ button {
     .trust-item small { display: block; margin-top: 4px; color: #596b88; font-size: 12px; }
 
     .service-page { min-height: calc(100vh - 90px); padding: 36px 20px 70px; background: linear-gradient(180deg,#edf4ff 0,#f7f9fd 300px); }
-    .page-shell {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding-left: 12px;
-  padding-right: 12px;
-  box-sizing: border-box;
+  .page-shell {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 25px 3%;
+    box-sizing: border-box;
 }
     .back-home { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 10px 16px; border: 1px solid #d8e5f8; border-radius: 999px; color: #16458d; background: #fff; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(8,45,104,.05); }
     .back-home:hover { color: #fff; background: var(--blue); }
-    .form-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); overflow: hidden; border: 1px solid #e1e9f4; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
-    .form-main { padding: clamp(22px,4vw,42px); }
+   .form-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr);
+    overflow: hidden;
+    border: 1px solid #e1e9f4;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.form-main {
+    padding: clamp(22px,4vw,42px);
+}
+
+/* Subscription Support full-width layout */
+#subscription-payment .form-layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+#subscription-payment .form-main {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 30px !important;
+    box-sizing: border-box;
+}
+
+#subscription-payment .form-aside {
+    display: none !important;
+}
     .form-aside { display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 35px; color: #fff; background: radial-gradient(circle at 90% 5%,rgba(255,255,255,.2),transparent 24%),linear-gradient(145deg,#0b469d,#078be2); }
     .form-aside h3 { margin: 0 0 13px; font-size: 25px; line-height: 1.2; }
     .form-aside p { color: #e3f2ff; font-size: 14px; line-height: 1.7; }

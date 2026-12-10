@@ -2138,6 +2138,33 @@ button {
     text-align: center !important;
     opacity: 1 !important;
 }
+ /* PREMIUM RAISED 3D SERVICE CARDS */
+.visual-service-grid .visual-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e5edf7;
+    box-shadow:
+        0 5px 0 #d5e1ef,
+        0 12px 24px rgba(0, 35, 85, 0.13);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.visual-service-grid .visual-card > img {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (hover: hover) {
+    .visual-service-grid .visual-card:hover {
+        transform: translateY(-6px);
+        box-shadow:
+            0 8px 0 #cbd9e9,
+            0 20px 32px rgba(0, 35, 85, 0.19);
+    }
+} 
   </style>
 </head>
 <body>

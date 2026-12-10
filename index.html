@@ -1667,7 +1667,78 @@ button {
         max-width: 100%;
         padding: 20px;
     }
-}  
+}
+/* PREMIUM DSTV & GOTV SELECTION */
+
+#subscription-service-selection {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 22px 0 !important;
+    padding: 20px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+.decoder-choice-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.decoder-choice {
+    min-width: 0;
+    min-height: 155px !important;
+    padding: 20px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border: 1px solid #e4eaf2 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgba(15, 43, 78, .07) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+    cursor: pointer;
+}
+
+.dstv-choice {
+    border-bottom: 4px solid #0878d1 !important;
+}
+
+.gotv-choice {
+    border-bottom: 4px solid #e32636 !important;
+}
+
+.decoder-choice img {
+    width: 100% !important;
+    max-width: 155px !important;
+    height: 75px !important;
+    object-fit: contain !important;
+}
+
+.decoder-choice:active {
+    transform: scale(.98);
+}
+
+@media(max-width: 480px) {
+    .decoder-choice-buttons {
+        gap: 10px !important;
+    }
+
+    .decoder-choice {
+        min-height: 125px !important;
+        padding: 12px 8px !important;
+        border-radius: 14px !important;
+    }
+
+    .decoder-choice img {
+        max-width: 125px !important;
+        height: 60px !important;
+    }
+}    
   </style>
 </head>
 <body>
@@ -1834,13 +1905,10 @@ button {
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
            <h1 class="form-title">Pay Your Subscription</h1>
-           <p class="form-intro">
-Verify your decoder account, review your details and submit your subscription payment request.
-</p>
+   <p class="form-intro">
+Select DStv or GOtv to continue with your subscription payment.
+</p>       
             <div id="subscription-service-selection" class="subscription-service-selection">
-
-  <h2>Choose Your Decoder</h2>
-  <p>Select your decoder service to continue.</p>
 
  <div class="decoder-choice-buttons">
 
@@ -2647,6 +2715,9 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
       selectedService.value = this.dataset.service;
+      document.querySelector("#subscription-payment .form-intro").textContent =
+    "Verify your " + selectedService.value +
+    " decoder account, review your details and submit your subscription payment request.";
       document.getElementById("sub-service").value = selectedService.value;
 
 document.getElementById("sub-service-display").value =

@@ -1738,7 +1738,72 @@ button {
         max-width: 125px !important;
         height: 60px !important;
     }
-}    
+}
+    /* 3D DECODER SELECTION CARDS */
+
+#subscription-service-selection .decoder-choice {
+    position: relative;
+    min-height: 165px !important;
+    border: 1px solid #dce8f5 !important;
+    border-bottom: 5px solid #0878d1 !important;
+    border-radius: 20px !important;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f3f8ff 55%,
+        #e4efff 100%
+    ) !important;
+
+    box-shadow:
+        0 5px 0 #cbd9ea,
+        0 10px 18px rgba(0, 35, 90, 0.12),
+        inset 0 2px 5px rgba(255,255,255,0.95) !important;
+
+    transform: perspective(800px) translateY(0);
+    transition: all 0.25s ease;
+}
+
+#subscription-service-selection .gotv-choice {
+    border-bottom-color: #e32636 !important;
+}
+
+#subscription-service-selection .decoder-choice::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    height: 40%;
+    border-radius: 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.75),
+        transparent
+    );
+    pointer-events: none;
+}
+
+#subscription-service-selection .decoder-choice img {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.13));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #subscription-service-selection .decoder-choice:hover {
+        transform: perspective(800px) translateY(-6px) rotateX(3deg);
+        box-shadow:
+            0 9px 0 #cbd9ea,
+            0 18px 28px rgba(0, 35, 90, 0.18),
+            inset 0 2px 5px rgba(255,255,255,0.95) !important;
+    }
+}
+
+#subscription-service-selection .decoder-choice:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #cbd9ea !important;
+}
   </style>
 </head>
 <body>

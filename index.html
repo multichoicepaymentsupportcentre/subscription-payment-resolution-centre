@@ -2796,9 +2796,13 @@ Select DStv or GOtv to continue with your subscription payment.
         return;
       }
       if (target === "home" || viewIds.includes(target)) {
-        event.preventDefault();
-        showView(target, true);
-      }
+    event.preventDefault();
+    showView(target, true);
+
+    if (target === "subscription-payment") {
+        window.location.hash = "subscription-payment";
+    }
+}
     });
 
     document.getElementById("mobileMenuButton").addEventListener("click", () => {

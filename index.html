@@ -1804,6 +1804,203 @@ button {
     transform: translateY(3px);
     box-shadow: 0 2px 0 #cbd9ea !important;
 }
+/* =====================================
+   PREMIUM SUBSCRIPTION SUPPORT DESIGN
+===================================== */
+
+#subscription-payment {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 85vh;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(39,143,255,.18), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(0,83,180,.16), transparent 38%),
+        linear-gradient(135deg, #edf5ff 0%, #f8fbff 48%, #e7f1ff 100%) !important;
+}
+
+/* Decorative background lighting */
+
+#subscription-payment::before,
+#subscription-payment::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#subscription-payment::before {
+    width: 280px;
+    height: 280px;
+    top: 50px;
+    right: -110px;
+    background: rgba(31,129,232,.08);
+    filter: blur(5px);
+}
+
+#subscription-payment::after {
+    width: 220px;
+    height: 220px;
+    bottom: 30px;
+    left: -100px;
+    background: rgba(0,70,160,.07);
+    filter: blur(5px);
+}
+
+/* Main page spacing */
+
+#subscription-payment .page-shell {
+    position: relative;
+    z-index: 1;
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 0 auto !important;
+    padding: 38px 22px 55px !important;
+    box-sizing: border-box;
+}
+
+/* Main heading */
+
+#subscription-payment .form-title {
+    color: #073875 !important;
+    font-size: clamp(30px, 5vw, 43px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -1.5px !important;
+    margin-bottom: 13px !important;
+    text-shadow: 0 2px 1px rgba(255,255,255,.8);
+}
+
+/* Heading description */
+
+#subscription-payment .form-intro {
+    max-width: 650px;
+    color: #526982 !important;
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    font-weight: 500 !important;
+    margin-bottom: 30px !important;
+}
+
+/* Decoder selection section */
+
+#subscription-payment #subscription-service-selection {
+    position: relative;
+    width: 100% !important;
+    margin: 25px 0 !important;
+    padding: 28px 22px !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 26px !important;
+    background: rgba(255,255,255,.72) !important;
+    box-shadow:
+        0 15px 40px rgba(23,74,130,.10),
+        inset 0 1px 0 #ffffff !important;
+    backdrop-filter: blur(12px);
+}
+
+/* Decoder selection heading area */
+
+#subscription-payment #subscription-service-selection::before {
+    content: "SELECT YOUR SERVICE";
+    display: block;
+    color: #0878d1;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+/* Decoder cards layout */
+
+#subscription-payment .decoder-choice-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100% !important;
+}
+
+/* Premium 3D decoder cards */
+
+#subscription-payment .decoder-choice {
+    min-height: 175px !important;
+    border-radius: 22px !important;
+    border: 1px solid #dce8f7 !important;
+    padding: 24px !important;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f1f6ff
+    ) !important;
+    box-shadow:
+        0 7px 0 #d2dfef,
+        0 15px 28px rgba(20,65,120,.13),
+        inset 0 2px 5px #ffffff !important;
+    transition: all .25s ease !important;
+}
+
+#subscription-payment .dstv-choice {
+    border-bottom: 5px solid #0878d1 !important;
+}
+
+#subscription-payment .gotv-choice {
+    border-bottom: 5px solid #e32636 !important;
+}
+
+#subscription-payment .decoder-choice img {
+    width: 100% !important;
+    max-width: 175px !important;
+    height: 85px !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.13));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #subscription-payment .decoder-choice:hover {
+        transform: translateY(-7px) !important;
+        box-shadow:
+            0 12px 0 #d2dfef,
+            0 22px 32px rgba(20,65,120,.18) !important;
+    }
+}
+
+/* Mobile appearance */
+
+@media (max-width: 600px) {
+    #subscription-payment .page-shell {
+        padding: 28px 14px 40px !important;
+    }
+
+    #subscription-payment .form-title {
+        font-size: 30px !important;
+        letter-spacing: -1px !important;
+    }
+
+    #subscription-payment .form-intro {
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+    }
+
+    #subscription-payment #subscription-service-selection {
+        padding: 20px 12px !important;
+        border-radius: 20px !important;
+    }
+
+    #subscription-payment .decoder-choice-buttons {
+        gap: 12px !important;
+    }
+
+    #subscription-payment .decoder-choice {
+        min-height: 135px !important;
+        padding: 12px !important;
+        border-radius: 16px !important;
+    }
+
+    #subscription-payment .decoder-choice img {
+        max-width: 125px !important;
+        height: 65px !important;
+    }
+}    
   </style>
 </head>
 <body>

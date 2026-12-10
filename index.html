@@ -1518,7 +1518,103 @@ button {
     #subscription-payment #subscription-service-selection .decoder-choice {
         min-height: 150px !important;
     }
-} 
+}
+  /* PREMIUM VERIFIED DECODER CARD */
+
+.subscription-account-card {
+    width: 100%;
+    max-width: 460px;
+    min-height: 245px;
+    margin: 22px 0;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #063b82, #0878d1);
+    color: #ffffff;
+    box-shadow: 0 14px 32px rgba(0, 48, 110, .22);
+    position: relative;
+    overflow: hidden;
+}
+
+.subscription-account-card[hidden] {
+    display: none !important;
+}
+
+.account-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.verified-badge {
+    background: #dcfce7;
+    color: #087b45;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.account-card-label,
+.account-card-details small {
+    display: block;
+    color: #c9e3ff;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.account-card-top,
+.account-card-label,
+.account-card-details,
+.account-card-footer {
+    position: relative;
+    z-index: 1;
+}
+
+#card-customer-name {
+    margin: 6px 0 18px;
+    font-size: 21px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.account-card-divider {
+    height: 1px;
+    background: rgba(255,255,255,.25);
+    margin-bottom: 18px;
+}
+
+.account-card-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 12px;
+}
+
+.account-card-details strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.account-card-footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    font-size: 10px;
+    color: #d6eaff;
+}
+
+@media(max-width: 500px) {
+    .subscription-account-card {
+        max-width: 100%;
+        padding: 20px;
+    }
+}  
   </style>
 </head>
 <body>
@@ -1808,6 +1904,43 @@ button {
                   <label for="sub-iuc">Smartcard / IUC Number <span class="required">*</span></label>
                   <div class="verify-row"><div class="field"><input id="sub-iuc" name="iuc_number" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your decoder number" required></div><button class="verify-button" type="button">Verify Account</button></div>
                   <p class="verification-result" role="status" aria-live="polite"></p>
+                 <!-- VERIFIED DECODER ACCOUNT CARD -->
+<div id="subscription-account-card" class="subscription-account-card" hidden>
+
+  <div class="account-card-top">
+    <span id="card-service-name">DStv</span>
+    <span class="verified-badge">✓ VERIFIED</span>
+  </div>
+
+  <div class="account-card-label">REGISTERED CUSTOMER</div>
+  <h3 id="card-customer-name">Customer Name</h3>
+
+  <div class="account-card-divider"></div>
+
+  <div class="account-card-details">
+
+    <div>
+      <small>SMARTCARD / IUC</small>
+      <strong id="card-iuc-number">—</strong>
+    </div>
+
+    <div>
+      <small>SUBSCRIPTION PACKAGE</small>
+      <strong id="card-package">—</strong>
+    </div>
+
+    <div>
+      <small>AMOUNT DUE</small>
+      <strong id="card-balance">—</strong>
+    </div>
+
+  </div>
+
+  <div class="account-card-footer">
+    Account information verified through ARHMS
+  </div>
+
+</div> 
                 </div>
                 <div class="field full"><label for="sub-name">Customer Full Name <span class="required">*</span></label><input id="sub-name" name="full_name" type="text" placeholder="Registered customer name" required></div>
                 <div class="field"><label for="sub-phone">Phone Number <span class="required">*</span></label><input id="sub-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
@@ -2217,6 +2350,37 @@ button {
   badge.style.background = "#dcfce7";
   badge.style.color = "#087b45";
 }
+// Display verified account information on Subscription Support card
+if (form.id === "subscription-form") {
+
+    const accountCard = document.getElementById("subscription-account-card");
+
+    const serviceName = document.getElementById("selected-subscription-service").value;
+
+    document.getElementById("card-service-name").textContent =
+        serviceName || "Decoder Account";
+
+    document.getElementById("card-customer-name").textContent =
+        payload.account_name || "Not available";
+
+    document.getElementById("card-iuc-number").textContent =
+        payload.account_number || account;
+
+    document.getElementById("card-package").textContent =
+        payload.bouquet || "Not reported";
+
+    document.getElementById("card-balance").textContent =
+        payload.amount_due == null
+            ? "Not reported"
+            : Number.isFinite(Number(payload.amount_due))
+            ? new Intl.NumberFormat("en-GH", {
+                style: "currency",
+                currency: "GHS"
+              }).format(Number(payload.amount_due))
+            : "Not available";
+
+    accountCard.hidden = false;
+}          
           result.textContent = "Account verified. Registered name has been filled in.";
           result.style.color = "#087b45";
         } catch (error) {

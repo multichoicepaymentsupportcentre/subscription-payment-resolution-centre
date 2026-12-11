@@ -3194,6 +3194,38 @@ document.getElementById("payment-tracking-form")
       button.textContent = "Check Payment Status";
     }
   });
+    // Packages & Offers: DStv and GOtv selection
+document.addEventListener("click", function(event) {
+    const button = event.target.closest("[data-package-service]");
+
+    if (!button) return;
+
+    const service = button.dataset.packageService;
+    const selection = document.getElementById("packages-service-selection");
+    const display = document.getElementById("packages-display");
+
+    selection.hidden = true;
+    display.hidden = false;
+
+    display.innerHTML = `
+        <div class="support-heading">
+            <span class="support-eyebrow">PACKAGES & OFFERS</span>
+            <h2>${service} Packages</h2>
+            <p>Explore available packages, monthly prices and package details.</p>
+            <button type="button" id="change-package-service">
+                ← Choose Another Service
+            </button>
+        </div>
+    `;
+});
+
+// Return to DStv / GOtv selection
+document.addEventListener("click", function(event) {
+    if (event.target.id !== "change-package-service") return;
+
+    document.getElementById("packages-display").hidden = true;
+    document.getElementById("packages-service-selection").hidden = false;
+});
   </script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {

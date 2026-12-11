@@ -3280,14 +3280,105 @@ document.addEventListener("click", function(event) {
     display.hidden = false;
 
  
+const packageData = {
+    DStv: [
+        {
+            name: "Starter",
+            price: "50",
+            channels: "90+ Channels",
+            description: "Local and international entertainment, movies, dramas, children's programmes and selected live football."
+        },
+        {
+            name: "Select",
+            price: "100",
+            channels: "123+ Channels",
+            description: "More movies, African entertainment, children's channels, WWE and additional international programmes."
+        },
+        {
+            name: "Sports",
+            price: "250",
+            channels: "132+ Channels",
+            description: "Premier League, Champions League, combat sports and extensive entertainment."
+        },
+        {
+            name: "Ultimate",
+            price: "570",
+            channels: "153+ Channels",
+            description: "Premium entertainment and sports, including Formula 1, MotoGP, tennis and golf."
+        }
+    ],
+
+    GOtv: [
+        {
+            name: "Lite",
+            price: "29",
+            channels: "20+ Channels",
+            description: "Affordable local entertainment, news, edutainment and local sports."
+        },
+        {
+            name: "Value",
+            price: "48",
+            channels: "30+ Channels",
+            description: "Local favourites, football highlights and family entertainment."
+        },
+        {
+            name: "Plus",
+            price: "98",
+            channels: "45+ Channels",
+            description: "A wider selection of movies, sports, series and entertainment."
+        },
+        {
+            name: "Max",
+            price: "173",
+            channels: "55+ Channels",
+            description: "More sports, movies, children's programmes and entertainment."
+        },
+        {
+            name: "Supa",
+            price: "227",
+            channels: "70+ Channels",
+            description: "Expanded entertainment, sports, movies and children's programmes."
+        },
+        {
+            name: "Supa+",
+            price: "295",
+            channels: "75+ Channels",
+            description: "Expanded entertainment featuring a dedicated Premier League channel."
+        }
+    ]
+};
+
+const selectedPackages = packageData[service];
+
 display.innerHTML = `
     <div class="support-heading">
         <span class="support-eyebrow">PACKAGES & OFFERS</span>
         <h2>${service} Packages</h2>
         <p>Explore available packages, monthly prices and entertainment features.</p>
+
         <button type="button" id="change-package-service">
             ← Choose Another Service
         </button>
+    </div>
+
+    <div class="packages-grid">
+        ${selectedPackages.map(pkg => `
+            <article class="package-card">
+                <h3>${service} ${pkg.name}</h3>
+
+                <div class="package-price">
+                    GH₵${pkg.price} <small>/ month</small>
+                </div>
+
+                <p class="channel-count">${pkg.channels}</p>
+
+                <p>${pkg.description}</p>
+
+                <div class="package-features">
+                    Official Package Information
+                </div>
+            </article>
+        `).join("")}
     </div>
 `;
 });

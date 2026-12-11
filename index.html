@@ -2166,20 +2166,56 @@ button {
     }
 } 
  /* PREMIUM PACKAGES & OFFERS CARDS */
+/* PREMIUM SINGLE PACKAGE CONTAINER */
 .packages-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     margin-top: 30px;
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #082e68, #0755a5, #087bc0);
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow:
+        0 8px 0 #05234e,
+        0 18px 35px rgba(0, 20, 65, .28),
+        inset 0 1px 2px rgba(255,255,255,.3);
 }
 
+/* INDIVIDUAL PACKAGE DETAILS */
 .package-card {
-    background: #ffffff;
-    border: 1px solid #dce7f5;
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: 0 8px 22px rgba(0, 35, 85, 0.12);
-    transition: transform .3s ease, box-shadow .3s ease;
+    background: rgba(255,255,255,.96);
+    border: none;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,.12);
+    transition: transform .3s ease;
+}
+
+.package-card:last-child {
+    margin-bottom: 0;
+}
+
+.package-card h3 {
+    color: #0753a5;
+}
+
+.package-price {
+    font-size: 27px;
+    font-weight: 800;
+    color: #073b78;
+}
+
+@media (max-width: 600px) {
+    .packages-grid {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .package-card {
+        padding: 16px;
+    }
 }
 
 .package-card h3 {
@@ -2235,6 +2271,145 @@ button {
     .packages-grid {
         grid-template-columns: 1fr;
         gap: 15px;
+    }
+}
+    /* PACKAGE BRAND HEADER */
+.package-brand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+    padding: 12px 5px;
+}
+
+.brand-logo img {
+    width: 125px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.decoder-image img {
+    width: 145px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.brand-title {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #ffffff;
+}
+
+.brand-title h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.brand-title p {
+    color: rgba(255,255,255,.9);
+    margin: 0;
+}
+
+/* DSTV BRAND COLOURS */
+.packages-grid.dstv-theme {
+    background: linear-gradient(
+        135deg,
+        #001b55,
+        #0066cc,
+        #00a9e8
+    );
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+/* GOTV BRAND COLOURS */
+.packages-grid.gotv-theme {
+    background: linear-gradient(
+        135deg,
+        #a90016,
+        #e31b35,
+        #008c45
+    );
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+/* PACKAGE INFORMATION CARDS */
+.packages-grid .package-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.16);
+}
+
+.packages-grid .package-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.dstv-theme .package-card h3 {
+    color: #0055a5;
+}
+
+.gotv-theme .package-card h3 {
+    color: #c40024;
+}
+
+.packages-grid .package-price {
+    font-size: 28px;
+    font-weight: 900;
+    color: #092d55;
+}
+
+.packages-grid .package-price small {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.packages-grid .channel-count {
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.dstv-theme .channel-count {
+    color: #0078c8;
+}
+
+.gotv-theme .channel-count {
+    color: #008c45;
+}
+
+.packages-grid .package-features {
+    border-top: 1px solid #e5eaf0;
+    padding-top: 12px;
+    margin-top: 14px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .package-brand-header {
+        gap: 10px;
+    }
+
+    .brand-logo img {
+        width: 105px;
+    }
+
+    .decoder-image img {
+        width: 115px;
+        height: 85px;
+    }
+
+    .brand-title h2 {
+        font-size: 23px;
+    }
+
+    .packages-grid .package-card {
+        padding: 17px;
     }
 }
   </style>
@@ -3351,27 +3526,48 @@ const packageData = {
 const selectedPackages = packageData[service];
 
 display.innerHTML =
-    '<div class="support-heading">' +
-        '<span class="support-eyebrow">PACKAGES & OFFERS</span>' +
-        '<h2>' + service + ' Packages</h2>' +
-        '<p>Explore available packages, monthly prices and entertainment features.</p>' +
-        '<button type="button" id="change-package-service">' +
-            '← Choose Another Service' +
-        '</button>' +
+'<div class="support-heading">' +
+    '<button type="button" id="change-package-service">' +
+        '← Choose Another Service' +
+    '</button>' +
+'</div>' +
+
+'<div class="packages-grid ' +
+    (service === "DStv" ? "dstv-theme" : "gotv-theme") + '">' +
+
+    '<div class="package-brand-header">' +
+
+        '<div class="brand-logo">' +
+            (service === "DStv"
+                ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/DStv_Logo_(2023).svg" alt="DStv Logo">'
+                : '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/GOtv_Africa_logo.png" alt="GOtv Ghana Logo">') +
+        '</div>' +
+
+        '<div class="decoder-image">' +
+            (service === "DStv"
+                ? '<img src="https://www.dstv.com/media/wykpyp04/7s-hd-single-view.png?width=232" alt="DStv HD Decoder">'
+                : '<img src="https://cdn.modernghana.com/amp/700/420/1220201650641_gotvghanadecoders.png" alt="GOtv Decoder">') +
+        '</div>' +
+
     '</div>' +
 
-    '<div class="packages-grid">' +
-        selectedPackages.map(function(pkg) {
-            return '<article class="package-card">' +
-                '<h3>' + service + ' ' + pkg.name + '</h3>' +
-                '<div class="package-price">GH₵' + pkg.price +
-                    ' <small>/ month</small></div>' +
-                '<p class="channel-count">' + pkg.channels + '</p>' +
-                '<p>' + pkg.description + '</p>' +
-                '<div class="package-features">Official Package Information</div>' +
-            '</article>';
-        }).join("") +
-    '</div>';
+    '<div class="brand-title">' +
+        '<h2>' + service + ' Packages</h2>' +
+        '<p>Discover your entertainment options</p>' +
+    '</div>' +
+
+    selectedPackages.map(function(pkg) {
+        return '<article class="package-card">' +
+            '<h3>' + service + ' ' + pkg.name + '</h3>' +
+            '<div class="package-price">GH₵' + pkg.price +
+                ' <small>/ month</small></div>' +
+            '<p class="channel-count">' + pkg.channels + '</p>' +
+            '<p>' + pkg.description + '</p>' +
+            '<div class="package-features">Package Information</div>' +
+        '</article>';
+    }).join("") +
+
+'</div>';
 });
 
 // Return to DStv / GOtv selection

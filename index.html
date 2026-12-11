@@ -3350,37 +3350,28 @@ const packageData = {
 
 const selectedPackages = packageData[service];
 
-display.innerHTML = `
-    <div class="support-heading">
-        <span class="support-eyebrow">PACKAGES & OFFERS</span>
-        <h2>${service} Packages</h2>
-        <p>Explore available packages, monthly prices and entertainment features.</p>
+display.innerHTML =
+    '<div class="support-heading">' +
+        '<span class="support-eyebrow">PACKAGES & OFFERS</span>' +
+        '<h2>' + service + ' Packages</h2>' +
+        '<p>Explore available packages, monthly prices and entertainment features.</p>' +
+        '<button type="button" id="change-package-service">' +
+            '← Choose Another Service' +
+        '</button>' +
+    '</div>' +
 
-        <button type="button" id="change-package-service">
-            ← Choose Another Service
-        </button>
-    </div>
-
-    <div class="packages-grid">
-        ${selectedPackages.map(pkg => `
-            <article class="package-card">
-                <h3>${service} ${pkg.name}</h3>
-
-                <div class="package-price">
-                    GH₵${pkg.price} <small>/ month</small>
-                </div>
-
-                <p class="channel-count">${pkg.channels}</p>
-
-                <p>${pkg.description}</p>
-
-                <div class="package-features">
-                    Official Package Information
-                </div>
-            </article>
-        `).join("")}
-    </div>
-`;
+    '<div class="packages-grid">' +
+        selectedPackages.map(function(pkg) {
+            return '<article class="package-card">' +
+                '<h3>' + service + ' ' + pkg.name + '</h3>' +
+                '<div class="package-price">GH₵' + pkg.price +
+                    ' <small>/ month</small></div>' +
+                '<p class="channel-count">' + pkg.channels + '</p>' +
+                '<p>' + pkg.description + '</p>' +
+                '<div class="package-features">Official Package Information</div>' +
+            '</article>';
+        }).join("") +
+    '</div>';
 });
 
 // Return to DStv / GOtv selection

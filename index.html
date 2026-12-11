@@ -2948,6 +2948,204 @@ button {
         box-sizing: border-box;
     }
 }
+    /* PREMIUM 3D SUBSCRIPTION CATEGORY DESIGN */
+
+#subscription-category-selection {
+    position: relative;
+    padding: 28px 20px;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 5%, rgba(0,190,255,.22), transparent 35%),
+        linear-gradient(145deg, #061b42, #0752a0, #0879bd);
+    box-shadow:
+        0 10px 0 #03264e,
+        0 20px 35px rgba(0,20,60,.25),
+        inset 0 2px 4px rgba(255,255,255,.18);
+}
+
+/* DSTV THEME */
+
+#subscription-category-selection.dstv-support-theme {
+    background:
+        radial-gradient(circle at 10% 5%, rgba(0,190,255,.3), transparent 35%),
+        linear-gradient(145deg, #001b55, #0055a8, #008bc9);
+}
+
+/* GOTV THEME */
+
+#subscription-category-selection.gotv-support-theme {
+    background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.18), transparent 35%),
+        linear-gradient(145deg, #990019, #d71936, #087c42);
+}
+
+/* SUPPORT HEADING */
+
+#subscription-category-selection .support-heading {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+#subscription-category-selection .support-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 10px;
+}
+
+#subscription-category-selection .support-heading h2 {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 9px;
+    text-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
+
+#subscription-category-selection .support-heading p {
+    font-size: 13px;
+    color: rgba(255,255,255,.88);
+    margin: 0;
+}
+
+/* SERVICE CARD GRID */
+
+#subscription-category-selection .subscription-category-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/* RAISED 3D CARDS */
+
+#subscription-category-selection .subscription-category {
+    width: 100%;
+    min-height: 100px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    background: linear-gradient(145deg, #ffffff, #edf4fc);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 17px;
+    box-shadow:
+        0 6px 0 #c2d4e9,
+        0 12px 20px rgba(0,0,0,.2),
+        inset 0 2px 4px #ffffff;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#subscription-category-selection .subscription-category:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #c2d4e9;
+}
+
+/* ICON CONTAINERS */
+
+#subscription-category-selection .category-icon {
+    width: 53px;
+    min-width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    box-shadow:
+        0 4px 8px rgba(0,0,0,.15),
+        inset 0 2px 3px rgba(255,255,255,.4);
+}
+
+#subscription-category-selection .category-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+/* ICON COLOURS */
+
+#subscription-category-selection .payment-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #087be0, #003d89);
+}
+
+#subscription-category-selection .verify-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #00a9cc, #006080);
+}
+
+#subscription-category-selection .support-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #e34a58, #a40025);
+}
+
+/* CARD TEXT */
+
+#subscription-category-selection .category-text {
+    flex: 1;
+}
+
+#subscription-category-selection .category-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    color: #092d55;
+    margin-bottom: 5px;
+}
+
+#subscription-category-selection .category-text small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+#subscription-category-selection .category-arrow {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0755a5;
+}
+
+/* MOBILE SIZING */
+
+@media (max-width: 600px) {
+    #subscription-category-selection {
+        padding: 23px 13px;
+        border-radius: 17px;
+    }
+
+    #subscription-category-selection .subscription-category-grid {
+        gap: 12px;
+    }
+
+    #subscription-category-selection .subscription-category {
+        min-height: 88px;
+        padding: 13px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+
+    #subscription-category-selection .category-icon {
+        width: 46px;
+        min-width: 46px;
+        height: 46px;
+    }
+
+    #subscription-category-selection .category-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    #subscription-category-selection .category-text strong {
+        font-size: 13px;
+    }
+
+    #subscription-category-selection .category-text small {
+        font-size: 10px;
+    }
+}
   </style>
 </head>
 <body>
@@ -4145,7 +4343,15 @@ paymentDescription.textContent =
   "Renew your " + selectedService.value + " subscription securely.";
       serviceScreen.hidden = true;
       categoryScreen.hidden = false;
+categoryScreen.classList.toggle(
+    "dstv-support-theme",
+    selectedService.value === "DStv"
+);
 
+categoryScreen.classList.toggle(
+    "gotv-support-theme",
+    selectedService.value === "GOtv"
+);
     });
   });
 

@@ -3010,12 +3010,11 @@ Select DStv or GOtv to continue with your subscription payment.
                     Packages & Offers
                 </div>
 
-                <h1 class="form-title">Explore Our Packages</h1>
-
-                <p class="form-intro">
-                    Choose DStv or GOtv to explore available packages,
-                    subscription prices and channel details.
-                </p>
+              <h1 class="form-title" id="packages-main-title">Explore Our Packages</h1> 
+               <p class="form-intro" id="packages-main-description">
+    Choose DStv or GOtv to explore available packages,
+    subscription prices and channel details.
+</p> 
 
                 <div id="packages-service-selection"
                      class="subscription-service-selection">
@@ -3681,7 +3680,8 @@ document.addEventListener("click", function(event) {
 
     selection.hidden = true;
     display.hidden = false;
-
+document.getElementById("packages-main-title").hidden = true;
+document.getElementById("packages-main-description").hidden = true;
  
 const packageData = {
     DStv: [

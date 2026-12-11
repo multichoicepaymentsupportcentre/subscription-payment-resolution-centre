@@ -4130,10 +4130,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const selectedCategory = document.getElementById("selected-subscription-category");
 
   // DStv and GOtv selection
-  document.querySelectorAll(".decoder-choice").forEach(button => {
+ document.querySelectorAll("#subscription-service-selection .decoder-choice").forEach(button => {
     button.addEventListener("click", function () {
 
-      selectedService.value = this.dataset.service;
+      selectedService.value = this.getAttribute("data-service") || "";
       document.querySelector("#subscription-payment .form-intro").textContent =
     "Verify your " + selectedService.value +
     " decoder account, review your details and submit your subscription payment request.";

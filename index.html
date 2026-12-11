@@ -2412,6 +2412,116 @@ button {
         padding: 17px;
     }
 }
+/* PROFESSIONAL PACKAGE COMPARISON TABLE */
+
+.package-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    margin-top: 20px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+
+.package-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+    text-align: left;
+}
+
+.package-table thead {
+    background: #082e68;
+    color: #ffffff;
+}
+
+.gotv-theme .package-table thead {
+    background: #b5122b;
+}
+
+.package-table th {
+    padding: 17px 15px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.package-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #e8edf4;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+.package-table tbody tr:nth-child(even) {
+    background: #f4f8fd;
+}
+
+.gotv-theme .package-table tbody tr:nth-child(even) {
+    background: #fff5f5;
+}
+
+.package-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-package-name {
+    font-weight: 800;
+    color: #0755a5 !important;
+    white-space: nowrap;
+}
+
+.gotv-theme .table-package-name {
+    color: #c41635 !important;
+}
+
+.table-package-price {
+    font-size: 17px !important;
+    font-weight: 900;
+    color: #082e68 !important;
+    white-space: nowrap;
+}
+
+.gotv-theme .table-package-price {
+    color: #008447 !important;
+}
+
+.table-description {
+    min-width: 230px;
+}
+
+.package-table tbody tr:hover {
+    background: #eaf3ff;
+}
+
+.gotv-theme .package-table tbody tr:hover {
+    background: #fce8eb;
+}
+
+@media (max-width: 600px) {
+    .package-table-wrapper {
+        border-radius: 12px;
+    }
+
+    .package-table {
+        min-width: 650px;
+    }
+
+    .package-table th,
+    .package-table td {
+        padding: 13px 12px;
+        font-size: 12px;
+    }
+
+    .package-table-price {
+        font-size: 15px !important;
+    }
+}    
   </style>
 </head>
 <body>

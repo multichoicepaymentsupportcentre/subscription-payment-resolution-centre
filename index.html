@@ -2165,6 +2165,78 @@ button {
             0 20px 32px rgba(0, 35, 85, 0.19);
     }
 } 
+ /* PREMIUM PACKAGES & OFFERS CARDS */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.package-card {
+    background: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 8px 22px rgba(0, 35, 85, 0.12);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.package-card h3 {
+    color: #0753a5;
+    font-size: 23px;
+    margin-bottom: 14px;
+}
+
+.package-price {
+    color: #073b78;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.package-price small {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.channel-count {
+    display: inline-block;
+    background: #eaf3ff;
+    color: #0753a5;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.package-card > p:not(.channel-count) {
+    color: #52647a;
+    line-height: 1.7;
+}
+
+.package-features {
+    border-top: 1px solid #e5edf7;
+    padding-top: 15px;
+    margin-top: 18px;
+    color: #0753a5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (hover: hover) {
+    .package-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(0, 35, 85, 0.18);
+    }
+}
+
+@media (max-width: 600px) {
+    .packages-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
   </style>
 </head>
 <body>

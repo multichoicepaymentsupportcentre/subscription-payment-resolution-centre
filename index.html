@@ -2700,6 +2700,110 @@ button {
         object-fit: contain;
     }
 }
+    /* PREMIUM 3D PACKAGES SELECTION PAGE */
+
+#packages .form-title {
+    text-align: center;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 15px 0 12px;
+    color: #073b78;
+    text-shadow: 0 2px 0 rgba(255,255,255,.8);
+}
+
+#packages .form-intro {
+    max-width: 480px;
+    margin: 0 auto 30px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+/* 3D DECODER SELECTION CARDS */
+
+#packages .decoder-choice-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 620px;
+    margin: 25px auto;
+}
+
+#packages .decoder-choice {
+    min-height: 145px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #edf4fc);
+    border: 1px solid #dce7f3;
+    border-radius: 20px;
+    box-shadow:
+        0 7px 0 #cbd8e8,
+        0 13px 22px rgba(0, 35, 85, .16),
+        inset 0 2px 3px rgba(255,255,255,.95);
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#packages .decoder-choice:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 11px 0 #cbd8e8,
+        0 20px 28px rgba(0, 35, 85, .20);
+}
+
+#packages .decoder-choice:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #cbd8e8;
+}
+
+#packages .decoder-choice img {
+    width: 85%;
+    max-width: 175px;
+    height: 75px;
+    object-fit: contain;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+    #packages .form-title {
+        font-size: 27px;
+        margin: 12px 0 10px;
+    }
+
+    #packages .form-intro {
+        font-size: 12px;
+        line-height: 1.6;
+        padding: 0 8px;
+        margin-bottom: 22px;
+    }
+
+    #packages .decoder-choice-buttons {
+        gap: 12px;
+        margin: 20px auto;
+    }
+
+    #packages .decoder-choice {
+        min-height: 115px;
+        padding: 12px;
+        border-radius: 15px;
+        box-shadow:
+            0 5px 0 #cbd8e8,
+            0 9px 16px rgba(0, 35, 85, .15);
+    }
+
+    #packages .decoder-choice img {
+        width: 90%;
+        max-width: 135px;
+        height: 60px;
+    }
+}
   </style>
 </head>
 <body>

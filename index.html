@@ -3311,10 +3311,8 @@ button {
         <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
-           <h1 class="form-title">Pay Your Subscription</h1>
-   <p class="form-intro">
-Select DStv or GOtv to continue with your subscription payment.
-</p>       
+          <h1 class="form-title"></h1>
+<p class="form-intro"></p>
             <div id="subscription-service-selection" class="subscription-service-selection">
 
  <div class="decoder-choice-buttons">
@@ -4332,9 +4330,6 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
       selectedService.value = this.getAttribute("data-service") || "";
-      document.querySelector("#subscription-payment .form-intro").textContent =
-    "Verify your " + selectedService.value +
-    " decoder account, review your details and submit your subscription payment request.";
       document.getElementById("sub-service").value = selectedService.value;
 
 document.getElementById("sub-service-display").value =

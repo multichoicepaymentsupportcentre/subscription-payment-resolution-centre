@@ -2586,6 +2586,70 @@ button {
         border-radius: 10px;
     }
 }
+    /* PREMIUM PACKAGE HEADING */
+
+.brand-title {
+    text-align: center;
+    margin: 25px 0 28px;
+    padding: 18px 10px;
+    color: #ffffff;
+}
+
+.package-eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: .85;
+}
+
+.brand-title h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    margin: 0 0 10px;
+    text-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.brand-title p {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgba(255,255,255,.9);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .brand-title {
+        margin: 16px 0 20px;
+        padding: 12px 5px;
+    }
+
+    .package-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .brand-title h2 {
+        font-size: 23px;
+    }
+
+    .brand-title p {
+        font-size: 12px;
+    }
+}
+    @media (max-width: 600px) {
+    #packages .packages-grid {
+        width: calc(100% + 10px) !important;
+        max-width: none !important;
+        margin-left: -5px !important;
+        margin-right: -5px !important;
+        box-sizing: border-box;
+    }
+}
   </style>
 </head>
 <body>
@@ -3699,9 +3763,6 @@ const selectedPackages = packageData[service];
 
 display.innerHTML =
 '<div class="support-heading">' +
-    '<button type="button" id="change-package-service">' +
-        '← Choose Another Service' +
-    '</button>' +
 '</div>' +
 
 '<div class="packages-grid ' +
@@ -3724,9 +3785,10 @@ display.innerHTML =
     '</div>' +
 
     '<div class="brand-title">' +
-        '<h2>' + service + ' Packages</h2>' +
-        '<p>Discover your entertainment options</p>' +
-    '</div>' +
+'<span class="package-eyebrow">EXPLORE YOUR ENTERTAINMENT</span>' +
+'<h2>' + service + ' Entertainment Packages</h2>' +
+'<p>Find the right entertainment experience for your home.</p>' +
+'</div>' +
 
    '<div class="package-table-wrapper">' +
 '<table class="package-table">' +

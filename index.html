@@ -3207,16 +3207,65 @@ document.addEventListener("click", function(event) {
     selection.hidden = true;
     display.hidden = false;
 
-    display.innerHTML = `
-        <div class="support-heading">
-            <span class="support-eyebrow">PACKAGES & OFFERS</span>
-            <h2>${service} Packages</h2>
-            <p>Explore available packages, monthly prices and package details.</p>
-            <button type="button" id="change-package-service">
-                ← Choose Another Service
-            </button>
+  ?variant="standard" id="58321" title="DStv and GOtv Package Display Code"}
+display.innerHTML = `
+    <div class="support-heading">
+        <span class="support-eyebrow">PACKAGES & OFFERS</span>
+        <h2>${service} Packages</h2>
+        <p>Explore package prices, channels and entertainment features.</p>
+        <button type="button" id="change-package-service">
+            ← Choose Another Service
+        </button>
+    </div>
+
+    ${service === "DStv" ? `
+        <div class="packages-grid">
+
+            <article class="package-card">
+                <h3>Starter</h3>
+                <div class="package-price">GH₵50 <small>/ month</small></div>
+                <p class="channel-count">89+ Channels</p>
+                <p>Affordable entertainment, local favourites, selected football and children's programmes.</p>
+                <div class="package-features">
+                    Movies • Music • Local TV • Sports
+                </div>
+            </article>
+
+            <article class="package-card">
+                <h3>Select</h3>
+                <div class="package-price">GH₵100 <small>/ month</small></div>
+                <p class="channel-count">120+ Channels</p>
+                <p>More movies, African entertainment, documentaries, kids' programmes and selected sports.</p>
+                <div class="package-features">
+                    Movies • Series • Kids • Sports
+                </div>
+            </article>
+
+            <article class="package-card">
+                <h3>Sports</h3>
+                <div class="package-price">GH₵250 <small>/ month</small></div>
+                <p class="channel-count">129+ Channels</p>
+                <p>Premium football coverage, including Premier League and Champions League matches.</p>
+                <div class="package-features">
+                    Football • WWE • UFC • Entertainment
+                </div>
+            </article>
+
+            <article class="package-card">
+                <h3>Ultimate</h3>
+                <div class="package-price">GH₵570 <small>/ month</small></div>
+                <p class="channel-count">150+ Channels</p>
+                <p>A premium entertainment experience with extensive sports, movies and international programmes.</p>
+                <div class="package-features">
+                    Premium Sports • Movies • Series
+                </div>
+            </article>
+
         </div>
-    `;
+    ` : `
+        <p>GOtv packages will be displayed here shortly.</p>
+    `}
+`; 
 });
 
 // Return to DStv / GOtv selection

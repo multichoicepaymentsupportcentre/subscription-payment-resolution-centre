@@ -3263,7 +3263,41 @@ button {
         letter-spacing: 1px;
     }
 }
-  
+ /* PREMIUM 3D SUBSCRIPTION OUTER CONTAINER */
+
+#subscription-payment .subscription-full-layout .form-main {
+    background: linear-gradient(145deg, #ffffff, #eaf2fc, #dce9f8) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    border-radius: 28px !important;
+    padding: 28px 22px !important;
+    box-shadow:
+        0 8px 0 #b5cbe4,
+        0 18px 35px rgba(0,25,65,.25),
+        inset 0 3px 6px rgba(255,255,255,.95) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* PREMIUM HEADING */
+#subscription-payment .eyebrow {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #e6efff, #ffffff);
+    box-shadow:
+        0 4px 0 #c8d9ef,
+        0 7px 14px rgba(0,40,90,.12);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #subscription-payment .subscription-full-layout .form-main {
+        padding: 20px 12px !important;
+        border-radius: 20px !important;
+    }
+} 
   </style>
 </head>
 <body>

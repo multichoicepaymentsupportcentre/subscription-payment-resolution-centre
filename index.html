@@ -2785,7 +2785,26 @@ Select DStv or GOtv to continue with your subscription payment.
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
+// Make all homepage service cards clickable
+document.addEventListener("click", event => {
+    const card = event.target.closest(".service-card.visual-card");
 
+    if (!card) return;
+
+    // Allow existing links to work normally
+    if (event.target.closest("a, button")) return;
+
+    const action = card.querySelector(".service-action");
+
+    if (!action) return;
+
+    const target = action.getAttribute("href").slice(1);
+
+    if (target === "home" || viewIds.includes(target)) {
+        event.preventDefault();
+        showView(target, true);
+    }
+});
     document.addEventListener("click", event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link) return;

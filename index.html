@@ -2641,15 +2641,7 @@ button {
         font-size: 12px;
     }
 }
-    @media (max-width: 600px) {
-    #packages .packages-grid {
-        width: calc(100% + 10px) !important;
-        max-width: none !important;
-        margin-left: -5px !important;
-        margin-right: -5px !important;
-        box-sizing: border-box;
-    }
-}
+    
   </style>
 </head>
 <body>
@@ -3786,7 +3778,7 @@ display.innerHTML =
 
     '<div class="brand-title">' +
 '<span class="package-eyebrow">EXPLORE YOUR ENTERTAINMENT</span>' +
-'<h2>' + service + ' Entertainment Packages</h2>' +
+'<h2>' + (service === "DStv" ? "DSTV" : "GOtv") + ' Entertainment Packages</h2>' +
 '<p>Find the right entertainment experience for your home.</p>' +
 '</div>' +
 

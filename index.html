@@ -2804,6 +2804,111 @@ button {
         height: 60px;
     }
 }
+    /* PREMIUM 3D ENTERTAINMENT SELECTION */
+
+#packages .form-main:has(#packages-service-selection:not([hidden])) {
+    position: relative;
+    padding: 28px 20px 150px;
+    border-radius: 25px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(0,180,255,.25), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(0,90,200,.35), transparent 40%),
+        linear-gradient(145deg, #061b42, #073d80, #0869b5);
+    box-shadow:
+        0 12px 0 #031735,
+        0 22px 40px rgba(0,20,60,.25),
+        inset 0 2px 4px rgba(255,255,255,.2);
+}
+
+/* HEADING COLOURS */
+
+#packages .form-main:has(#packages-service-selection:not([hidden])) .form-title {
+    color: #ffffff;
+    text-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+
+#packages .form-main:has(#packages-service-selection:not([hidden])) .form-intro {
+    color: rgba(255,255,255,.85);
+}
+
+/* DECORATIVE 3D LIGHTING */
+
+#packages-service-selection::before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    right: -35px;
+    top: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+        #ffffff,
+        #62c8ff 20%,
+        #0873c8 65%,
+        #034078);
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.25),
+        inset -12px -12px 20px rgba(0,0,0,.25);
+    opacity: .55;
+    pointer-events: none;
+}
+
+/* BOTTOM 3D PLATFORM */
+
+#packages-service-selection::after {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 38px;
+    left: 12.5%;
+    bottom: 18px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #36b8ff, #07509c 65%, #032b5c);
+    box-shadow:
+        0 12px 0 #021d42,
+        0 22px 25px rgba(0,0,0,.35),
+        inset 0 4px 7px rgba(255,255,255,.35);
+    opacity: .9;
+    pointer-events: none;
+}
+
+/* KEEP SELECTION CARDS ABOVE DECORATION */
+
+#packages-service-selection .decoder-choice-buttons {
+    position: relative;
+    z-index: 2;
+}
+
+#packages-service-selection .decoder-choice {
+    background: linear-gradient(145deg, #ffffff, #dcecff);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow:
+        0 8px 0 #a7c4e5,
+        0 16px 25px rgba(0,0,0,.25),
+        inset 0 2px 5px #ffffff;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+    #packages .form-main:has(#packages-service-selection:not([hidden])) {
+        padding: 22px 13px 140px;
+        border-radius: 20px;
+    }
+
+    #packages-service-selection::before {
+        width: 95px;
+        height: 95px;
+        right: -30px;
+        top: 25px;
+    }
+
+    #packages-service-selection::after {
+        height: 30px;
+        bottom: 22px;
+    }
+}
   </style>
 </head>
 <body>

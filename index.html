@@ -3146,6 +3146,123 @@ button {
         font-size: 10px;
     }
 }
+    /* PREMIUM 3D DSTV AND GOTV SELECTION */
+
+#subscription-service-selection {
+    position: relative;
+    width: 100%;
+    padding: 35px 24px;
+    margin: 22px auto;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(0,160,255,.3), transparent 55%),
+        linear-gradient(145deg, #031331, #073b78, #0065a8);
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow:
+        0 10px 0 #021b3d,
+        0 20px 35px rgba(0,20,60,.3),
+        inset 0 2px 5px rgba(255,255,255,.15);
+    box-sizing: border-box;
+}
+
+#subscription-service-selection .decoder-choice-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+#subscription-service-selection .decoder-choice {
+    position: relative;
+    min-width: 0;
+    min-height: 165px;
+    padding: 22px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,.8);
+    background: linear-gradient(145deg, #ffffff, #e6effb);
+    box-shadow:
+        0 8px 0 #a9bfd9,
+        0 14px 22px rgba(0,0,0,.25),
+        inset 0 2px 5px #ffffff;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-sizing: border-box;
+}
+
+#subscription-service-selection .decoder-choice img {
+    display: block;
+    width: 100%;
+    max-width: 175px;
+    height: 85px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+}
+
+#subscription-service-selection .dstv-choice {
+    border-bottom: 5px solid #0075ce;
+}
+
+#subscription-service-selection .gotv-choice {
+    border-bottom: 5px solid #e32636;
+}
+
+#subscription-service-selection .decoder-choice::after {
+    content: "SELECT SERVICE";
+    position: absolute;
+    bottom: 13px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #526985;
+}
+
+#subscription-service-selection .decoder-choice:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 13px 0 #a9bfd9,
+        0 20px 28px rgba(0,0,0,.3);
+}
+
+#subscription-service-selection .decoder-choice:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #a9bfd9;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    #subscription-service-selection {
+        padding: 25px 13px;
+        border-radius: 19px;
+    }
+
+    #subscription-service-selection .decoder-choice-buttons {
+        gap: 12px;
+    }
+
+    #subscription-service-selection .decoder-choice {
+        min-height: 135px;
+        padding: 18px 8px;
+        border-radius: 15px;
+    }
+
+    #subscription-service-selection .decoder-choice img {
+        height: 65px;
+    }
+
+    #subscription-service-selection .decoder-choice::after {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
   </style>
 </head>
 <body>

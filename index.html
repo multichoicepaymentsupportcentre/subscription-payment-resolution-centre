@@ -2922,6 +2922,32 @@ button {
 #packages .page-shell {
     background: transparent !important;
 }
+    /* FULL-WIDTH FLOATING PANEL ON MOBILE */
+
+@media (max-width: 600px) {
+    #packages .page-shell {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 4px !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    #packages .form-layout,
+    #packages .form-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    #packages .form-main:has(#packages-service-selection:not([hidden])) {
+        width: 100% !important;
+        padding: 22px 12px 140px !important;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+}
   </style>
 </head>
 <body>

@@ -3424,6 +3424,131 @@ button {
 .service-card.visual-card.upgrade-card p {
     display: none !important;
 }
+    /* PREMIUM DSTV / GOTV WELCOME SCREEN */
+
+.welcome-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(35,120,220,.35), transparent 45%),
+        linear-gradient(145deg, #03152f, #073b78 55%, #02152f);
+}
+.welcome-screen[hidden] {
+    display: none !important;
+}
+    
+.welcome-content {
+    width: 100%;
+    max-width: 620px;
+    text-align: center;
+    padding: 45px 35px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.05));
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+    backdrop-filter: blur(15px);
+}
+
+.welcome-brand {
+    color: #f5c542;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.welcome-content h1 {
+    color: #ffffff;
+    font-size: clamp(27px, 5vw, 39px);
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.welcome-content p {
+    color: #d5e5fa;
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+.welcome-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.welcome-service {
+    min-width: 0;
+    min-height: 165px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff, #e6efff);
+    color: #07346d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #a9bedc, 0 15px 25px rgba(0,0,0,.22);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.welcome-service:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a9bedc, 0 7px 12px rgba(0,0,0,.2);
+}
+
+.welcome-logo {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.dstv-logo {
+    color: #0876d1;
+}
+
+.gotv-logo {
+    color: #e32932;
+}
+
+.welcome-arrow {
+    font-size: 22px;
+}
+
+.welcome-content small {
+    display: block;
+    color: #c4d9f3;
+    margin-top: 30px;
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .welcome-content {
+        padding: 35px 18px;
+        border-radius: 22px;
+    }
+
+    .welcome-options {
+        gap: 12px;
+    }
+
+    .welcome-service {
+        min-height: 145px;
+        font-size: 12px;
+    }
+
+    .welcome-logo {
+        font-size: 29px;
+    }
+}
   </style>
 </head>
 <body>
@@ -3446,7 +3571,32 @@ button {
   </header>
 
   <main>
-    <div id="homeView" class="page-view">
+    <section id="welcomeView" class="welcome-screen">
+  <div class="welcome-content">
+    <div class="welcome-brand">MULTICHOICE GHANA</div>
+
+    <h1>Welcome to Customer Support</h1>
+    <p>Select your television service to continue.</p>
+
+    <div class="welcome-options">
+      <button type="button" class="welcome-service" data-service="DStv">
+        <span class="welcome-logo dstv-logo">DStv</span>
+        <span>Continue with DStv</span>
+        <span class="welcome-arrow">→</span>
+      </button>
+
+      <button type="button" class="welcome-service" data-service="GOtv">
+        <span class="welcome-logo gotv-logo">GOtv</span>
+        <span>Continue with GOtv</span>
+        <span class="welcome-arrow">→</span>
+      </button>
+    </div>
+
+    <small>Select your service to access dedicated customer assistance.</small>
+  </div>
+</section>
+
+   <div id="homeView" class="page-view" hidden>
       <section class="hero reference-hero" id="home">
         <div class="hero-copy"><div class="eyebrow">Customer Assistance</div>
           <h1>MultiChoice Ghana<br><span>Customer Support Centre</span></h1>
@@ -4646,6 +4796,20 @@ categoryScreen.classList.toggle(
   });
 
 });
+ // WELCOME SCREEN — DSTV / GOTV SELECTION
+document.querySelectorAll(".welcome-service").forEach(button => {
+    button.addEventListener("click", function () {
+        selectedService.value = this.dataset.service || "";
+
+        document.getElementById("sub-service").value = selectedService.value;
+        document.getElementById("sub-service-display").value = selectedService.value;
+
+        document.getElementById("welcomeView").hidden = true;
+        document.getElementById("homeView").hidden = false;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+});   
 </script>
 </body>
 </html>

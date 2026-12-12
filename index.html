@@ -3377,84 +3377,51 @@ button {
         border-radius: 19px !important;
     }
 }
-    /* PREMIUM 3D UPGRADE / DOWNGRADE CARD */
+/* UPGRADE / DOWNGRADE — ISOLATED PREMIUM 3D DESIGN */
 
-.upgrade-card {
+.service-card.visual-card.upgrade-card {
     position: relative !important;
-    overflow: hidden !important;
-    border-radius: 22px !important;
+    border: 1px solid #b9d4f5 !important;
+    border-radius: 15px !important;
     background: linear-gradient(
         145deg,
         #ffffff 0%,
-        #edf4ff 45%,
-        #d8e7fb 100%
+        #edf5ff 55%,
+        #d7e8ff 100%
     ) !important;
 
-    border: 1px solid rgba(255,255,255,.95) !important;
-
     box-shadow:
-        0 5px 0 #a9c4e6,
-        0 10px 0 #789bc5,
-        0 20px 32px rgba(0,25,70,.25),
-        inset 0 2px 5px rgba(255,255,255,.95) !important;
-
-    transition: transform .3s ease, box-shadow .3s ease !important;
+        0 4px 0 #9bbce5,
+        0 9px 16px rgba(0, 35, 90, .22),
+        inset 0 2px 4px #ffffff !important;
 }
 
-.upgrade-card img {
-    width: 100% !important;
-    height: 150px !important;
-    object-fit: cover !important;
-    border-radius: 16px !important;
-    box-shadow: 0 6px 14px rgba(0,25,65,.22) !important;
+/* Keep the original image dimensions */
+.service-card.visual-card.upgrade-card img {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
 }
 
-.upgrade-card .visual-card-content {
-    padding: 16px !important;
-}
-
-.upgrade-card h3 {
+/* Premium title */
+.service-card.visual-card.upgrade-card h3 {
     color: #073b80 !important;
-    font-weight: 900 !important;
-}
-
-.upgrade-card p {
-    color: #405675 !important;
-    line-height: 1.5 !important;
-}
-
-.upgrade-card .service-action {
-    display: inline-flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    padding: 12px 18px !important;
-    border-radius: 12px !important;
-    color: #ffffff !important;
-    background: linear-gradient(145deg, #0878e8, #03418f) !important;
-    box-shadow:
-        0 5px 0 #022e69,
-        0 8px 14px rgba(0,40,100,.25) !important;
     font-weight: 800 !important;
-    transition: .25s ease !important;
 }
 
-.upgrade-card .service-action:active {
-    transform: translateY(3px) !important;
-    box-shadow: 0 2px 0 #022e69 !important;
-}
-
-@media (max-width: 600px) {
-    .upgrade-card {
-        border-radius: 17px !important;
-    }
-
-    .upgrade-card img {
-        height: 115px !important;
-    }
-
-    .upgrade-card .visual-card-content {
-        padding: 12px !important;
-    }
+/* Premium action button */
+.service-card.visual-card.upgrade-card .service-action {
+    display: inline-block !important;
+    padding: 7px 10px !important;
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #0878e8, #03418f) !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 3px 0 #022e69,
+                0 5px 9px rgba(0, 35, 90, .2) !important;
 }
   </style>
 </head>

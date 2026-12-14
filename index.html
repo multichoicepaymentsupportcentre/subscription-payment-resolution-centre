@@ -3856,6 +3856,14 @@ alt="Premium Subscription Upgrade">
   </article>
 
 </div>
+<!-- DStv Packages -->
+<section id="dstv-packages-home" class="home-packages-section">
+  <div class="home-packages-heading">
+    <h2>DStv Packages & Monthly Prices</h2>
+    <p>Explore available DStv packages and channel details.</p>
+  </div>
+  <div id="dstv-packages-display"></div>
+</section>        
 
  <!-- GOtv Homepage Services -->
 <section class="services-section gotv-home-section" id="gotvHome" hidden>
@@ -3947,6 +3955,14 @@ alt="Premium Subscription Upgrade">
       </div>
 </section>
 <!-- END GOtv Homepage Services -->
+        <!-- GOtv Packages -->
+<section id="gotv-packages-home" class="home-packages-section">
+  <div class="home-packages-heading">
+    <h2>GOtv Packages & Monthly Prices</h2>
+    <p>Explore available GOtv packages and channel details.</p>
+  </div>
+  <div id="gotv-packages-display"></div>
+</section>
     
         <div class="promo-grid">
           <article class="promo quick"><h2>◉ Quick Help</h2><ul><li>Check your IUC / Smartcard number</li><li>Verify a subscription account</li><li>Submit a payment complaint</li><li>Send a customer enquiry</li></ul><a href="#complaint">View Help & FAQs →</a></article>
@@ -4853,148 +4869,161 @@ document.getElementById("payment-tracking-form")
       button.textContent = "Check Payment Status";
     }
   });
-    // Packages & Offers: DStv and GOtv selection
-document.addEventListener("click", function(event) {
-    const button = event.target.closest("[data-package-service]");
-
-    if (!button) return;
-
-    const service = button.dataset.packageService;
-    const selection = document.getElementById("packages-service-selection");
-    const display = document.getElementById("packages-display");
-
-    selection.hidden = true;
-    display.hidden = false;
-document.getElementById("packages-main-title").hidden = true;
-document.getElementById("packages-main-description").hidden = true;
- 
+   // DStv and GOtv package information
 const packageData = {
-    DStv: [
-        {
-            name: "Starter",
-            price: "50",
-            channels: "90+ Channels",
-            description: "Local and international entertainment, movies, dramas, children's programmes and selected live football."
-        },
-        {
-            name: "Select",
-            price: "100",
-            channels: "123+ Channels",
-            description: "More movies, African entertainment, children's channels, WWE and additional international programmes."
-        },
-        {
-            name: "Sports",
-            price: "250",
-            channels: "132+ Channels",
-            description: "Premier League, Champions League, combat sports and extensive entertainment."
-        },
-        {
-            name: "Ultimate",
-            price: "570",
-            channels: "153+ Channels",
-            description: "Premium entertainment and sports, including Formula 1, MotoGP, tennis and golf."
-        }
-    ],
+  DStv: [
+    {
+      name: "Starter",
+      price: "50",
+      channels: "90+ Channels",
+      description: "Local and international entertainment, movies, dramas, children's programmes and selected live football."
+    },
+    {
+      name: "Select",
+      price: "100",
+      channels: "123+ Channels",
+      description: "More movies, African entertainment, children's channels, WWE and additional international programmes."
+    },
+    {
+      name: "Sports",
+      price: "250",
+      channels: "132+ Channels",
+      description: "Premier League, Champions League, combat sports and extensive entertainment."
+    },
+    {
+      name: "Ultimate",
+      price: "570",
+      channels: "153+ Channels",
+      description: "Premium entertainment and sports, including Formula 1, MotoGP, tennis and golf."
+    }
+  ],
 
-    GOtv: [
-        {
-            name: "Lite",
-            price: "29",
-            channels: "20+ Channels",
-            description: "Affordable local entertainment, news, edutainment and local sports."
-        },
-        {
-            name: "Value",
-            price: "48",
-            channels: "30+ Channels",
-            description: "Local favourites, football highlights and family entertainment."
-        },
-        {
-            name: "Plus",
-            price: "98",
-            channels: "45+ Channels",
-            description: "A wider selection of movies, sports, series and entertainment."
-        },
-        {
-            name: "Max",
-            price: "173",
-            channels: "55+ Channels",
-            description: "More sports, movies, children's programmes and entertainment."
-        },
-        {
-            name: "Supa",
-            price: "227",
-            channels: "70+ Channels",
-            description: "Expanded entertainment, sports, movies and children's programmes."
-        },
-        {
-            name: "Supa+",
-            price: "295",
-            channels: "75+ Channels",
-            description: "Expanded entertainment featuring a dedicated Premier League channel."
-        }
-    ]
+  GOtv: [
+    {
+      name: "Lite",
+      price: "29",
+      channels: "20+ Channels",
+      description: "Affordable local entertainment, news, edutainment and local sports."
+    },
+    {
+      name: "Value",
+      price: "48",
+      channels: "30+ Channels",
+      description: "Local favourites, football highlights and family entertainment."
+    },
+    {
+      name: "Plus",
+      price: "98",
+      channels: "45+ Channels",
+      description: "A wider selection of movies, sports, series and entertainment."
+    },
+    {
+      name: "Max",
+      price: "173",
+      channels: "55+ Channels",
+      description: "More sports, movies, children's programmes and entertainment."
+    },
+    {
+      name: "Supa",
+      price: "227",
+      channels: "70+ Channels",
+      description: "Expanded entertainment, sports, movies and children's programmes."
+    },
+    {
+      name: "Supa+",
+      price: "295",
+      channels: "75+ Channels",
+      description: "Expanded entertainment featuring a dedicated Premier League channel."
+    }
+  ]
 };
 
-const selectedPackages = packageData[service];
+// Generate package tables
+function renderPackageTable(service, targetId) {
+  const display = document.getElementById(targetId);
 
-display.innerHTML =
-'<div class="support-heading">' +
-'</div>' +
+  if (!display) return;
 
-'<div class="packages-grid ' +
+  const selectedPackages = packageData[service];
+
+  display.innerHTML =
+    '<div class="packages-grid ' +
     (service === "DStv" ? "dstv-theme" : "gotv-theme") + '">' +
 
     '<div class="package-brand-header">' +
 
-        '<div class="brand-logo">' +
-            (service === "DStv"
-                ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/DStv_Logo_(2023).svg" alt="DStv Logo">'
-                : '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/GOtv_Africa_logo.png" alt="GOtv Ghana Logo">') +
-        '</div>' +
+    '<div class="brand-logo">' +
+    (service === "DStv"
+      ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/DStv_Logo_(2023).svg" alt="DStv Logo">'
+      : '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/GOtv_Africa_logo.png" alt="GOtv Ghana Logo">') +
+    '</div>' +
 
-        '<div class="decoder-image">' +
-            (service === "DStv"
-                ? '<img src="https://www.dstv.com/media/wykpyp04/7s-hd-single-view.png?width=232" alt="DStv HD Decoder">'
-                : '<img src="https://cdn.modernghana.com/amp/700/420/1220201650641_gotvghanadecoders.png" alt="GOtv Decoder">') +
-        '</div>' +
+    '<div class="decoder-image">' +
+    (service === "DStv"
+      ? '<img src="https://www.dstv.com/media/wykpyp04/7s-hd-single-view.png?width=232" alt="DStv HD Decoder">'
+      : '<img src="https://cdn.modernghana.com/amp/700/420/1220201650641_gotvghanadecoders.png" alt="GOtv Decoder">') +
+    '</div>' +
 
     '</div>' +
 
     '<div class="brand-title">' +
-'<span class="package-eyebrow">EXPLORE YOUR ENTERTAINMENT</span>' +
-'<h2>' + (service === "DStv" ? "DSTV" : "GOtv") + ' Entertainment Packages</h2>' +
-'<p>Find the right entertainment experience for your home.</p>' +
-'</div>' +
+    '<span class="package-eyebrow">EXPLORE YOUR ENTERTAINMENT</span>' +
+    '<h2>' + service + ' Entertainment Packages</h2>' +
+    '<p>Find the right entertainment experience for your home.</p>' +
+    '</div>' +
 
-   '<div class="package-table-wrapper">' +
-'<table class="package-table">' +
-'<thead><tr>' +
-'<th>Package</th>' +
-'<th>Monthly Price</th>' +
-'<th>Channels</th>' +
-'<th>Package Details</th>' +
-'</tr></thead>' +
-'<tbody>' +
+    '<div class="package-table-wrapper">' +
+    '<table class="package-table">' +
 
-selectedPackages.map(function(pkg) {
-    return '<tr>' +
+    '<thead><tr>' +
+    '<th>Package</th>' +
+    '<th>Monthly Price</th>' +
+    '<th>Channels</th>' +
+    '<th>Package Details</th>' +
+    '</tr></thead>' +
+
+    '<tbody>' +
+
+    selectedPackages.map(function(pkg) {
+      return '<tr>' +
         '<td class="table-package-name">' + pkg.name + '</td>' +
         '<td class="table-package-price">GH₵' + pkg.price + '</td>' +
         '<td>' + pkg.channels + '</td>' +
         '<td class="table-description">' + pkg.description + '</td>' +
-    '</tr>';
-}).join("") +
-'</tbody></table></div>';
+        '</tr>';
+    }).join("") +
 
-});
+    '</tbody></table></div></div>';
+}
 
-// Return to DStv / GOtv selection
+// Display packages on both homepages
+renderPackageTable("DStv", "dstv-packages-display");
+renderPackageTable("GOtv", "gotv-packages-display");
+
+// Keep the old Packages & Offers page working temporarily
 document.addEventListener("click", function(event) {
-    if (event.target.id !== "change-package-service") return;
+  const button = event.target.closest("[data-package-service]");
 
+  if (button) {
+    const service = button.dataset.packageService;
+    const selection = document.getElementById("packages-service-selection");
+    const display = document.getElementById("packages-display");
+
+    if (!selection || !display) return;
+
+    selection.hidden = true;
+    display.hidden = false;
+
+    document.getElementById("packages-main-title").hidden = true;
+    document.getElementById("packages-main-description").hidden = true;
+
+    renderPackageTable(service, "packages-display");
+  }
+
+  if (event.target.closest("#change-package-service")) {
     document.getElementById("packages-display").hidden = true;
     document.getElementById("packages-service-selection").hidden = false;
+  }
 });
   </script>
   <script>
@@ -5082,7 +5111,9 @@ document.addEventListener("click", function(event) {
 
   document.querySelector(".dstv-service-grid").hidden = service !== "DStv";
   document.getElementById("gotvHome").hidden = service !== "GOtv";
-
+document.getElementById("dstv-packages-home").hidden = service !== "DStv";
+document.getElementById("gotv-packages-home").hidden = service !== "GOtv";
+  
   document.getElementById("welcomeView").hidden = true;
   document.getElementById("homeView").hidden = false;
 

@@ -4399,6 +4399,14 @@ alt="Premium Subscription Upgrade">
         const element = document.getElementById(id);
         if (element) element.hidden = isHome || id !== pageId;
       });
+      // RESTORE SUBSCRIPTION CATEGORY SCREEN
+if (pageId === "subscription-payment") {
+  const categoryPanel = document.getElementById("subscription-category-selection");
+  const subscriptionForm = document.getElementById("subscription-form");
+
+  if (categoryPanel) categoryPanel.hidden = false;
+  if (subscriptionForm) subscriptionForm.hidden = true;
+}
       document.querySelectorAll(".main-nav a").forEach(link => {
         link.classList.toggle("active", link.dataset.page === pageId || (isHome && link.dataset.page === "home"));
       });

@@ -3010,7 +3010,55 @@ button {
     color: rgba(255,255,255,.88);
     margin: 0;
 }
+/* PREMIUM 3D SUBSCRIPTION HEADING PANEL */
+#subscription-category-selection .support-heading {
+  position: relative;
+  padding: 30px 22px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #052b63 0%, #0752a5 55%, #0876c9 100%);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow:
+    0 6px 0 #03204b,
+    0 14px 28px rgba(0, 25, 70, .28),
+    inset 0 1px 0 rgba(255,255,255,.25);
+  overflow: hidden;
+}
 
+#subscription-category-selection .support-heading::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -100px;
+  right: -45px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.09);
+}
+
+#subscription-category-selection .support-heading::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  bottom: -85px;
+  left: -35px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.07);
+}
+
+#subscription-category-selection .support-heading > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  #subscription-category-selection .support-heading {
+    padding: 25px 15px;
+    border-radius: 16px;
+  }
+}
+    
 /* SERVICE CARD GRID */
 
 #subscription-category-selection .subscription-category-grid {

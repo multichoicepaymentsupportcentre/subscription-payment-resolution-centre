@@ -3926,29 +3926,13 @@ alt="Premium Subscription Upgrade">
 
     <section id="subscription-payment" class="page-view service-page" hidden>
       <div class="page-shell">
-        <a href="#home" class="back-home">← &nbsp;Back to Home</a>
+
         <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
           <h1 class="form-title"></h1>
 <p class="form-intro"></p>
-            <div id="subscription-service-selection" class="subscription-service-selection">
-
- <div class="decoder-choice-buttons">
-
-  <button type="button" class="decoder-choice dstv-choice"
-    data-service="DStv">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/DStv_Logo_(2023).svg"
-         alt="DStv Logo">
-  </button>
-
-  <button type="button" class="decoder-choice gotv-choice"
-    data-service="GOtv">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GOtv_Africa_logo.png"
-         alt="GOtv Logo">
-  </button>
-
-</div>
+           
 
 </div>
 
@@ -4954,7 +4938,7 @@ document.addEventListener("click", function(event) {
   <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-  const serviceScreen = document.getElementById("subscription-service-selection");
+ const serviceScreen = null;
   const categoryScreen = document.getElementById("subscription-category-selection");
   const subscriptionForm = document.getElementById("subscription-form");
 
@@ -4988,23 +4972,36 @@ categoryScreen.classList.toggle(
   });
 
   // Assistance category selection
-  document.querySelectorAll(".subscription-category").forEach(button => {
-    button.addEventListener("click", function () {
+document.querySelectorAll(".subscription-category").forEach(button => {
+  button.addEventListener("click", function () {
+    selectedCategory.value = this.dataset.category;
 
-      selectedCategory.value = this.dataset.category;
+    const service = selectedService.value;
 
-      categoryScreen.hidden = true;
-      subscriptionForm.hidden = false;
+    if (!service) {
+      alert("Please select DStv or GOtv first.");
+      return;
+    }
 
-      subscriptionForm.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+    document.getElementById("sub-service").value = service;
+    document.getElementById("sub-service-display").value = service;
 
+    paymentDescription.textContent =
+      "Renew your " + service + " subscription securely.";
+
+    categoryScreen.classList.toggle("dstv-support-theme", service === "DStv");
+    categoryScreen.classList.toggle("gotv-support-theme", service === "GOtv");
+
+    categoryScreen.hidden = true;
+    subscriptionForm.hidden = false;
+
+    subscriptionForm.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
   });
-
 });
+  
 // WELCOME SCREEN — DSTV / GOTV SELECTION
 document.querySelectorAll(".welcome-service").forEach(button => {
   button.addEventListener("click", function () {

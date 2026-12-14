@@ -5003,31 +5003,29 @@ document.querySelectorAll(".subscription-category").forEach(button => {
 });
   
 // WELCOME SCREEN — DSTV / GOTV SELECTION
-document.querySelectorAll(".welcome-service").forEach(button => {
-  button.addEventListener("click", function () {
+document.addEventListener("click", function(event) {
+  const button = event.target.closest(".welcome-service");
 
-    const service = this.dataset.service;
-    document.getElementById("selected-subscription-service").value = service;
+  if (!button) return;
 
-    document.getElementById("sub-service").value = service;
-    document.getElementById("sub-service-display").value = service;
+  const service = button.dataset.service;
 
-    const dstvGrid = document.querySelector(".dstv-service-grid");
-    const gotvHome = document.getElementById("gotvHome");
+  const selectedField = document.getElementById("selected-subscription-service");
+  const subService = document.getElementById("sub-service");
+  const display = document.getElementById("sub-service-display");
 
-    if (dstvGrid) {
-      dstvGrid.hidden = service !== "DStv";
-    }
+  if (selectedField) selectedField.value = service;
+  if (subService) subService.value = service;
+  if (display) display.value = service;
 
-    if (gotvHome) {
-      gotvHome.hidden = service !== "GOtv";
-    }
+  document.querySelector(".dstv-service-grid").hidden = service !== "DStv";
+  document.getElementById("gotvHome").hidden = service !== "GOtv";
 
-    document.getElementById("welcomeView").hidden = true;
-    document.getElementById("homeView").hidden = false;
+  document.getElementById("welcomeView").hidden = true;
+  document.getElementById("homeView").hidden = false;
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 });   
 </script>
 </body>

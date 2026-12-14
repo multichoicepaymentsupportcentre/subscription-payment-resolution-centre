@@ -3784,8 +3784,8 @@ button {
          alt="Packages and Offers">
     <div class="visual-card-content">
       <h3>View New Packages & Offers</h3>
-      <p>Explore available packages and entertainment offers.</p>
-    <a href="#packages" class="service-action">View Packages →</a> 
+      <p>Explo available packages and entertainment offers.</p>
+    <a href="#dstv-packages-home" class="service-action" data-open-packages="DStv">View Packages →</a>
     </div>
   </article>
 
@@ -5111,8 +5111,8 @@ document.addEventListener("click", function(event) {
 
   document.querySelector(".dstv-service-grid").hidden = service !== "DStv";
   document.getElementById("gotvHome").hidden = service !== "GOtv";
-document.getElementById("dstv-packages-home").hidden = service !== "DStv";
-document.getElementById("gotv-packages-home").hidden = service !== "GOtv";
+document.getElementById("dstv-packages-home").hidden = true;
+document.getElementById("gotv-packages-home").hidden = true;
   
   document.getElementById("welcomeView").hidden = true;
   document.getElementById("homeView").hidden = false;

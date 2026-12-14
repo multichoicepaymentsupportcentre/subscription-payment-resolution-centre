@@ -4378,12 +4378,30 @@ document.addEventListener("click", event => {
       document.getElementById("mobileMenuButton").setAttribute("aria-expanded", String(isOpen));
     });
 
-    function routeFromHash(updateHistory = false) {
-      const hash = window.location.hash.slice(1);
-      if (hash === "services") showView("services", updateHistory, "services");
-      else if (hash === "home" || viewIds.includes(hash)) showView(hash || "home", updateHistory);
-      else showView("home", updateHistory);
-    }
+   function routeFromHash(updateHistory = false) {
+  const hash = window.location.hash.slice(1);
+
+  if (!hash) {
+    document.getElementById("welcomeView").hidden = false;
+    homeView.hidden = true;
+
+    viewIds.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = true;
+    });
+
+    return;
+  }
+
+  if (hash === "services") {
+    showView("services", updateHistory, "services");
+  } else if (hash === "home" || viewIds.includes(hash)) {
+    showView(hash, updateHistory);
+  } else {
+    document.getElementById("welcomeView").hidden = false;
+    homeView.hidden = true;
+  }
+}
     window.addEventListener("popstate", () => routeFromHash(false));
     routeFromHash(false);
 

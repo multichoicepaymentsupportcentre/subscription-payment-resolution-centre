@@ -5030,7 +5030,7 @@ document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-open-packages]");
 
   if (!button) return;
-
+alert("Package button click detected!");
   const service = button.dataset.openPackages;
 
   const dstvSection = document.getElementById("dstv-packages-home");

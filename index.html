@@ -3549,6 +3549,11 @@ button {
         font-size: 29px;
     }
 }
+   /* Keep unselected service sections hidden */
+#gotvHome[hidden],
+.dstv-service-grid[hidden] {
+  display: none !important;
+} 
   </style>
 </head>
 <body>
@@ -3702,7 +3707,98 @@ alt="Premium Subscription Upgrade">
   </article>
 
 </div>
- 
+
+ <!-- GOtv Homepage Services -->
+<section class="services-section gotv-home-section" id="gotvHome" hidden>
+  <div class="section-heading">
+    <h2>GOtv Customer Services</h2>
+    <p>Choose a service to get assistance with your GOtv account.</p>
+  </div>
+
+  <div class="services-grid reference-services visual-service-grid gotv-service-grid">
+
+    <!-- 1. Subscription Support -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500" alt="GOtv Subscription Support">
+  <div class="visual-card-content">
+    <h3>Subscription Support</h3>
+    <p>Get assistance with your GOtv subscription and account.</p>
+    <a href="#subscription-payment" class="service-action">Get Support →</a>
+  </div>
+</article>
+
+    <!-- 2. Packages and Offers -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500" alt="GOtv Packages and Offers">
+  <div class="visual-card-content">
+    <h3>View New Packages & Offers</h3>
+    <p>Discover GOtv packages, entertainment and available offers.</p>
+    <a href="#packages" class="service-action">View Packages →</a>
+  </div>
+</article>
+
+    <!-- 3. Upgrade and Downgrade -->
+<article class="service-card visual-card upgrade-card">
+  <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500" alt="GOtv Package Upgrade">
+  <div class="visual-card-content">
+    <h3>Upgrade / Downgrade</h3>
+    <p>Request a change to your current GOtv subscription package.</p>
+  </div>
+</article>
+
+    <!-- 4. Payment Reversal -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500" alt="GOtv Payment Reversal">
+  <div class="visual-card-content">
+    <h3>Payment Reversal</h3>
+    <p>Get help with incorrect, duplicated or unsuccessful GOtv payments.</p>
+    <a href="#payment-complaint" class="service-action">Request Assistance →</a>
+  </div>
+</article>
+
+    <!-- 5. Subscription Not Activated -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500" alt="GOtv Subscription Activation">
+  <div class="visual-card-content">
+    <h3>Subscription Not Activated</h3>
+    <p>Get help when your GOtv payment is successful but your subscription remains inactive.</p>
+    <a href="#subscription-payment" class="service-action">Resolve Issue →</a>
+  </div>
+</article>
+
+    <!-- 6. Fix Error -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500" alt="GOtv Decoder Error Assistance">
+  <div class="visual-card-content">
+    <h3>Fix Error</h3>
+    <p>Verify your IUC number and get assistance resolving GOtv decoder errors.</p>
+    <a href="#subscription-payment" class="service-action">Fix Error →</a>
+  </div>
+</article>
+
+    <!-- 7. Activate Decoder -->
+<article class="service-card visual-card">
+  <img src="/Gemini_Generated_Image_qvmu6uqvmu6uqvmu.jpg" alt="GOtv Decoder Activation">
+  <div class="visual-card-content">
+    <h3>Activate Decoder</h3>
+    <p>Request assistance activating your GOtv decoder.</p>
+    <a href="#subscription-payment" class="service-action">Activate Now →</a>
+  </div>
+</article>
+
+    <!-- 8. Decoder Assistance -->
+<article class="service-card visual-card">
+  <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500" alt="GOtv Decoder Assistance">
+  <div class="visual-card-content">
+    <h3>Decoder Assistance</h3>
+    <p>Get help with GOtv decoder setup, connections and technical problems.</p>
+    <a href="#complaint" class="service-action">Get Help →</a>
+  </div>
+</article>
+      </div>
+</section>
+<!-- END GOtv Homepage Services -->
+    
         <div class="promo-grid">
           <article class="promo quick"><h2>◉ Quick Help</h2><ul><li>Check your IUC / Smartcard number</li><li>Verify a subscription account</li><li>Submit a payment complaint</li><li>Send a customer enquiry</li></ul><a href="#complaint">View Help & FAQs →</a></article>
           <article class="promo important"><h2>ⓘ Important Information</h2><p>Keep your decoder and payment details accurate when requesting assistance.</p><a href="#subscription-payment">View Subscription Support →</a></article>
@@ -4796,19 +4892,32 @@ categoryScreen.classList.toggle(
   });
 
 });
- // WELCOME SCREEN — DSTV / GOTV SELECTION
+// WELCOME SCREEN — DSTV / GOTV SELECTION
 document.querySelectorAll(".welcome-service").forEach(button => {
-    button.addEventListener("click", function () {
-        selectedService.value = this.dataset.service || "";
+  button.addEventListener("click", function () {
 
-        document.getElementById("sub-service").value = selectedService.value;
-        document.getElementById("sub-service-display").value = selectedService.value;
+    const service = this.dataset.service;
+    selectedService.value = service;
 
-        document.getElementById("welcomeView").hidden = true;
-        document.getElementById("homeView").hidden = false;
+    document.getElementById("sub-service").value = service;
+    document.getElementById("sub-service-display").value = service;
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    const dstvGrid = document.querySelector(".dstv-service-grid");
+    const gotvHome = document.getElementById("gotvHome");
+
+    if (dstvGrid) {
+      dstvGrid.hidden = service !== "DStv";
+    }
+
+    if (gotvHome) {
+      gotvHome.hidden = service !== "GOtv";
+    }
+
+    document.getElementById("welcomeView").hidden = true;
+    document.getElementById("homeView").hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 });   
 </script>
 </body>

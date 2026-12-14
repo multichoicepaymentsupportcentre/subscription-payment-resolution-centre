@@ -5025,6 +5025,29 @@ document.addEventListener("click", function(event) {
     document.getElementById("packages-service-selection").hidden = false;
   }
 });
+  // OPEN PACKAGES FROM HOMEPAGE
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-open-packages]");
+
+  if (!button) return;
+
+  event.preventDefault();
+
+  const service = button.dataset.openPackages;
+
+  const dstvSection = document.getElementById("dstv-packages-home");
+  const gotvSection = document.getElementById("gotv-packages-home");
+
+  dstvSection.hidden = service !== "DStv";
+  gotvSection.hidden = service !== "GOtv";
+
+  const target = service === "DStv" ? dstvSection : gotvSection;
+
+  target.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}); 
   </script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {

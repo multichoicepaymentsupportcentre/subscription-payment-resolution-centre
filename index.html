@@ -4917,7 +4917,7 @@ document.querySelectorAll(".welcome-service").forEach(button => {
   button.addEventListener("click", function () {
 
     const service = this.dataset.service;
-    selectedService.value = service;
+    document.getElementById("selected-subscription-service").value = service;
 
     document.getElementById("sub-service").value = service;
     document.getElementById("sub-service-display").value = service;

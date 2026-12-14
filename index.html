@@ -5026,12 +5026,11 @@ document.addEventListener("click", function(event) {
   }
 });
   // OPEN PACKAGES FROM HOMEPAGE
-document.addEventListener("click", function(event) {
-  const button = event.target.closest("[data-open-packages]");
+const button = event.target.closest("[data-open-packages]");
+if (!button) return;
 
-  if (!button) return;
-
-  event.preventDefault();
+event.preventDefault();
+event.stopPropagation();
 
   const service = button.dataset.openPackages;
 

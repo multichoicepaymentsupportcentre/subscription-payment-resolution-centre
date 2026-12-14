@@ -3499,6 +3499,22 @@ button {
     box-shadow: 0 6px 0 #a9bedc, 0 15px 25px rgba(0,0,0,.22);
     transition: transform .25s ease, box-shadow .25s ease;
 }
+    /* GOTV WELCOME BUTTON BRANDING */
+.welcome-service[data-service="GOtv"] {
+  border: 2px solid #07833d;
+  background: linear-gradient(135deg, #ffffff, #fff0f1);
+  color: #173c29;
+  box-shadow: 0 6px 0 #07833d, 0 15px 25px rgba(215, 25, 32, 0.16);
+}
+
+.welcome-service[data-service="GOtv"] .welcome-logo {
+  color: #d71920;
+}
+
+.welcome-service[data-service="GOtv"]:hover {
+  background: linear-gradient(135deg, #d71920, #07833d);
+  color: #ffffff;
+}
 
 .welcome-service:active {
     transform: translateY(4px);
@@ -3555,7 +3571,84 @@ button {
 #gotvHome[hidden],
 .dstv-service-grid[hidden] {
   display: none !important;
-} 
+}
+    /* PREMIUM GOTV BRAND THEME */
+#gotvHome {
+  background: linear-gradient(145deg, #fffafa, #f5fff8);
+  padding: 35px 20px;
+  border-radius: 18px;
+}
+
+#gotvHome .section-heading h2 {
+  color: #d71920;
+}
+
+#gotvHome .section-heading p {
+  color: #285b3c;
+}
+
+#gotvHome .visual-card {
+  border-top: 4px solid #d71920;
+  box-shadow:
+    0 5px 0 #dcebe0,
+    0 12px 25px rgba(0, 80, 35, 0.12);
+}
+
+#gotvHome .visual-card h3 {
+  color: #173c29;
+}
+
+#gotvHome .service-action {
+  background: linear-gradient(135deg, #d71920, #a90e16);
+  color: #fff;
+  border-radius: 8px;
+}
+
+#gotvHome .service-action:hover {
+  background: linear-gradient(135deg, #07833d, #05632e);
+}
+    /* GOTV PREMIUM CARD FINISH */
+#gotvHome .visual-card {
+  border: 1px solid rgba(215, 25, 32, 0.12);
+  border-top: 4px solid #07833d;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#gotvHome .visual-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(215, 25, 32, 0.16);
+}
+
+#gotvHome .visual-card-content {
+  background: linear-gradient(180deg, #ffffff, #fff8f8);
+}
+
+#gotvHome .visual-card p {
+  color: #53665b;
+}
+    /* GOTV BRANDED SECTION HEADING */
+#gotvHome .section-heading {
+  background: linear-gradient(120deg, #c8101e, #e32636 55%, #07833d);
+  padding: 24px 18px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 20px rgba(160, 0, 20, 0.18);
+}
+
+#gotvHome .section-heading h2,
+#gotvHome .section-heading p {
+  color: #ffffff;
+}
+
+#gotvHome .section-heading h2 {
+  font-weight: 800;
+}
+
+#gotvHome .section-heading p {
+  opacity: .95;
+}
   </style>
 </head>
 <body>

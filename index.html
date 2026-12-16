@@ -4966,14 +4966,8 @@ function renderPackageTable(service, targetId) {
 renderPackageTable("DStv", "dstv-packages-display");
 renderPackageTable("GOtv", "gotv-packages-display");
 
-
-// OPEN PACKAGES FROM HOMEPAGE
-document.addEventListener("click", function(event) {
-  const button = event.target.closest("[data-open-packages]");
-
-  if (!button) return;
-
-  const service = button.dataset.openPackages;
+// OPEN DStv AND GOtv PACKAGES
+window.openHomePackages = function(service) {
 
   const dstvSection = document.getElementById("dstv-packages-home");
   const gotvSection = document.getElementById("gotv-packages-home");
@@ -4983,13 +4977,19 @@ document.addEventListener("click", function(event) {
   dstvSection.hidden = service !== "DStv";
   gotvSection.hidden = service !== "GOtv";
 
+  const targetId = service === "DStv"
+    ? "dstv-packages-display"
+    : "gotv-packages-display";
+
+  renderPackageTable(service, targetId);
+
   const target = service === "DStv" ? dstvSection : gotvSection;
 
   target.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-});
+};
   </script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {

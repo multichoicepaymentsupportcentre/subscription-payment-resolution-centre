@@ -4468,7 +4468,9 @@ document.addEventListener("click", event => {
 
     if (!action) return;
 
-    const target = action.getAttribute("href").slice(1);
+    const href = action.getAttribute("href");
+if (!href || !href.startsWith("#")) return;
+const target = href.slice(1);
 
     if (target === "home" || viewIds.includes(target)) {
         event.preventDefault();

@@ -4966,31 +4966,7 @@ function renderPackageTable(service, targetId) {
 renderPackageTable("DStv", "dstv-packages-display");
 renderPackageTable("GOtv", "gotv-packages-display");
 
-// Keep the old Packages & Offers page working temporarily
-document.addEventListener("click", function(event) {
-  const button = event.target.closest("[data-package-service]");
 
-  if (button) {
-    const service = button.dataset.packageService;
-    const selection = document.getElementById("packages-service-selection");
-    const display = document.getElementById("packages-display");
-
-    if (!selection || !display) return;
-
-    selection.hidden = true;
-    display.hidden = false;
-
-    document.getElementById("packages-main-title").hidden = true;
-    document.getElementById("packages-main-description").hidden = true;
-
-    renderPackageTable(service, "packages-display");
-  }
-
-  if (event.target.closest("#change-package-service")) {
-    document.getElementById("packages-display").hidden = true;
-    document.getElementById("packages-service-selection").hidden = false;
-  }
-});
 // OPEN PACKAGES FROM HOMEPAGE
 document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-open-packages]");

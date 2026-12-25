@@ -3727,6 +3727,58 @@ button {
     outline: 3px solid #0876d1;
     outline-offset: 4px;
 }
+/* CLEAN, DEDICATED PACKAGE VIEW */
+#homeView.packages-mode .hero,
+#homeView.packages-mode #services > .section-heading,
+#homeView.packages-mode .dstv-service-grid,
+#homeView.packages-mode #gotvHome,
+#homeView.packages-mode .promo-grid {
+    display: none !important;
+}
+
+#homeView.packages-mode #services {
+    padding-top: 15px;
+}
+
+#homeFooter.packages-mode {
+    display: none !important;
+}   
+/* PREMIUM PACKAGE BACK BUTTON */
+.package-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin: 0 0 24px;
+    border: 1px solid #d5e4f5;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #edf4fc);
+    color: #0756a5;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 45, 95, 0.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.package-back-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(0, 45, 95, 0.17);
+}
+
+/* GOtv BUTTON BRAND STYLING */
+#gotv-packages-home .package-back-button {
+    color: #c51f2b;
+    border-color: #f2d8da;
+    background: linear-gradient(145deg, #ffffff, #fff1f1);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.package-back-button:focus-visible {
+    outline: 3px solid #0876d1;
+    outline-offset: 3px;
+} 
   </style>
 </head>
 <body>
@@ -3889,6 +3941,11 @@ alt="Premium Subscription Upgrade">
 </div>
 <!-- DStv Packages -->
 <section id="dstv-packages-home" class="home-packages-section" hidden>
+ <button type="button"
+        class="package-back-button"
+        onclick="closeHomePackages()">
+  ← Back to Services
+</button>
   <div class="home-packages-heading">
     <h2>DStv Packages & Monthly Prices</h2>
     <p>Explore available DStv packages and channel details.</p>
@@ -3996,6 +4053,11 @@ alt="Premium Subscription Upgrade">
 <!-- END GOtv Homepage Services -->
         <!-- GOtv Packages -->
 <section id="gotv-packages-home" class="home-packages-section" hidden>
+ <button type="button"
+        class="package-back-button"
+        onclick="closeHomePackages()">
+  ← Back to Services
+</button>
   <div class="home-packages-heading">
     <h2>GOtv Packages & Monthly Prices</h2>
     <p>Explore available GOtv packages and channel details.</p>
@@ -4999,11 +5061,25 @@ renderPackageTable("GOtv", "gotv-packages-display");
 
 // OPEN DStv AND GOtv PACKAGES
 window.openHomePackages = function(service) {
+
+  const homeView = document.getElementById("homeView");
+  const homeFooter = document.getElementById("homeFooter");
+
   const dstvSection = document.getElementById("dstv-packages-home");
   const gotvSection = document.getElementById("gotv-packages-home");
 
-  if (!dstvSection || !gotvSection) return;
+  if (!homeView || !dstvSection || !gotvSection) return;
 
+  if (service !== "DStv" && service !== "GOtv") return;
+
+  // Switch to dedicated package view
+  homeView.classList.add("packages-mode");
+
+  if (homeFooter) {
+    homeFooter.classList.add("packages-mode");
+  }
+
+  // Display only the selected brand
   dstvSection.hidden = service !== "DStv";
   gotvSection.hidden = service !== "GOtv";
 
@@ -5013,7 +5089,9 @@ window.openHomePackages = function(service) {
 
   renderPackageTable(service, targetId);
 
-  const target = service === "DStv" ? dstvSection : gotvSection;
+  const target = service === "DStv"
+    ? dstvSection
+    : gotvSection;
 
   target.scrollIntoView({
     behavior: "smooth",

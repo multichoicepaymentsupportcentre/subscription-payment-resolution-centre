@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#073b86">
   <title>MultiChoice Customer Support Centre</title>
   <style>
@@ -3779,6 +3779,143 @@ button {
     outline: 3px solid #0876d1;
     outline-offset: 3px;
 } 
+
+/* Responsive compatibility improvements (kept outside the service-card styles). */
+html {
+    scroll-padding-top: calc(82px + env(safe-area-inset-top, 0px));
+}
+
+.site-header {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-right: calc(14px + env(safe-area-inset-right, 0px));
+    padding-left: calc(14px + env(safe-area-inset-left, 0px));
+}
+
+.service-page {
+    min-height: calc(100vh - 90px);
+    min-height: calc(100svh - 90px);
+    padding-right: calc(20px + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(20px + env(safe-area-inset-left, 0px));
+}
+
+.welcome-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(30px + env(safe-area-inset-top, 0px));
+    padding-right: calc(18px + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(18px + env(safe-area-inset-left, 0px));
+}
+
+.package-table-wrapper {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.package-table-wrapper:focus-visible,
+.mobile-menu-button:focus-visible,
+.main-nav a:focus-visible,
+.service-page button:focus-visible,
+.service-page a:focus-visible {
+    outline: 3px solid #0876d1;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        padding-right: calc(16px + env(safe-area-inset-right, 0px));
+        padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    }
+
+    .mobile-menu-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .main-nav a {
+        min-height: 44px;
+        padding: 12px 8px;
+    }
+
+    .service-page .field input,
+    .service-page .field select,
+    .service-page .field textarea {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .package-table-wrapper,
+    #packages .package-table-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        overflow-x: auto !important;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .package-table,
+    #packages .package-table {
+        width: 620px !important;
+        min-width: 620px !important;
+        table-layout: auto !important;
+    }
+
+    .package-table th,
+    .package-table td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .table-package-name {
+        font-size: 12px !important;
+    }
+
+    .table-package-price {
+        font-size: 14px !important;
+    }
+
+    .service-page {
+        padding-right: calc(12px + env(safe-area-inset-right, 0px));
+        padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+        padding-left: calc(12px + env(safe-area-inset-left, 0px));
+    }
+
+    .service-page > .page-shell {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    #subscription-payment .page-shell {
+        padding-right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+        padding-left: calc(12px + env(safe-area-inset-left, 0px)) !important;
+    }
+
+    .site-footer {
+        padding-right: calc(20px + env(safe-area-inset-right, 0px));
+        padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        padding-left: calc(20px + env(safe-area-inset-left, 0px));
+    }
+}
+
+@media (max-width: 380px) {
+    .service-page .form-main {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    #subscription-payment .form-main {
+        padding-right: calc(14px + env(safe-area-inset-right, 0px)) !important;
+        padding-left: calc(14px + env(safe-area-inset-left, 0px)) !important;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -4093,10 +4230,26 @@ alt="Premium Subscription Upgrade">
         <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
-          <h1 class="form-title"></h1>
-<p class="form-intro"></p>
+          <h1 class="form-title">Subscription Support Request</h1>
+<p class="form-intro">This form sends a support request to our team. It does not process a payment or renew your subscription.</p>
            
 
+</div>
+
+<div id="subscription-service-selection" hidden>
+  <div class="support-heading">
+    <span class="support-eyebrow">CUSTOMER SUPPORT</span>
+    <h2>Select your TV service</h2>
+    <p>Choose DStv or GOtv to continue.</p>
+  </div>
+  <div class="decoder-choice-buttons">
+    <button type="button" class="decoder-choice dstv-choice" data-service="DStv" aria-label="Continue with DStv">
+      <span class="welcome-logo dstv-logo">DStv</span>
+    </button>
+    <button type="button" class="decoder-choice gotv-choice" data-service="GOtv" aria-label="Continue with GOtv">
+      <span class="welcome-logo gotv-logo">GOtv</span>
+    </button>
+  </div>
 </div>
 
 <div id="subscription-category-selection" hidden>
@@ -4121,8 +4274,8 @@ alt="Premium Subscription Upgrade">
       </span>
 
       <span class="category-text">
-        <strong>Pay Subscription</strong>
-        <small id="payment-description">Renew your subscription securely.</small>
+        <strong>Subscription Payment Support</strong>
+        <small id="payment-description">Get help with a subscription payment. No payment is processed here.</small>
       </span>
 
       <span class="category-arrow">→</span>
@@ -4275,7 +4428,7 @@ alt="Premium Subscription Upgrade">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Payment Assistance</div>
             <h1 class="form-title">Payment Complaints</h1>
-            <p class="form-intro">Tell us about a payment issue so the support team can review the information you provide.</p>
+            <p class="form-intro">Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.</p>
             <form id="paymentComplaintForm">
               <div class="form-grid">
                 <div class="field"><label for="pay-name">Full Name <span class="required">*</span></label><input id="pay-name" name="full_name" type="text" required></div>
@@ -4511,21 +4664,80 @@ alt="Premium Subscription Upgrade">
     const homeView = document.getElementById("homeView");
     const nav = document.getElementById("mainNav");
 
+    const subscriptionServiceStorageKey = "multichoice-subscription-service";
+
+    function isSubscriptionService(service) {
+      return service === "DStv" || service === "GOtv";
+    }
+
+    function getSelectedSubscriptionService() {
+      const selectedField = document.getElementById("selected-subscription-service");
+      if (isSubscriptionService(selectedField?.value)) return selectedField.value;
+
+      try {
+        const storedService = sessionStorage.getItem(subscriptionServiceStorageKey);
+        return isSubscriptionService(storedService) ? storedService : "";
+      } catch (error) {
+        return "";
+      }
+    }
+
+    function setSelectedSubscriptionService(service) {
+      if (!isSubscriptionService(service)) return false;
+
+      const selectedField = document.getElementById("selected-subscription-service");
+      const subService = document.getElementById("sub-service");
+      const display = document.getElementById("sub-service-display");
+      const paymentDescription = document.getElementById("payment-description");
+
+      if (selectedField) selectedField.value = service;
+      if (subService) subService.value = service;
+      if (display) display.value = service;
+      if (paymentDescription) paymentDescription.textContent = "Get help with a " + service + " subscription payment. This form does not process payments or renew subscriptions.";
+
+      const categoryPanel = document.getElementById("subscription-category-selection");
+      if (categoryPanel) {
+        categoryPanel.classList.toggle("dstv-support-theme", service === "DStv");
+        categoryPanel.classList.toggle("gotv-support-theme", service === "GOtv");
+      }
+
+      try {
+        sessionStorage.setItem(subscriptionServiceStorageKey, service);
+      } catch (error) {
+        // The current page still works when browser storage is unavailable.
+      }
+
+      return true;
+    }
+
+    function showSubscriptionStage() {
+      const serviceSelection = document.getElementById("subscription-service-selection");
+      const categoryPanel = document.getElementById("subscription-category-selection");
+      const subscriptionForm = document.getElementById("subscription-form");
+      const service = getSelectedSubscriptionService();
+
+      if (service) {
+        setSelectedSubscriptionService(service);
+        if (serviceSelection) serviceSelection.hidden = true;
+        if (categoryPanel) categoryPanel.hidden = false;
+      } else {
+        if (serviceSelection) serviceSelection.hidden = false;
+        if (categoryPanel) categoryPanel.hidden = true;
+      }
+
+      if (subscriptionForm) subscriptionForm.hidden = true;
+    }
+
     function showView(pageId, updateHistory = true, scrollTarget = null) {
       const isHome = pageId === "home" || pageId === "services";
+      const welcomeView = document.getElementById("welcomeView");
+      if (welcomeView) welcomeView.hidden = true;
       homeView.hidden = !isHome;
       viewIds.forEach(id => {
         const element = document.getElementById(id);
         if (element) element.hidden = isHome || id !== pageId;
       });
-      // RESTORE SUBSCRIPTION CATEGORY SCREEN
-if (pageId === "subscription-payment") {
-  const categoryPanel = document.getElementById("subscription-category-selection");
-  const subscriptionForm = document.getElementById("subscription-form");
-
-  if (categoryPanel) categoryPanel.hidden = false;
-  if (subscriptionForm) subscriptionForm.hidden = true;
-}
+      if (pageId === "subscription-payment") showSubscriptionStage();
       document.querySelectorAll(".main-nav a").forEach(link => {
         link.classList.toggle("active", link.dataset.page === pageId || (isHome && link.dataset.page === "home"));
       });
@@ -4765,7 +4977,7 @@ transaction_reference:
 };
       try {
         await insertRow("support_enquiries", data);
-        setStatus("subscription-status", "Your subscription assistance request has been submitted successfully.", "success");
+        setStatus("subscription-status", "Your subscription support request was submitted successfully. No payment was processed and your subscription was not renewed.", "success");
         form.reset();
         const name = form.elements.namedItem("full_name");
         name.readOnly = false;
@@ -4813,7 +5025,7 @@ const data = {
       try {
         // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
         await insertRow("support_enquiries", data);
-        setStatus("payment-status", "Your payment complaint has been submitted successfully.", "success");
+        setStatus("payment-status", "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment.", "success");
         form.reset();
       } catch (error) {
         console.error("Payment complaint submission error:", error);
@@ -4842,7 +5054,11 @@ const data = {
       };
       try {
         await insertRow("support_enquiries", data);
-        setStatus("enquiry-status", "Your enquiry has been submitted successfully.", "success");
+        const isPaymentEnquiry = form.elements.namedItem("service").value === "Payment Enquiry";
+        const successMessage = isPaymentEnquiry
+          ? "Your payment-support enquiry was submitted successfully. This website did not process a payment."
+          : "Your enquiry has been submitted successfully.";
+        setStatus("enquiry-status", successMessage, "success");
         form.reset();
       } catch (error) {
         console.error("Customer enquiry submission error:", error);
@@ -5023,7 +5239,7 @@ function renderPackageTable(service, targetId) {
     '<p>Find the right entertainment experience for your home.</p>' +
     '</div>' +
 
-    '<div class="package-table-wrapper">' +
+    '<div class="package-table-wrapper" role="region" aria-label="' + service + ' package prices and details; scroll horizontally to view all columns" tabindex="0">' +
     '<table class="package-table">' +
 
     '<thead><tr>' +
@@ -5093,37 +5309,15 @@ window.openHomePackages = function(service) {
   </script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {
-
- const serviceScreen = null;
   const categoryScreen = document.getElementById("subscription-category-selection");
   const subscriptionForm = document.getElementById("subscription-form");
 
-  const selectedService = document.getElementById("selected-subscription-service");
-  const paymentDescription = document.getElementById("payment-description");
   const selectedCategory = document.getElementById("selected-subscription-category");
 
-  // DStv and GOtv selection
+  // DStv and GOtv subscription navigation, including direct route entry.
  document.querySelectorAll("#subscription-service-selection .decoder-choice").forEach(button => {
     button.addEventListener("click", function () {
-
-      selectedService.value = this.getAttribute("data-service") || "";
-      document.getElementById("sub-service").value = selectedService.value;
-
-document.getElementById("sub-service-display").value =
-  selectedService.value;
-paymentDescription.textContent =
-  "Renew your " + selectedService.value + " subscription securely.";
-      serviceScreen.hidden = true;
-      categoryScreen.hidden = false;
-categoryScreen.classList.toggle(
-    "dstv-support-theme",
-    selectedService.value === "DStv"
-);
-
-categoryScreen.classList.toggle(
-    "gotv-support-theme",
-    selectedService.value === "GOtv"
-);
+      if (setSelectedSubscriptionService(this.dataset.service)) showSubscriptionStage();
     });
   });
 
@@ -5132,21 +5326,14 @@ document.querySelectorAll(".subscription-category").forEach(button => {
   button.addEventListener("click", function () {
     selectedCategory.value = this.dataset.category;
 
-    const service = selectedService.value;
+    const service = getSelectedSubscriptionService();
 
     if (!service) {
       alert("Please select DStv or GOtv first.");
       return;
     }
 
-    document.getElementById("sub-service").value = service;
-    document.getElementById("sub-service-display").value = service;
-
-    paymentDescription.textContent =
-      "Renew your " + service + " subscription securely.";
-
-    categoryScreen.classList.toggle("dstv-support-theme", service === "DStv");
-    categoryScreen.classList.toggle("gotv-support-theme", service === "GOtv");
+    setSelectedSubscriptionService(service);
 
     categoryScreen.hidden = true;
     subscriptionForm.hidden = false;
@@ -5166,13 +5353,7 @@ document.addEventListener("click", function(event) {
 
   const service = button.dataset.service;
 
-  const selectedField = document.getElementById("selected-subscription-service");
-  const subService = document.getElementById("sub-service");
-  const display = document.getElementById("sub-service-display");
-
-  if (selectedField) selectedField.value = service;
-  if (subService) subService.value = service;
-  if (display) display.value = service;
+  setSelectedSubscriptionService(service);
 
   document.querySelector(".dstv-service-grid").hidden = service !== "DStv";
   document.getElementById("gotvHome").hidden = service !== "GOtv";

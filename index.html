@@ -4079,10 +4079,6 @@ alt="Premium Subscription Upgrade">
 <!-- DStv Packages -->
 <section id="dstv-packages-home" class="home-packages-section" hidden>
 
-  <div class="home-packages-heading">
-    <h2>DStv Packages & Monthly Prices</h2>
-    <p>Explore available DStv packages and channel details.</p>
-  </div>
   <div id="dstv-packages-display"></div>
 </section>        
 
@@ -4187,10 +4183,6 @@ alt="Premium Subscription Upgrade">
         <!-- GOtv Packages -->
 <section id="gotv-packages-home" class="home-packages-section" hidden>
 
-  <div class="home-packages-heading">
-    <h2>GOtv Packages & Monthly Prices</h2>
-    <p>Explore available GOtv packages and channel details.</p>
-  </div>
   <div id="gotv-packages-display"></div>
 </section>
     
@@ -4710,45 +4702,98 @@ alt="Premium Subscription Upgrade">
       return true;
     }
 
-    function showSubscriptionStage() {
+    const appHistoryStateKey = "multiChoiceNavigation";
+
+    function createAppNavigationState(page, screen, service = "", category = "") {
+      return { page, screen, service: isSubscriptionService(service) ? service : "", category: category || "" };
+    }
+
+    function sameAppNavigationState(first, second) {
+      return !!first && !!second && first.page === second.page && first.screen === second.screen && first.service === second.service && first.category === second.category;
+    }
+
+    function pushAppNavigationState(state, url) {
+      const current = history.state?.[appHistoryStateKey];
+      if (sameAppNavigationState(current, state)) return false;
+
+      history.pushState({ ...(history.state || {}), [appHistoryStateKey]: state }, "", url);
+      return true;
+    }
+
+    function replaceAppNavigationState(state) {
+      history.replaceState({ ...(history.state || {}), [appHistoryStateKey]: state }, "", window.location.href);
+    }
+
+    function renderSubscriptionStage(state) {
       const serviceSelection = document.getElementById("subscription-service-selection");
       const categoryPanel = document.getElementById("subscription-category-selection");
       const subscriptionForm = document.getElementById("subscription-form");
-      const service = getSelectedSubscriptionService();
+      const service = isSubscriptionService(state.service) ? state.service : getSelectedSubscriptionService();
+      const screen = isSubscriptionService(service) ? state.screen : "service-selection";
 
       if (service) {
         setSelectedSubscriptionService(service);
-        if (serviceSelection) serviceSelection.hidden = true;
-        if (categoryPanel) categoryPanel.hidden = false;
+        const selectedCategory = document.getElementById("selected-subscription-category");
+        if (selectedCategory && state.category) selectedCategory.value = state.category;
       } else {
-        if (serviceSelection) serviceSelection.hidden = false;
-        if (categoryPanel) categoryPanel.hidden = true;
+        const selectedField = document.getElementById("selected-subscription-service");
+        if (selectedField) selectedField.value = "";
       }
 
-      if (subscriptionForm) subscriptionForm.hidden = true;
+      if (serviceSelection) serviceSelection.hidden = screen !== "service-selection";
+      if (categoryPanel) categoryPanel.hidden = screen !== "categories";
+      if (subscriptionForm) subscriptionForm.hidden = screen !== "form";
     }
 
-    function showView(pageId, updateHistory = true, scrollTarget = null) {
-      const isHome = pageId === "home" || pageId === "services";
+    function renderAppNavigationState(state, scrollTarget = null) {
       const welcomeView = document.getElementById("welcomeView");
-      if (welcomeView) welcomeView.hidden = true;
-      homeView.hidden = !isHome;
+      const isWelcome = state.page === "welcome";
+      const isHome = state.page === "home" || state.page === "services";
+
+      if (welcomeView) welcomeView.hidden = !isWelcome;
+      homeView.hidden = isWelcome || !isHome;
       viewIds.forEach(id => {
         const element = document.getElementById(id);
-        if (element) element.hidden = isHome || id !== pageId;
+        if (element) element.hidden = isWelcome || isHome || id !== state.page;
       });
-      if (pageId === "subscription-payment") showSubscriptionStage();
+
+      if (state.page === "subscription-payment") renderSubscriptionStage(state);
+
+      if (isHome && state.screen === "service" && isSubscriptionService(state.service)) {
+        setSelectedSubscriptionService(state.service);
+        const dstvGrid = document.querySelector(".dstv-service-grid");
+        const gotvHome = document.getElementById("gotvHome");
+        const dstvPackages = document.getElementById("dstv-packages-home");
+        const gotvPackages = document.getElementById("gotv-packages-home");
+        if (dstvGrid) dstvGrid.hidden = state.service !== "DStv";
+        if (gotvHome) gotvHome.hidden = state.service !== "GOtv";
+        if (dstvPackages) dstvPackages.hidden = true;
+        if (gotvPackages) gotvPackages.hidden = true;
+        homeView.classList.remove("packages-mode");
+        document.getElementById("homeFooter")?.classList.remove("packages-mode");
+      }
+
       document.querySelectorAll(".main-nav a").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === pageId || (isHome && link.dataset.page === "home"));
+        link.classList.toggle("active", link.dataset.page === state.page || (isHome && link.dataset.page === "home"));
       });
       nav.classList.remove("open");
-      document.getElementById("mobileMenuButton").setAttribute("aria-expanded", "false");
-      if (updateHistory) history.pushState({ page: pageId }, "", "#" + pageId);
+      document.getElementById("mobileMenuButton")?.setAttribute("aria-expanded", "false");
+
       if (scrollTarget) {
         requestAnimationFrame(() => document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       }
+    }
+
+    function showView(pageId, updateHistory = true, scrollTarget = null) {
+      const service = getSelectedSubscriptionService();
+      const screen = pageId === "subscription-payment"
+        ? (service ? "categories" : "service-selection")
+        : pageId === "home" ? "home" : "page";
+      const state = createAppNavigationState(pageId, screen, service);
+      if (updateHistory) pushAppNavigationState(state, "#" + pageId);
+      renderAppNavigationState(state, scrollTarget);
     }
 // Make all homepage service cards clickable
 document.addEventListener("click", event => {
@@ -4785,9 +4830,6 @@ const target = href.slice(1);
     event.preventDefault();
     showView(target, true);
 
-    if (target === "subscription-payment") {
-        window.location.hash = "subscription-payment";
-    }
 }
     });
 
@@ -4796,32 +4838,37 @@ const target = href.slice(1);
       document.getElementById("mobileMenuButton").setAttribute("aria-expanded", String(isOpen));
     });
 
-   function routeFromHash(updateHistory = false) {
-  const hash = window.location.hash.slice(1);
+    function routeFromHash(historyState = history.state?.[appHistoryStateKey]) {
+      const hash = window.location.hash.slice(1);
+      let state = historyState;
 
-  if (!hash) {
-    document.getElementById("welcomeView").hidden = false;
-    homeView.hidden = true;
+      const stateMatchesLocation = state && typeof state.screen === "string" && (
+        (state.page === "welcome" && !hash) ||
+        (state.page !== "welcome" && state.page === hash)
+      ) && (state.page !== "subscription-payment" || ["service-selection", "categories", "form"].includes(state.screen));
 
-    viewIds.forEach(id => {
-      const element = document.getElementById(id);
-      if (element) element.hidden = true;
-    });
+      if (!stateMatchesLocation) {
+        if (!hash) {
+          state = createAppNavigationState("welcome", "welcome");
+        } else if (hash === "subscription-payment") {
+          const service = getSelectedSubscriptionService();
+          state = createAppNavigationState(hash, service ? "categories" : "service-selection", service);
+        } else if (hash === "home") {
+          state = createAppNavigationState("home", "home", getSelectedSubscriptionService());
+        } else if (hash === "services" || viewIds.includes(hash)) {
+          state = createAppNavigationState(hash, "page");
+        } else {
+          state = createAppNavigationState("welcome", "welcome");
+        }
 
-    return;
-  }
+        replaceAppNavigationState(state);
+      }
 
-  if (hash === "services") {
-    showView("services", updateHistory, "services");
-  } else if (hash === "home" || viewIds.includes(hash)) {
-    showView(hash, updateHistory);
-  } else {
-    document.getElementById("welcomeView").hidden = false;
-    homeView.hidden = true;
-  }
-}
-    window.addEventListener("popstate", () => routeFromHash(false));
-    routeFromHash(false);
+      renderAppNavigationState(state, state.page === "services" ? "services" : null);
+    }
+
+    window.addEventListener("popstate", event => routeFromHash(event.state?.[appHistoryStateKey]));
+    routeFromHash();
 
     async function insertRow(table, data) {
       const { error } = await supabaseClient.from(table).insert([data]);
@@ -5309,7 +5356,6 @@ window.openHomePackages = function(service) {
   </script>
   <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const categoryScreen = document.getElementById("subscription-category-selection");
   const subscriptionForm = document.getElementById("subscription-form");
 
   const selectedCategory = document.getElementById("selected-subscription-category");
@@ -5317,7 +5363,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // DStv and GOtv subscription navigation, including direct route entry.
  document.querySelectorAll("#subscription-service-selection .decoder-choice").forEach(button => {
     button.addEventListener("click", function () {
-      if (setSelectedSubscriptionService(this.dataset.service)) showSubscriptionStage();
+      const service = this.dataset.service;
+      if (!setSelectedSubscriptionService(service)) return;
+
+      const state = createAppNavigationState("subscription-payment", "categories", service);
+      pushAppNavigationState(state, "#subscription-payment");
+      renderAppNavigationState(state);
     });
   });
 
@@ -5334,9 +5385,9 @@ document.querySelectorAll(".subscription-category").forEach(button => {
     }
 
     setSelectedSubscriptionService(service);
-
-    categoryScreen.hidden = true;
-    subscriptionForm.hidden = false;
+    const state = createAppNavigationState("subscription-payment", "form", service, selectedCategory.value);
+    pushAppNavigationState(state, "#subscription-payment");
+    renderAppNavigationState(state);
 
     subscriptionForm.scrollIntoView({
       behavior: "smooth",
@@ -5353,17 +5404,11 @@ document.addEventListener("click", function(event) {
 
   const service = button.dataset.service;
 
-  setSelectedSubscriptionService(service);
+  if (!setSelectedSubscriptionService(service)) return;
 
-  document.querySelector(".dstv-service-grid").hidden = service !== "DStv";
-  document.getElementById("gotvHome").hidden = service !== "GOtv";
-document.getElementById("dstv-packages-home").hidden = true;
-document.getElementById("gotv-packages-home").hidden = true;
-  
-  document.getElementById("welcomeView").hidden = true;
-  document.getElementById("homeView").hidden = false;
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const state = createAppNavigationState("home", "service", service);
+  pushAppNavigationState(state, "#home");
+  renderAppNavigationState(state);
 });
 });   
 </script>

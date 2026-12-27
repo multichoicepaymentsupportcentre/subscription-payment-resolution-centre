@@ -4790,12 +4790,14 @@ alt="Premium Subscription Upgrade">
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Supabase publishable key. This is intended for browser use; database access is controlled by RLS policies.
     const SUPABASE_URL = "https://fdhmrmdmpbommoshbmjt.supabase.co";
     const SUPABASE_KEY = "sb_publishable_OT6IIXb5SVOhH1lkkw7ELQ_UAIuYJKv";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
 
   const viewIds = ["subscription-payment", "payment-complaint", "tracking", "complaint", "my-account"];
     const homeView = document.getElementById("homeView");
@@ -5006,12 +5008,41 @@ alt="Premium Subscription Upgrade">
 
     const subscriptionFormStorageKey = "multichoice-subscription-form-values";
     const paymentFormStorageKey = "multichoice-payment-form-values";
+    const paymentReversalStorageKeys = {
+      DStv: "multichoice-payment-reversal-dstv-form-values",
+      GOtv: "multichoice-payment-reversal-gotv-form-values"
+    };
+    const safePersistentFieldNames = new Set([
+      "service",
+      "selected_service",
+      "support_category",
+      "full_name",
+      "phone",
+      "iuc_number",
+      "amount_paid",
+      "transaction_reference",
+      "complaint",
+      "package",
+      "current_package",
+      "problem_type",
+      "payment_method",
+      "request_type"
+    ]);
+    function getPaymentFormStorageKey(form) {
+      if (!form) return paymentFormStorageKey;
+      const requestType = form.elements.namedItem("request_type")?.value;
+      const service = form.elements.namedItem("service")?.value;
+      if (requestType === "Payment Reversal" && isSubscriptionService(service)) {
+        return paymentReversalStorageKeys[service];
+      }
+      return paymentFormStorageKey;
+    }
 
     function saveFormValues(form, storageKey) {
       if (!form) return;
       const values = {};
       Array.from(form.elements).forEach(field => {
-        if (!field.name || field.type === "submit" || field.type === "button") return;
+        if (!field.name || !safePersistentFieldNames.has(field.name) || field.type === "submit" || field.type === "button") return;
         values[field.name] = field.type === "checkbox" || field.type === "radio"
           ? field.checked
           : field.value;
@@ -5032,6 +5063,20 @@ alt="Premium Subscription Upgrade">
         values = {};
       }
       if (!values || typeof values !== "object") return;
+
+      const sanitizedValues = {};
+      Object.entries(values).forEach(([name, value]) => {
+        if (safePersistentFieldNames.has(name)) sanitizedValues[name] = value;
+      });
+      try {
+        if (Object.keys(sanitizedValues).length) {
+          sessionStorage.setItem(storageKey, JSON.stringify(sanitizedValues));
+        } else {
+          sessionStorage.removeItem(storageKey);
+        }
+      } catch (error) {
+        // Form persistence is optional when browser storage is unavailable.
+      }
 
       Object.entries(values).forEach(([name, value]) => {
         if (protectedNames.includes(name)) return;
@@ -5059,7 +5104,10 @@ alt="Premium Subscription Upgrade">
       const isPaymentReversal = requestType === "Payment Reversal";
       const page = isPaymentReversal ? "payment-complaint" : "subscription-payment";
       const state = createAppNavigationState(page, "form", service, requestType, requestType);
-      if (pushAppNavigationState(state, "#" + page)) renderAppNavigationState(state);
+      const url = isPaymentReversal
+        ? "#payment-reversal-" + service.toLowerCase()
+        : "#" + page;
+      if (pushAppNavigationState(state, url)) renderAppNavigationState(state);
     }
 
     function renderSubscriptionStage(state) {
@@ -5113,7 +5161,8 @@ alt="Premium Subscription Upgrade">
       if (state.page === "subscription-payment") renderSubscriptionStage(state);
       if (state.page === "payment-complaint") {
         configurePaymentComplaintRequest(state);
-        restoreFormValues(document.getElementById("paymentComplaintForm"), paymentFormStorageKey, [
+        const paymentForm = document.getElementById("paymentComplaintForm");
+        restoreFormValues(paymentForm, getPaymentFormStorageKey(paymentForm), [
           "service",
           "request_type"
         ]);
@@ -5230,12 +5279,38 @@ document.addEventListener("keydown", event => {
       let state = historyState;
       const packageRoute = hash.match(/^packages-(dstv|gotv)$/i);
       const packageService = packageRoute ? (packageRoute[1].toLowerCase() === "dstv" ? "DStv" : "GOtv") : "";
+      const paymentReversalRoute = hash.match(/^payment-reversal-(dstv|gotv)$/i);
+      const paymentReversalService = paymentReversalRoute
+        ? (paymentReversalRoute[1].toLowerCase() === "dstv" ? "DStv" : "GOtv")
+        : "";
+      if (paymentReversalRoute) {
+        setSelectedSubscriptionService(paymentReversalService);
+        const paymentReversalState = createAppNavigationState(
+          "payment-complaint",
+          "form",
+          paymentReversalService,
+          "Payment Reversal",
+          "Payment Reversal"
+        );
+        replaceAppNavigationState(paymentReversalState);
+        renderAppNavigationState(paymentReversalState);
+        return;
+      }
 
       const packageStateMatchesLocation = packageRoute && state?.page === "home" && state.screen === "packages" && state.service === packageService;
+      const paymentReversalStateMatchesLocation = paymentReversalRoute
+        && state?.page === "payment-complaint"
+        && state?.service === paymentReversalService
+        && state?.requestType === "Payment Reversal";
+      const genericPaymentStateMatchesLocation = hash === "payment-complaint"
+        && state?.page === "payment-complaint"
+        && state?.requestType !== "Payment Reversal";
       const stateMatchesLocation = state && typeof state.screen === "string" && (
         (state.page === "welcome" && !hash) ||
-        (state.page !== "welcome" && state.page === hash) ||
-        packageStateMatchesLocation
+        (state.page !== "welcome" && state.page === hash && hash !== "payment-complaint") ||
+        genericPaymentStateMatchesLocation ||
+        packageStateMatchesLocation ||
+        paymentReversalStateMatchesLocation
       ) && (state.page !== "subscription-payment" || ["service-selection", "categories", "form"].includes(state.screen));
 
       if (!stateMatchesLocation) {
@@ -5243,9 +5318,20 @@ document.addEventListener("keydown", event => {
           state = createAppNavigationState("welcome", "welcome");
         } else if (packageRoute) {
           state = createAppNavigationState("home", "packages", packageService);
+        } else if (paymentReversalRoute) {
+          setSelectedSubscriptionService(paymentReversalService);
+          state = createAppNavigationState(
+            "payment-complaint",
+            "form",
+            paymentReversalService,
+            "Payment Reversal",
+            "Payment Reversal"
+          );
         } else if (hash === "subscription-payment") {
           const service = getSelectedSubscriptionService();
           state = createAppNavigationState(hash, service ? "categories" : "service-selection", service);
+        } else if (hash === "payment-complaint") {
+          state = createAppNavigationState(hash, "form");
         } else if (hash === "home") {
           state = createAppNavigationState("home", "home", getSelectedSubscriptionService());
         } else if (hash === "services" || viewIds.includes(hash)) {
@@ -5260,7 +5346,18 @@ document.addEventListener("keydown", event => {
       renderAppNavigationState(state, state.page === "services" ? "services" : null);
     }
 
+    window.routeFromHash = routeFromHash;
+
     window.addEventListener("popstate", event => routeFromHash(event.state?.[appHistoryStateKey]));
+    window.addEventListener("hashchange", () => {
+      routeFromHash();
+    });
+    window.addEventListener("pageshow", () => {
+      const hash = window.location.hash.slice(1);
+      if (/^payment-reversal-(dstv|gotv)$/i.test(hash)) {
+        routeFromHash();
+      }
+    });
     routeFromHash();
 
     const subscriptionFormForPersistence = document.getElementById("subscription-form");
@@ -5280,17 +5377,75 @@ document.addEventListener("keydown", event => {
     if (paymentFormForPersistence) {
       ["input", "change"].forEach(eventName => {
         paymentFormForPersistence.addEventListener(eventName, () => {
-          saveFormValues(paymentFormForPersistence, paymentFormStorageKey);
+          saveFormValues(paymentFormForPersistence, getPaymentFormStorageKey(paymentFormForPersistence));
         });
       });
       window.addEventListener("pagehide", () => {
-        saveFormValues(paymentFormForPersistence, paymentFormStorageKey);
+        saveFormValues(paymentFormForPersistence, getPaymentFormStorageKey(paymentFormForPersistence));
       });
     }
 
+    async function fingerprintSubmission(data) {
+      const canonical = JSON.stringify(data, Object.keys(data).sort());
+      if (window.crypto?.subtle) {
+        const bytes = new TextEncoder().encode(canonical);
+        const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest), byte =>
+          byte.toString(16).padStart(2, "0")
+        ).join("");
+      }
+
+      let hash = 0;
+      for (let index = 0; index < canonical.length; index += 1) {
+        hash = ((hash << 5) - hash) + canonical.charCodeAt(index);
+        hash |= 0;
+      }
+      return "fallback-" + Math.abs(hash).toString(16);
+    }
+
+    async function createSubmissionId() {
+      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+      const bytes = new Uint32Array(4);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, value => value.toString(16).padStart(8, "0")).join("-");
+      }
+      return "submission-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    }
+
     async function insertRow(table, data) {
-      const { error } = await supabaseClient.from(table).insert([data]);
+      const liveSupabaseClient = window.supabase?.createClient
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
+      if (!liveSupabaseClient) {
+        throw new Error("The secure submission service is temporarily unavailable.");
+      }
+
+      const fingerprintSource = { ...data, verification_code: "" };
+      const fingerprint = await fingerprintSubmission(fingerprintSource);
+      let submitted;
+      try {
+        submitted = JSON.parse(localStorage.getItem("multichoice-submitted-support-fingerprints") || "[]");
+      } catch (error) {
+        submitted = [];
+      }
+      if (!Array.isArray(submitted)) submitted = [];
+      const cutoff = Date.now() - (24 * 60 * 60 * 1000);
+      submitted = submitted.filter(entry =>
+        entry && entry.fingerprint && entry.submittedAt >= cutoff
+      );
+
+      if (submitted.some(entry => entry.fingerprint === fingerprint)) {
+        throw new Error("This identical support enquiry appears to have already been submitted.");
+      }
+      const { error } = await liveSupabaseClient.from(table).insert([data]);
       if (error) throw error;
+      submitted.push({ fingerprint, submittedAt: Date.now() });
+      try {
+        localStorage.setItem("multichoice-submitted-support-fingerprints", JSON.stringify(submitted.slice(-100)));
+      } catch (error) {
+        // Browser duplicate protection remains active for this page session.
+      }
     }
 
     function setStatus(elementId, message, type) {
@@ -5331,76 +5486,13 @@ document.addEventListener("keydown", event => {
             body: JSON.stringify({ biller: service, account })
           });
           const payload = await response.json();
-          if (!response.ok || !payload.success || !payload.account_name) {
+          if (!response.ok || !payload.success) {
             throw new Error(payload.message || "We could not verify this account. Check the number and try again.");
           }
-          nameField.value = payload.account_name;
-          nameField.readOnly = true;
-         if (form.id === "account-lookup-form") {
-  document.getElementById("account-dashboard").hidden = false;
-
-  document.getElementById("dashboard-account-name").textContent =
-    payload.account_name || "Not available";
-
-  document.getElementById("dashboard-iuc").textContent =
-    payload.account_number || account;
-
-  document.getElementById("dashboard-balance").textContent =
-    payload.amount_due == null
-      ? "Not reported"
-      : Number.isFinite(Number(payload.amount_due))
-        ? new Intl.NumberFormat("en-GH", {
-            style: "currency",
-            currency: "GHS"
-          }).format(Number(payload.amount_due))
-        : "Not available";
-
-  document.getElementById("dashboard-package").textContent =
-    payload.bouquet || "Not reported";
-
-  document.getElementById("dashboard-subscription-status").textContent =
-    "Not provided by ARHMS";
-
-  document.getElementById("dashboard-expiry").textContent =
-    "Not provided by ARHMS";
-
-  const badge = document.getElementById("account-verification-status");
-  badge.textContent = "Account Verified";
-  badge.style.background = "#dcfce7";
-  badge.style.color = "#087b45";
-}
-// Display verified account information on Subscription Support card
-if (form.id === "subscription-form") {
-
-    const accountCard = document.getElementById("subscription-account-card");
-
-    const serviceName = document.getElementById("selected-subscription-service").value;
-
-    document.getElementById("card-service-name").textContent =
-        serviceName || "Decoder Account";
-
-    document.getElementById("card-customer-name").textContent =
-        payload.account_name || "Not available";
-
-    document.getElementById("card-iuc-number").textContent =
-        payload.account_number || account;
-
-    document.getElementById("card-package").textContent =
-        payload.bouquet || "Not reported";
-
-    document.getElementById("card-balance").textContent =
-        payload.amount_due == null
-            ? "Not reported"
-            : Number.isFinite(Number(payload.amount_due))
-            ? new Intl.NumberFormat("en-GH", {
-                style: "currency",
-                currency: "GHS"
-              }).format(Number(payload.amount_due))
-            : "Not available";
-
-    accountCard.hidden = false;
-}          
-          result.textContent = "Account verified. Registered name has been filled in.";
+          if (nameField) nameField.readOnly = false;
+          const accountCard = form.querySelector(".subscription-account-card");
+          if (accountCard) accountCard.hidden = true;
+          result.textContent = "Account existence checked. Customer details are not displayed.";
           result.style.color = "#087b45";
         } catch (error) {
           result.textContent = error.message || "Verification service is temporarily unavailable.";
@@ -5465,6 +5557,8 @@ if (form.id === "subscription-form") {
         payment_verified_at: null,
         verified_by: null
       };
+      const submissionId = await createSubmissionId();
+      data.verification_code = submissionId;
       try {
         await insertRow("support_enquiries", data);
         setStatus("subscription-status", "Your " + service + " " + category.toLowerCase() + " was sent to the support team. No payment was processed and no subscription change was made.", "success");
@@ -5475,7 +5569,7 @@ if (form.id === "subscription-form") {
         setSelectedSubscriptionService(service);
         configureSubscriptionRequest(category, service);
       } catch (error) {
-        console.error("Subscription request submission error:", error);
+        console.error("Subscription request submission failed");
         setStatus("subscription-status", "We could not submit your request. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
@@ -5518,17 +5612,19 @@ const data = {
   payment_verified_at: null,
   verified_by: null
 };
+      const submissionId = await createSubmissionId();
+      data.verification_code = submissionId;
       try {
         // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
         await insertRow("support_enquiries", data);
         setStatus("payment-status", isReversal
           ? "Your payment-reversal support enquiry was submitted for review. No payment was processed or reversed."
           : "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment.", "success");
+        clearFormValues(getPaymentFormStorageKey(form));
         form.reset();
-        clearFormValues(paymentFormStorageKey);
         configurePaymentComplaintRequest({ service, requestType: isReversal ? "Payment Reversal" : "" });
       } catch (error) {
-        console.error("Payment complaint submission error:", error);
+        console.error("Payment complaint submission failed");
         setStatus("payment-status", "We could not submit your support enquiry. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
@@ -5552,6 +5648,8 @@ const data = {
         amount_paid: 0,
         verification_code: ""
       };
+      const submissionId = await createSubmissionId();
+      data.verification_code = submissionId;
       try {
         await insertRow("support_enquiries", data);
         const isPaymentEnquiry = form.elements.namedItem("service").value === "Payment Enquiry";
@@ -5561,7 +5659,7 @@ const data = {
         setStatus("enquiry-status", successMessage, "success");
         form.reset();
       } catch (error) {
-        console.error("Customer enquiry submission error:", error);
+        console.error("Customer enquiry submission failed");
         setStatus("enquiry-status", "We could not submit your enquiry. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;

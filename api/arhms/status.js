@@ -1,4 +1,13 @@
-export default async function handler(req, res) {
+module.exports = async (req, res) => {
+  const { isSameOrigin, verifyCapability } = require("../../lib/arhms-security");
+
+  if (!isSameOrigin(req)) {
+    return res.status(403).json({
+      success: false,
+      error: "Unsupported request origin"
+    });
+  };
+
   res.setHeader("Content-Type", "application/json");
 
   if (req.method !== "POST") {
@@ -25,6 +34,20 @@ export default async function handler(req, res) {
       });
     }
 
+    if (!process.env.ARHMS_CAPABILITY_SECRET) {
+      return res.status(503).json({
+        success: false,
+        error: "Status service is not configured"
+      });
+    }
+
+    if (!verifyCapability(req, "status", reference)) {
+      return res.status(403).json({
+        success: false,
+        error: "Authenticated transaction ownership is required"
+      });
+    }
+
     const apiKey = process.env.ARHMS_COMMISSION_KEY;
 
     if (!apiKey) {
@@ -46,11 +69,20 @@ export default async function handler(req, res) {
     );
 
     const result = await response.json();
+    const data = result?.data && typeof result.data === "object" ? result.data : result;
 
-    return res.status(response.status).json(result);
+    return res.status(response.status).json({
+      success: response.ok && result?.success !== false,
+      data: {
+        reference,
+        status: data.status ?? data.order_status ?? null,
+        biller: data.biller ?? data.biller_name ?? null,
+        amount: data.amount ?? data.amount_paid ?? null
+      }
+    });
 
   } catch (error) {
-    console.error("ARHMS status error:", error);
+    console.error("ARHMS status request failed");
 
     return res.status(500).json({
       success: false,

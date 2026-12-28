@@ -3916,6 +3916,87 @@ html {
     }
 }
 
+#subscription-category-selection .subscription-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#subscription-category-selection .subscription-category {
+    min-height: 124px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#subscription-category-selection .subscription-category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #c2d4e9, 0 17px 25px rgba(0, 0, 0, .2), inset 0 2px 4px #fff;
+}
+
+#subscription-category-selection .subscription-category:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+#subscription-request-heading {
+    margin: 0 0 18px;
+    padding: 18px 20px;
+    border: 1px solid #d7e6f6;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f5faff, #fff);
+}
+
+#subscription-request-heading h2 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: clamp(20px, 3vw, 27px);
+}
+
+#subscription-request-heading p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+#subscription-submit[hidden],
+#subscription-lookup-note[hidden] {
+    display: none !important;
+}
+
+.subscription-lookup-note,
+.subscription-payment-note {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    color: #24416e;
+    background: #edf6ff;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+#subscription-account-fields,
+#subscription-contact-fields,
+#subscription-package-field,
+#subscription-payment-fields,
+#subscription-details-field {
+    min-width: 0;
+}
+
+@media (min-width: 1050px) {
+    #subscription-category-selection .subscription-category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #subscription-category-selection .subscription-category-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #subscription-category-selection .subscription-category {
+        min-height: 88px;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -4010,7 +4091,7 @@ html {
 </article>
 
   <!-- 3. Upgrade and Downgrade -->
-  <article class="service-card visual-card upgrade-card">
+  <article class="service-card visual-card upgrade-card" data-request-type="Upgrade / Downgrade" role="button" tabindex="0" aria-label="DStv Upgrade / Downgrade assistance">
     <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500"
 alt="Premium Subscription Upgrade">
     <div class="visual-card-content">
@@ -4021,7 +4102,7 @@ alt="Premium Subscription Upgrade">
   </article>
 
   <!-- 4. Payment Reversal -->
-  <article class="service-card visual-card">
+  <article class="service-card visual-card" data-request-type="Payment Reversal" role="button" tabindex="0" aria-label="DStv Payment Reversal assistance">
     <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500"
          alt="Payment Reversal">
     <div class="visual-card-content">
@@ -4032,7 +4113,7 @@ alt="Premium Subscription Upgrade">
   </article>
 
   <!-- 5. Subscription Not Activated -->
-  <article class="service-card visual-card">
+  <article class="service-card visual-card" data-request-type="Subscription Not Activated" role="button" tabindex="0" aria-label="DStv Subscription Not Activated assistance">
     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500"
          alt="Subscription Activation">
     <div class="visual-card-content">
@@ -4043,7 +4124,7 @@ alt="Premium Subscription Upgrade">
   </article>
 
   <!-- 6. Fix Error -->
-  <article class="service-card visual-card">
+  <article class="service-card visual-card" data-request-type="Fix Error" role="button" tabindex="0" aria-label="DStv decoder error assistance">
     <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500"
          alt="Decoder Error Assistance">
     <div class="visual-card-content">
@@ -4054,7 +4135,7 @@ alt="Premium Subscription Upgrade">
   </article>
 
   <!-- 7. Activate Decoder -->
-  <article class="service-card visual-card">
+  <article class="service-card visual-card" data-request-type="Activate Decoder" role="button" tabindex="0" aria-label="DStv decoder activation assistance">
     <img src="/Gemini_Generated_Image_qvmu6uqvmu6uqvmu.jpg"
          alt="Activate Decoder">
     <div class="visual-card-content">
@@ -4065,7 +4146,7 @@ alt="Premium Subscription Upgrade">
   </article>
 
   <!-- 8. Decoder Assistance -->
-  <article class="service-card visual-card">
+  <article class="service-card visual-card" data-request-type="Decoder Assistance" role="button" tabindex="0" aria-label="DStv decoder assistance">
     <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500"
          alt="Decoder Assistance">
     <div class="visual-card-content">
@@ -4120,7 +4201,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 3. Upgrade and Downgrade -->
-<article class="service-card visual-card upgrade-card">
+<article class="service-card visual-card upgrade-card" data-request-type="Upgrade / Downgrade" role="button" tabindex="0" aria-label="GOtv Upgrade / Downgrade assistance">
   <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500" alt="GOtv Package Upgrade">
   <div class="visual-card-content">
     <h3>Upgrade / Downgrade</h3>
@@ -4129,7 +4210,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 4. Payment Reversal -->
-<article class="service-card visual-card">
+<article class="service-card visual-card" data-request-type="Payment Reversal" role="button" tabindex="0" aria-label="GOtv Payment Reversal assistance">
   <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500" alt="GOtv Payment Reversal">
   <div class="visual-card-content">
     <h3>Payment Reversal</h3>
@@ -4139,7 +4220,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 5. Subscription Not Activated -->
-<article class="service-card visual-card">
+<article class="service-card visual-card" data-request-type="Subscription Not Activated" role="button" tabindex="0" aria-label="GOtv Subscription Not Activated assistance">
   <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500" alt="GOtv Subscription Activation">
   <div class="visual-card-content">
     <h3>Subscription Not Activated</h3>
@@ -4149,7 +4230,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 6. Fix Error -->
-<article class="service-card visual-card">
+<article class="service-card visual-card" data-request-type="Fix Error" role="button" tabindex="0" aria-label="GOtv decoder error assistance">
   <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500" alt="GOtv Decoder Error Assistance">
   <div class="visual-card-content">
     <h3>Fix Error</h3>
@@ -4159,7 +4240,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 7. Activate Decoder -->
-<article class="service-card visual-card">
+<article class="service-card visual-card" data-request-type="Activate Decoder" role="button" tabindex="0" aria-label="GOtv decoder activation assistance">
   <img src="/Gemini_Generated_Image_qvmu6uqvmu6uqvmu.jpg" alt="GOtv Decoder Activation">
   <div class="visual-card-content">
     <h3>Activate Decoder</h3>
@@ -4169,7 +4250,7 @@ alt="Premium Subscription Upgrade">
 </article>
 
     <!-- 8. Decoder Assistance -->
-<article class="service-card visual-card">
+<article class="service-card visual-card" data-request-type="Decoder Assistance" role="button" tabindex="0" aria-label="GOtv decoder assistance">
   <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500" alt="GOtv Decoder Assistance">
   <div class="visual-card-content">
     <h3>Decoder Assistance</h3>
@@ -4222,8 +4303,8 @@ alt="Premium Subscription Upgrade">
         <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
-          <h1 class="form-title">Subscription Support Request</h1>
-<p class="form-intro">This form sends a support request to our team. It does not process a payment or renew your subscription.</p>
+          <h1 class="form-title" id="subscription-support-heading">Customer Support Request</h1>
+          <p class="form-intro" id="subscription-support-intro">Complete the details below so the support team can review your request.</p>
            
 
 </div>
@@ -4248,14 +4329,20 @@ alt="Premium Subscription Upgrade">
 
   <div class="support-heading">
     <span class="support-eyebrow">CUSTOMER SUPPORT</span>
-    <h2>How can we assist you?</h2>
-    <p>Choose a service below to continue.</p>
+    <h2 id="subscription-options-title">How can we assist you?</h2>
+    <p id="subscription-options-intro">Choose a service below to continue.</p>
   </div>
 
   <div class="subscription-category-grid">
 
+    <button type="button" class="subscription-category" data-category="Check My Subscription">
+      <span class="category-icon payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5M7.8 10.8h6M10.8 7.8v6"/></svg></span>
+      <span class="category-text"><strong>Check My Subscription</strong><small>Look up the account details ARHMS makes available.</small></span>
+      <span class="category-arrow" aria-hidden="true">&#8594;</span>
+    </button>
+
     <button type="button" class="subscription-category"
-      data-category="Pay Subscription">
+      data-category="Subscription Renewal Assistance">
 
       <span class="category-icon payment-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -4266,11 +4353,17 @@ alt="Premium Subscription Upgrade">
       </span>
 
       <span class="category-text">
-        <strong>Subscription Payment Support</strong>
-        <small id="payment-description">Get help with a subscription payment. No payment is processed here.</small>
+        <strong>Subscription Renewal Assistance</strong>
+        <small>Ask support for help with a renewal or a previous payment. No payment is processed here.</small>
       </span>
 
       <span class="category-arrow">→</span>
+    </button>
+
+    <button type="button" class="subscription-category" data-category="Subscription Expiry Enquiry">
+      <span class="category-icon verify-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+      <span class="category-text"><strong>Subscription Expiry Enquiry</strong><small>Ask the support team to confirm your expiry date.</small></span>
+      <span class="category-arrow" aria-hidden="true">&#8594;</span>
     </button>
 
     <button type="button" class="subscription-category"
@@ -4292,8 +4385,14 @@ alt="Premium Subscription Upgrade">
       <span class="category-arrow">→</span>
     </button>
 
+    <button type="button" class="subscription-category" data-category="Subscription Disconnected">
+      <span class="category-icon support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0M12 20h.01"/><path d="m4 4 16 16"/></svg></span>
+      <span class="category-text"><strong>Subscription Disconnected</strong><small>Send details about a service that has disconnected.</small></span>
+      <span class="category-arrow" aria-hidden="true">&#8594;</span>
+    </button>
+
     <button type="button" class="subscription-category"
-      data-category="Other Issues">
+      data-category="General Subscription Enquiry">
 
       <span class="category-icon support-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -4305,8 +4404,8 @@ alt="Premium Subscription Upgrade">
       </span>
 
       <span class="category-text">
-        <strong>Other Issues</strong>
-        <small>Get assistance with other service-related issues.</small>
+        <strong>General Subscription Enquiry</strong>
+        <small>Ask a question about your DStv or GOtv subscription.</small>
       </span>
 
       <span class="category-arrow">→</span>
@@ -4318,10 +4417,16 @@ alt="Premium Subscription Upgrade">
               <input type="hidden" id="selected-subscription-service" name="selected_service">
 
 <input type="hidden" id="selected-subscription-category" name="support_category">
+              <div id="subscription-request-heading">
+                <span class="eyebrow" id="subscription-request-service">DStv</span>
+                <h2 id="subscription-request-title">Subscription Support</h2>
+                <p id="subscription-request-intro"></p>
+              </div>
+              <p id="subscription-lookup-note" class="subscription-lookup-note" role="note" hidden>ARHMS can return the registered name, account number, package and amount due when available. It does not provide subscription status or expiry dates here.</p>
               <div class="form-grid">
               <div class="field full">
   <label for="sub-service-display">
-    Decoder Type <span class="required">*</span>
+    Service Provider <span class="required">*</span>
   </label>
 
   <input
@@ -4339,9 +4444,9 @@ alt="Premium Subscription Upgrade">
     required
   >
 </div>
-                <div class="field full">
-                  <label for="sub-iuc">Smartcard / IUC Number <span class="required">*</span></label>
-                  <div class="verify-row"><div class="field"><input id="sub-iuc" name="iuc_number" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your decoder number" required></div><button class="verify-button" type="button">Verify Account</button></div>
+                <div class="field full" id="subscription-account-fields">
+                  <label for="sub-iuc">Smartcard / IUC Number <span class="required" id="sub-iuc-required">*</span></label>
+                  <div class="verify-row"><div class="field"><input id="sub-iuc" name="iuc_number" type="text" inputmode="numeric" autocomplete="off" minlength="5" maxlength="20" pattern="[0-9]{5,20}" placeholder="Enter your decoder number"></div><button class="verify-button" type="button">Verify Account</button></div>
                   <p class="verification-result" role="status" aria-live="polite"></p>
                  <!-- VERIFIED DECODER ACCOUNT CARD -->
 <div id="subscription-account-card" class="subscription-account-card" hidden>
@@ -4378,36 +4483,82 @@ alt="Premium Subscription Upgrade">
  
 </div> 
                 </div>
-                <div class="field full"><label for="sub-name">Customer Full Name <span class="required">*</span></label><input id="sub-name" name="full_name" type="text" placeholder="Registered customer name" required></div>
-                <div class="field"><label for="sub-phone">Phone Number <span class="required">*</span></label><input id="sub-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
-              <div class="field">
-  <label for="sub-package">Subscription Package <span class="required">*</span></label>
-  <input id="sub-package" name="package" type="text" placeholder="Preferred package" required>
-</div>
+                <div class="field full" id="subscription-contact-fields">
+                  <label for="sub-name">Customer Full Name <span class="required">*</span></label>
+                  <input id="sub-name" name="full_name" type="text" minlength="2" autocomplete="name" placeholder="Registered customer name">
+                  <label for="sub-phone" style="margin-top:14px">Phone Number <span class="required">*</span></label>
+                  <input id="sub-phone" name="phone" type="tel" minlength="7" maxlength="15" pattern="[0-9]{7,15}" autocomplete="tel" placeholder="e.g. 0240000000">
+                </div>
+              <div class="field" id="subscription-package-field">
+                <label for="sub-package">Requested Subscription Package <span class="required">*</span></label>
+                <input id="sub-package" name="package" type="text" minlength="2" placeholder="Package you want help with">
+              </div>
 
-<div class="field">
-  <label for="payment-method">Payment Method <span class="required">*</span></label>
-  <select id="payment-method" name="payment_method" required>
-    <option value="">Select payment method</option>
-    <option value="ARHMS">ARHMS</option>
-    <option value="MTN MoMo">MTN MoMo</option>
-    <option value="Telecel Cash">Telecel Cash</option>
-    <option value="AT Money">AT Money</option>
-    <option value="Bank Transfer">Bank Transfer</option>
-    <option value="Other">Other authorised channel</option>
-  </select>
-</div>
+              <div class="field full" id="subscription-current-package-field">
+                <label for="sub-current-package">Current Package <span class="required">*</span></label>
+                <input id="sub-current-package" name="current_package" type="text" minlength="2" placeholder="Your package before the request">
+              </div>
 
-<div class="field">
-  <label for="transaction-reference">Transaction Reference</label>
-  <input id="transaction-reference" name="transaction_reference" type="text" placeholder="Enter transaction reference if available">
-</div>
+              <div class="field full" id="subscription-payment-fields">
+                <p class="subscription-payment-note">Include the payment details below only when they are relevant to this request.</p>
+                <label for="payment-method">Previous Payment Method</label>
+                <select id="payment-method" name="payment_method">
+                  <option value="">Select if relevant</option>
+                  <option value="ARHMS">ARHMS</option>
+                  <option value="MTN MoMo">MTN MoMo</option>
+                  <option value="Telecel Cash">Telecel Cash</option>
+                  <option value="AT Money">AT Money</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Other">Other authorised channel</option>
+                </select>
+                <label for="transaction-reference" style="margin-top:14px">Previous Transaction Reference (optional)</label>
+                <input id="transaction-reference" name="transaction_reference" type="text" autocomplete="off" placeholder="Reference from your receipt or wallet">
+                <label for="payment-amount" style="margin-top:14px">Amount Paid (GHS)</label>
+                <input id="payment-amount" name="amount_paid" type="number" min="0.01" step="0.01" placeholder="0.00">
+              </div>
+
+              <div class="field full" id="subscription-error-fields">
+                <p class="subscription-payment-note">Enter the exact error code and message shown on the screen. If you have tried restarting the decoder or checking its connections, include those actions below.</p>
+                <label for="decoder-error-code">Decoder Error Code <span class="required">*</span></label>
+                <input id="decoder-error-code" name="error_code" type="text" minlength="2" placeholder="For example: E16 or E32">
+                <label for="decoder-error-message" style="margin-top:14px">Displayed Error Message <span class="required">*</span></label>
+                <input id="decoder-error-message" name="error_message" type="text" minlength="2" placeholder="Enter the message shown on the screen">
+                <label for="troubleshooting-information" style="margin-top:14px">Troubleshooting Already Tried <span class="required">*</span></label>
+                <textarea id="troubleshooting-information" name="troubleshooting" minlength="8" rows="4" placeholder="Describe restart, cable, signal or other checks already tried."></textarea>
+              </div>
+
+              <div class="field full" id="subscription-activation-fields">
+                <p class="subscription-payment-note">Activation requests are reviewed by the support team. This form does not activate a decoder or subscription immediately.</p>
+                <label for="activation-request-details">Activation Assistance Details <span class="required">*</span></label>
+                <textarea id="activation-request-details" name="activation_details" minlength="8" rows="5" placeholder="Describe the decoder model and activation problem."></textarea>
+              </div>
+
+              <div class="field full" id="subscription-decoder-assistance-fields">
+                <p class="subscription-payment-note">Choose the closest issue type, then describe the installation, signal, cable or connection problem in the support details.</p>
+                <label for="decoder-problem-type">Decoder Problem Type <span class="required">*</span></label>
+                <select id="decoder-problem-type" name="problem_type">
+                  <option value="">Select the closest problem type</option>
+                  <option value="Installation">Installation</option>
+                  <option value="Connection">Connection</option>
+                  <option value="Signal">Signal</option>
+                  <option value="General decoder problem">General decoder problem</option>
+                </select>
+              </div>
+
+              <div class="field full" id="subscription-details-field">
+                <label for="subscription-details">How can we help? <span class="required">*</span></label>
+                <textarea id="subscription-details" name="support_details" minlength="8" rows="5" placeholder="Describe the subscription issue or question."></textarea>
+              </div>
               <div class="form-notice">For your security, never enter a Mobile Money PIN, password or one-time password (OTP) on this form.</div>
-              <button type="submit" class="submit-btn">Submit Subscription Request →</button>
+              <button type="submit" id="subscription-submit" class="submit-btn">Submit Support Enquiry</button>
               <div class="status-message" id="subscription-status" role="status" hidden></div>
             </form>
           </div>
-          <aside class="form-aside"><h3>Need help with your subscription?</h3><p>Enter your decoder details carefully. Account lookup is used to help confirm the account before you submit your request.</p><div class="aside-checks"><span><b>✓</b> DStv and GOtv account lookup</span><span><b>✓</b> Clear subscription request details</span><span><b>✓</b> Support follow-up information</span></div></aside>
+          <aside class="form-aside">
+            <h3 id="subscription-guide-title">Subscription Support</h3>
+            <p id="subscription-guide-text">Provide clear details so the support team can review your request.</p>
+            <div class="aside-checks" id="subscription-guide-checks"></div>
+          </aside>
         </div>
       </div>
 
@@ -4419,9 +4570,11 @@ alt="Premium Subscription Upgrade">
         <div class="form-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Payment Assistance</div>
-            <h1 class="form-title">Payment Complaints</h1>
-            <p class="form-intro">Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.</p>
+            <h1 id="payment-form-title" class="form-title">Payment Complaints</h1>
+            <p id="payment-form-intro" class="form-intro">Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.</p>
+            <p id="payment-reversal-guidance" class="subscription-lookup-note" role="note" hidden>Include the amount paid, payment method and transaction reference shown on your receipt. Do not send a PIN, password or one-time password.</p>
             <form id="paymentComplaintForm">
+              <input type="hidden" id="payment-request-type" name="request_type" value="">
               <div class="form-grid">
                 <div class="field"><label for="pay-name">Full Name <span class="required">*</span></label><input id="pay-name" name="full_name" type="text" required></div>
                 <div class="field"><label for="pay-phone">Phone Number <span class="required">*</span></label><input id="pay-phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required></div>
@@ -4453,7 +4606,7 @@ alt="Premium Subscription Upgrade">
                 <div class="field full"><label for="pay-description">Describe the Payment Problem <span class="required">*</span></label><textarea id="pay-description" name="complaint" rows="5" placeholder="Describe what happened and when the payment was made." required></textarea></div>
               </div>
               <div class="form-notice">We will never ask for your Mobile Money PIN, bank PIN, password or OTP. Do not share these details with anyone.</div>
-              <button type="submit" class="submit-btn">Submit Payment Complaint →</button>
+              <button id="payment-submit" type="submit" class="submit-btn">Submit Payment Complaint →</button>
               <div class="status-message" id="payment-status" role="status" hidden></div>
             </form>
           </div>
@@ -4645,12 +4798,14 @@ alt="Premium Subscription Upgrade">
     </section>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Supabase publishable key. This is intended for browser use; database access is controlled by RLS policies.
     const SUPABASE_URL = "https://fdhmrmdmpbommoshbmjt.supabase.co";
     const SUPABASE_KEY = "sb_publishable_OT6IIXb5SVOhH1lkkw7ELQ_UAIuYJKv";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
 
   const viewIds = ["subscription-payment", "payment-complaint", "tracking", "complaint", "my-account"];
     const homeView = document.getElementById("homeView");
@@ -4704,12 +4859,18 @@ alt="Premium Subscription Upgrade">
 
     const appHistoryStateKey = "multiChoiceNavigation";
 
-    function createAppNavigationState(page, screen, service = "", category = "") {
-      return { page, screen, service: isSubscriptionService(service) ? service : "", category: category || "" };
+    function createAppNavigationState(page, screen, service = "", category = "", requestType = "") {
+      return {
+        page,
+        screen,
+        service: isSubscriptionService(service) ? service : "",
+        category: category || "",
+        requestType: requestType || ""
+      };
     }
 
     function sameAppNavigationState(first, second) {
-      return !!first && !!second && first.page === second.page && first.screen === second.screen && first.service === second.service && first.category === second.category;
+      return !!first && !!second && first.page === second.page && first.screen === second.screen && first.service === second.service && first.category === second.category && first.requestType === second.requestType;
     }
 
     function pushAppNavigationState(state, url) {
@@ -4724,6 +4885,297 @@ alt="Premium Subscription Upgrade">
       history.replaceState({ ...(history.state || {}), [appHistoryStateKey]: state }, "", window.location.href);
     }
 
+    const subscriptionRequestOptions = {
+      "Check My Subscription": {
+        title: "Check My Subscription",
+        intro: "Look up the account details ARHMS returns for your decoder. Subscription status and expiry dates are not available from this lookup.",
+        account: true, accountRequired: true, lookupOnly: true, lookupNote: true,
+        guideTitle: "Account details",
+        guideText: "Use the decoder number to confirm the registered account information available through ARHMS.",
+        guideChecks: ["Registered customer name", "Available account package", "Current amount due"]
+      },
+      "Subscription Renewal Assistance": {
+        title: "Renewal Assistance",
+        intro: "Send a request for renewal help. This enquiry does not charge your account or renew your subscription.",
+        account: true, accountRequired: true, contact: true, package: true, details: true,
+        guideTitle: "Renewal assistance",
+        guideText: "Tell the support team which package you want renewed and how to contact you.",
+        guideChecks: ["Requested package", "Contact information", "Renewal request details"]
+      },
+      "Subscription Expiry Enquiry": {
+        title: "Subscription Expiry Enquiry",
+        intro: "Ask the support team to review the expiry date shown on your account or last renewal.",
+        account: true, accountRequired: true, contact: true, details: true,
+        guideTitle: "Expiry enquiry",
+        guideText: "Include the expiry date or renewal period you are checking.",
+        guideChecks: ["Decoder or IUC number", "Renewal period", "Expiry date enquiry"]
+      },
+      "Verify My Account": {
+        title: "Verify My Account",
+        intro: "Use the existing ARHMS lookup to confirm the registered name and any package or amount details returned.",
+        account: true, accountRequired: true, lookupOnly: true, lookupNote: true,
+        guideTitle: "Account verification",
+        guideText: "Confirm the registered name and available account details before continuing.",
+        guideChecks: ["Customer name", "Smartcard or IUC number", "Available package details"]
+      },
+      "Subscription Disconnected": {
+        title: "Subscription Disconnected",
+        intro: "Tell us which decoder is disconnected and how we can reach you. The support team will review your enquiry.",
+        account: true, accountRequired: true, contact: true, details: true,
+        guideTitle: "Disconnected subscription",
+        guideText: "Describe when the interruption began and any relevant account information.",
+        guideChecks: ["Service interruption details", "Decoder information", "Support contact"]
+      },
+      "General Subscription Enquiry": {
+        title: "General Subscription Enquiry",
+        intro: "Send a question about your subscription. Your decoder number is optional for general questions.",
+        account: true, accountRequired: false, contact: true, details: true,
+        guideTitle: "General subscription help",
+        guideText: "Ask a clear question and include only the account details needed for the response.",
+        guideChecks: ["Your question", "Optional decoder number", "Contact information"]
+      },
+      "Upgrade / Downgrade": {
+        title: "Upgrade / Downgrade Request",
+        intro: "Tell us which package you currently have and which package you would like. This enquiry does not change your subscription.",
+        account: true, accountRequired: true, contact: true, package: true, currentPackage: true, details: true,
+        guideTitle: "Change package",
+        guideText: "Enter both the current package and the package you would prefer.",
+        guideChecks: ["Current package", "Requested package", "Account information"]
+      },
+      "Subscription Not Activated": {
+        title: "Subscription Not Activated",
+        intro: "Describe the subscription that has not activated. The support team will review your details; this form does not activate a subscription.",
+        account: true, accountRequired: true, contact: true, details: true,
+        activationDisclaimer: true,
+        guideTitle: "Activation review",
+        guideText: "Provide the subscription and decoder details needed to investigate why activation has not completed.",
+        guideChecks: ["Activation timeline", "Decoder account", "Subscription details"]
+      },
+      "Fix Error": {
+        title: "Decoder Error Assistance",
+        intro: "Enter the exact error code or message shown on the decoder and describe when it occurs.",
+        account: true, accountRequired: true, contact: true, decoderError: true, details: true,
+        guideTitle: "Decoder error details",
+        guideText: "Accurate error information helps the support team identify the likely cause.",
+        guideChecks: ["Error code", "Displayed message", "Checks already tried"]
+      },
+      "Activate Decoder": {
+        title: "Decoder Activation Assistance",
+        intro: "Request help activating your decoder. The support team will review your enquiry; no activation is performed by this form.",
+        account: true, accountRequired: true, contact: true, activation: true, details: true,
+        activationDisclaimer: true,
+        guideTitle: "Decoder activation",
+        guideText: "Describe the decoder model and the activation issue so the team can review the request.",
+        guideChecks: ["Decoder model", "Activation problem", "Account details"]
+      },
+      "Decoder Assistance": {
+        title: "Decoder Assistance",
+        intro: "Describe your installation, signal, cable or connection issue. Your decoder number is optional.",
+        account: true, accountRequired: false, contact: true, decoderProblem: true, details: true,
+        guideTitle: "Installation and connection",
+        guideText: "Explain what is connected to the decoder and the type of signal or installation problem.",
+        guideChecks: ["Installation or connection", "Signal status", "Cable or hardware details"]
+      }
+    };
+
+    function configureSubscriptionRequest(category, service) {
+      const option = subscriptionRequestOptions[category] || subscriptionRequestOptions["General Subscription Enquiry"];
+      const form = document.getElementById("subscription-form");
+      if (!form) return option;
+
+      const setGroup = (id, visible, requiredNames = []) => {
+        const group = document.getElementById(id);
+        if (!group) return;
+        group.hidden = !visible;
+        group.querySelectorAll("input, select, textarea").forEach(field => {
+          field.required = visible && requiredNames.includes(field.name);
+        });
+      };
+
+      setGroup("subscription-account-fields", !!option.account, option.accountRequired ? ["iuc_number"] : []);
+      setGroup("subscription-contact-fields", !!option.contact, option.contact ? ["full_name", "phone"] : []);
+      setGroup("subscription-package-field", !!option.package, option.package ? ["package"] : []);
+      setGroup("subscription-current-package-field", !!option.currentPackage, option.currentPackage ? ["current_package"] : []);
+      setGroup("subscription-payment-fields", false);
+      setGroup("subscription-error-fields", !!option.decoderError, option.decoderError ? ["error_code", "error_message", "troubleshooting"] : []);
+      setGroup("subscription-activation-fields", !!option.activation, option.activation ? ["activation_details"] : []);
+      setGroup("subscription-decoder-assistance-fields", !!option.decoderProblem, option.decoderProblem ? ["problem_type"] : []);
+      setGroup("subscription-details-field", !!option.details, option.details ? ["support_details"] : []);
+
+      const categoryField = document.getElementById("selected-subscription-category");
+      if (categoryField) categoryField.value = category;
+      const serviceBadge = document.getElementById("subscription-request-service");
+      if (serviceBadge) serviceBadge.textContent = service;
+      const title = document.getElementById("subscription-request-title");
+      if (title) title.textContent = option.title;
+      const intro = document.getElementById("subscription-request-intro");
+      if (intro) intro.textContent = option.intro;
+      const lookupNote = document.getElementById("subscription-lookup-note");
+      if (lookupNote) lookupNote.hidden = !option.lookupNote;
+      const submit = document.getElementById("subscription-submit");
+      if (submit) submit.hidden = !!option.lookupOnly;
+      const securityNote = form.querySelector(".form-notice");
+      if (securityNote) securityNote.hidden = !!option.lookupOnly;
+      const iucRequired = document.getElementById("sub-iuc-required");
+      if (iucRequired) iucRequired.hidden = !option.accountRequired;
+      const guideTitle = document.getElementById("subscription-guide-title");
+      if (guideTitle) guideTitle.textContent = option.guideTitle || option.title;
+      const guideText = document.getElementById("subscription-guide-text");
+      if (guideText) guideText.textContent = option.guideText || "Provide clear details so the support team can review your request.";
+      const guideChecks = document.getElementById("subscription-guide-checks");
+      if (guideChecks) {
+        guideChecks.replaceChildren();
+        (option.guideChecks || ["Clear request details", "Verified contact information", "Relevant account information"]).forEach(text => {
+          const item = document.createElement("span");
+          const mark = document.createElement("b");
+          mark.textContent = "✓";
+          item.append(mark, document.createTextNode(text));
+          guideChecks.append(item);
+        });
+      }
+      const activationDisclaimer = form.querySelector("#subscription-activation-fields .subscription-payment-note");
+      if (activationDisclaimer) activationDisclaimer.hidden = !option.activationDisclaimer;
+      const errorDisclaimer = form.querySelector("#subscription-error-fields .subscription-payment-note");
+      if (errorDisclaimer) errorDisclaimer.hidden = !option.decoderError;
+      const decoderDisclaimer = form.querySelector("#subscription-decoder-assistance-fields .subscription-payment-note");
+      if (decoderDisclaimer) decoderDisclaimer.hidden = !option.decoderProblem;
+      return option;
+    }
+
+    function configurePaymentComplaintRequest(state) {
+      const form = document.getElementById("paymentComplaintForm");
+      if (!form) return;
+
+      const serviceField = form.elements.namedItem("service");
+      const requestTypeField = form.elements.namedItem("request_type");
+      const title = document.getElementById("payment-form-title");
+      const intro = document.getElementById("payment-form-intro");
+      const submit = form.querySelector('[type="submit"]');
+      const isReversal = state.requestType === "Payment Reversal";
+      const referenceField = form.elements.namedItem("transaction_reference");
+
+      if (isSubscriptionService(state.service) && serviceField) serviceField.value = state.service;
+      if (requestTypeField) requestTypeField.value = isReversal ? "Payment Reversal" : "";
+      if (referenceField) {
+        referenceField.required = isReversal;
+        const referenceLabel = document.querySelector('label[for="pay-reference"]');
+        if (referenceLabel) referenceLabel.innerHTML = isReversal
+          ? 'Transaction Reference <span class="required">*</span>'
+          : "Transaction Reference";
+      }
+      if (title) title.textContent = isReversal ? "Payment Reversal Support" : "Payment Complaints";
+      if (intro) intro.textContent = isReversal
+        ? "Send a payment-reversal support enquiry for review. This form does not reverse payments or process transactions."
+        : "Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.";
+      const reversalGuidance = document.getElementById("payment-reversal-guidance");
+      if (reversalGuidance) reversalGuidance.hidden = !isReversal;
+      if (submit) submit.textContent = isReversal ? "Submit Payment Reversal Enquiry →" : "Submit Payment Complaint →";
+    }
+
+    const subscriptionFormStorageKey = "multichoice-subscription-form-values";
+    const paymentFormStorageKey = "multichoice-payment-form-values";
+    const paymentReversalStorageKeys = {
+      DStv: "multichoice-payment-reversal-dstv-form-values",
+      GOtv: "multichoice-payment-reversal-gotv-form-values"
+    };
+    const safePersistentFieldNames = new Set([
+      "service",
+      "selected_service",
+      "support_category",
+      "full_name",
+      "phone",
+      "iuc_number",
+      "amount_paid",
+      "transaction_reference",
+      "complaint",
+      "package",
+      "current_package",
+      "problem_type",
+      "payment_method",
+      "request_type"
+    ]);
+    function getPaymentFormStorageKey(form) {
+      if (!form) return paymentFormStorageKey;
+      const requestType = form.elements.namedItem("request_type")?.value;
+      const service = form.elements.namedItem("service")?.value;
+      if (requestType === "Payment Reversal" && isSubscriptionService(service)) {
+        return paymentReversalStorageKeys[service];
+      }
+      return paymentFormStorageKey;
+    }
+
+    function saveFormValues(form, storageKey) {
+      if (!form) return;
+      const values = {};
+      Array.from(form.elements).forEach(field => {
+        if (!field.name || !safePersistentFieldNames.has(field.name) || field.type === "submit" || field.type === "button") return;
+        values[field.name] = field.type === "checkbox" || field.type === "radio"
+          ? field.checked
+          : field.value;
+      });
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(values));
+      } catch (error) {
+        // Form persistence is optional when browser storage is unavailable.
+      }
+    }
+
+    function restoreFormValues(form, storageKey, protectedNames = []) {
+      if (!form) return;
+      let values;
+      try {
+        values = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
+      } catch (error) {
+        values = {};
+      }
+      if (!values || typeof values !== "object") return;
+
+      const sanitizedValues = {};
+      Object.entries(values).forEach(([name, value]) => {
+        if (safePersistentFieldNames.has(name)) sanitizedValues[name] = value;
+      });
+      try {
+        if (Object.keys(sanitizedValues).length) {
+          sessionStorage.setItem(storageKey, JSON.stringify(sanitizedValues));
+        } else {
+          sessionStorage.removeItem(storageKey);
+        }
+      } catch (error) {
+        // Form persistence is optional when browser storage is unavailable.
+      }
+
+      Object.entries(values).forEach(([name, value]) => {
+        if (protectedNames.includes(name)) return;
+        const field = form.elements.namedItem(name);
+        if (!field) return;
+        if (field.type === "checkbox" || field.type === "radio") {
+          field.checked = Boolean(value);
+        } else {
+          field.value = value;
+        }
+      });
+    }
+
+    function clearFormValues(storageKey) {
+      try {
+        sessionStorage.removeItem(storageKey);
+      } catch (error) {
+        // Form persistence is optional when browser storage is unavailable.
+      }
+    }
+
+    function openServiceCardRequest(service, requestType) {
+      if (!isSubscriptionService(service) || !requestType) return;
+
+      const isPaymentReversal = requestType === "Payment Reversal";
+      const page = isPaymentReversal ? "payment-complaint" : "subscription-payment";
+      const state = createAppNavigationState(page, "form", service, requestType, requestType);
+      const url = isPaymentReversal
+        ? "#payment-reversal-" + service.toLowerCase()
+        : "#" + page;
+      if (pushAppNavigationState(state, url)) renderAppNavigationState(state);
+    }
+
     function renderSubscriptionStage(state) {
       const serviceSelection = document.getElementById("subscription-service-selection");
       const categoryPanel = document.getElementById("subscription-category-selection");
@@ -4735,6 +5187,13 @@ alt="Premium Subscription Upgrade">
         setSelectedSubscriptionService(service);
         const selectedCategory = document.getElementById("selected-subscription-category");
         if (selectedCategory && state.category) selectedCategory.value = state.category;
+        if (state.screen === "categories") {
+          const optionsTitle = document.getElementById("subscription-options-title");
+          const optionsIntro = document.getElementById("subscription-options-intro");
+          if (optionsTitle) optionsTitle.textContent = "How can we help with your " + service + " subscription?";
+          if (optionsIntro) optionsIntro.textContent = "Choose the support option that best matches your " + service + " request.";
+        }
+        if (state.screen === "form") configureSubscriptionRequest(state.category, service);
       } else {
         const selectedField = document.getElementById("selected-subscription-service");
         if (selectedField) selectedField.value = "";
@@ -4743,6 +5202,14 @@ alt="Premium Subscription Upgrade">
       if (serviceSelection) serviceSelection.hidden = screen !== "service-selection";
       if (categoryPanel) categoryPanel.hidden = screen !== "categories";
       if (subscriptionForm) subscriptionForm.hidden = screen !== "form";
+      if (subscriptionForm && screen === "form") {
+        restoreFormValues(subscriptionForm, subscriptionFormStorageKey, [
+          "selected_service",
+          "support_category",
+          "service"
+        ]);
+        configureSubscriptionRequest(state.category, service);
+      }
     }
 
     function renderAppNavigationState(state, scrollTarget = null) {
@@ -4758,6 +5225,15 @@ alt="Premium Subscription Upgrade">
       });
 
       if (state.page === "subscription-payment") renderSubscriptionStage(state);
+      if (state.page === "payment-complaint") {
+        configurePaymentComplaintRequest(state);
+        const paymentForm = document.getElementById("paymentComplaintForm");
+        restoreFormValues(paymentForm, getPaymentFormStorageKey(paymentForm), [
+          "service",
+          "request_type"
+        ]);
+        configurePaymentComplaintRequest(state);
+      }
 
       if (isHome && state.screen === "service" && isSubscriptionService(state.service)) {
         setSelectedSubscriptionService(state.service);
@@ -4771,6 +5247,17 @@ alt="Premium Subscription Upgrade">
         if (gotvPackages) gotvPackages.hidden = true;
         homeView.classList.remove("packages-mode");
         document.getElementById("homeFooter")?.classList.remove("packages-mode");
+      }
+
+      if (isHome && state.screen === "packages" && isSubscriptionService(state.service)) {
+        setSelectedSubscriptionService(state.service);
+        const dstvSection = document.getElementById("dstv-packages-home");
+        const gotvSection = document.getElementById("gotv-packages-home");
+        if (dstvSection) dstvSection.hidden = state.service !== "DStv";
+        if (gotvSection) gotvSection.hidden = state.service !== "GOtv";
+        homeView.classList.add("packages-mode");
+        document.getElementById("homeFooter")?.classList.add("packages-mode");
+        renderPackageTable(state.service, state.service === "DStv" ? "dstv-packages-display" : "gotv-packages-display");
       }
 
       document.querySelectorAll(".main-nav a").forEach(link => {
@@ -4801,6 +5288,13 @@ document.addEventListener("click", event => {
 
     if (!card) return;
 
+    const requestType = card.dataset.requestType;
+    if (requestType) {
+        event.preventDefault();
+        openServiceCardRequest(getSelectedSubscriptionService(), requestType);
+        return;
+    }
+
     // Allow existing links to work normally
     if (event.target.closest("a, button")) return;
 
@@ -4817,9 +5311,17 @@ const target = href.slice(1);
         showView(target, true);
     }
 });
+document.addEventListener("keydown", event => {
+    const card = event.target.closest(".service-card.visual-card[data-request-type]");
+    if (!card || (event.key !== "Enter" && event.key !== " ")) return;
+
+    event.preventDefault();
+    openServiceCardRequest(getSelectedSubscriptionService(), card.dataset.requestType);
+});
     document.addEventListener("click", event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link) return;
+      if (link.closest(".service-card.visual-card[data-request-type]")) return;
       const target = link.getAttribute("href").slice(1);
       if (target === "services") {
         event.preventDefault();
@@ -4841,18 +5343,61 @@ const target = href.slice(1);
     function routeFromHash(historyState = history.state?.[appHistoryStateKey]) {
       const hash = window.location.hash.slice(1);
       let state = historyState;
+      const packageRoute = hash.match(/^packages-(dstv|gotv)$/i);
+      const packageService = packageRoute ? (packageRoute[1].toLowerCase() === "dstv" ? "DStv" : "GOtv") : "";
+      const paymentReversalRoute = hash.match(/^payment-reversal-(dstv|gotv)$/i);
+      const paymentReversalService = paymentReversalRoute
+        ? (paymentReversalRoute[1].toLowerCase() === "dstv" ? "DStv" : "GOtv")
+        : "";
+      if (paymentReversalRoute) {
+        setSelectedSubscriptionService(paymentReversalService);
+        const paymentReversalState = createAppNavigationState(
+          "payment-complaint",
+          "form",
+          paymentReversalService,
+          "Payment Reversal",
+          "Payment Reversal"
+        );
+        replaceAppNavigationState(paymentReversalState);
+        renderAppNavigationState(paymentReversalState);
+        return;
+      }
 
+      const packageStateMatchesLocation = packageRoute && state?.page === "home" && state.screen === "packages" && state.service === packageService;
+      const paymentReversalStateMatchesLocation = paymentReversalRoute
+        && state?.page === "payment-complaint"
+        && state?.service === paymentReversalService
+        && state?.requestType === "Payment Reversal";
+      const genericPaymentStateMatchesLocation = hash === "payment-complaint"
+        && state?.page === "payment-complaint"
+        && state?.requestType !== "Payment Reversal";
       const stateMatchesLocation = state && typeof state.screen === "string" && (
         (state.page === "welcome" && !hash) ||
-        (state.page !== "welcome" && state.page === hash)
+        (state.page !== "welcome" && state.page === hash && hash !== "payment-complaint") ||
+        genericPaymentStateMatchesLocation ||
+        packageStateMatchesLocation ||
+        paymentReversalStateMatchesLocation
       ) && (state.page !== "subscription-payment" || ["service-selection", "categories", "form"].includes(state.screen));
 
       if (!stateMatchesLocation) {
         if (!hash) {
           state = createAppNavigationState("welcome", "welcome");
+        } else if (packageRoute) {
+          state = createAppNavigationState("home", "packages", packageService);
+        } else if (paymentReversalRoute) {
+          setSelectedSubscriptionService(paymentReversalService);
+          state = createAppNavigationState(
+            "payment-complaint",
+            "form",
+            paymentReversalService,
+            "Payment Reversal",
+            "Payment Reversal"
+          );
         } else if (hash === "subscription-payment") {
           const service = getSelectedSubscriptionService();
           state = createAppNavigationState(hash, service ? "categories" : "service-selection", service);
+        } else if (hash === "payment-complaint") {
+          state = createAppNavigationState(hash, "form");
         } else if (hash === "home") {
           state = createAppNavigationState("home", "home", getSelectedSubscriptionService());
         } else if (hash === "services" || viewIds.includes(hash)) {
@@ -4867,12 +5412,113 @@ const target = href.slice(1);
       renderAppNavigationState(state, state.page === "services" ? "services" : null);
     }
 
+    window.routeFromHash = routeFromHash;
+
     window.addEventListener("popstate", event => routeFromHash(event.state?.[appHistoryStateKey]));
+    window.addEventListener("hashchange", () => {
+      routeFromHash();
+    });
+    window.addEventListener("pageshow", () => {
+      const hash = window.location.hash.slice(1);
+      if (/^payment-reversal-(dstv|gotv)$/i.test(hash)) {
+        routeFromHash();
+      }
+    });
     routeFromHash();
 
-    async function insertRow(table, data) {
-      const { error } = await supabaseClient.from(table).insert([data]);
-      if (error) throw error;
+    const subscriptionFormForPersistence = document.getElementById("subscription-form");
+    const paymentFormForPersistence = document.getElementById("paymentComplaintForm");
+
+    if (subscriptionFormForPersistence) {
+      ["input", "change"].forEach(eventName => {
+        subscriptionFormForPersistence.addEventListener(eventName, () => {
+          saveFormValues(subscriptionFormForPersistence, subscriptionFormStorageKey);
+        });
+      });
+      window.addEventListener("pagehide", () => {
+        saveFormValues(subscriptionFormForPersistence, subscriptionFormStorageKey);
+      });
+    }
+
+    if (paymentFormForPersistence) {
+      ["input", "change"].forEach(eventName => {
+        paymentFormForPersistence.addEventListener(eventName, () => {
+          saveFormValues(paymentFormForPersistence, getPaymentFormStorageKey(paymentFormForPersistence));
+        });
+      });
+      window.addEventListener("pagehide", () => {
+        saveFormValues(paymentFormForPersistence, getPaymentFormStorageKey(paymentFormForPersistence));
+      });
+    }
+
+    async function fingerprintSubmission(data) {
+      const canonical = JSON.stringify(data, Object.keys(data).sort());
+      if (window.crypto?.subtle) {
+        const bytes = new TextEncoder().encode(canonical);
+        const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest), byte =>
+          byte.toString(16).padStart(2, "0")
+        ).join("");
+      }
+
+      let hash = 0;
+      for (let index = 0; index < canonical.length; index += 1) {
+        hash = ((hash << 5) - hash) + canonical.charCodeAt(index);
+        hash |= 0;
+      }
+      return "fallback-" + Math.abs(hash).toString(16);
+    }
+
+    async function createSubmissionId() {
+      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+      const bytes = new Uint32Array(4);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, value => value.toString(16).padStart(8, "0")).join("-");
+      }
+      return "submission-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    }
+
+    async function submitSupportEnquiry(data) {
+      const fingerprintSource = { ...data, verification_code: "" };
+      const fingerprint = await fingerprintSubmission(fingerprintSource);
+      let reuseMap = {};
+      try {
+        reuseMap = JSON.parse(localStorage.getItem("multichoice-support-submission-ids") || "{}");
+      } catch (error) {
+        reuseMap = {};
+      }
+      if (!reuseMap || typeof reuseMap !== "object") reuseMap = {};
+
+      let submissionId = reuseMap[fingerprint];
+      if (!submissionId) {
+        submissionId = await createSubmissionId();
+        reuseMap[fingerprint] = submissionId;
+        try {
+          const entries = Object.entries(reuseMap).slice(-100);
+          localStorage.setItem(
+            "multichoice-support-submission-ids",
+            JSON.stringify(Object.fromEntries(entries))
+          );
+        } catch (error) {
+          // The server remains authoritative if browser storage is unavailable.
+        }
+      }
+
+      data.verification_code = submissionId;
+      const response = await fetch("/api/support-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idempotency_key: submissionId,
+          data
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.success) {
+        throw new Error(payload.error || "We could not submit your support enquiry.");
+      }
+      return payload;
     }
 
     function setStatus(elementId, message, type) {
@@ -4913,76 +5559,13 @@ const target = href.slice(1);
             body: JSON.stringify({ biller: service, account })
           });
           const payload = await response.json();
-          if (!response.ok || !payload.success || !payload.account_name) {
+          if (!response.ok || !payload.success) {
             throw new Error(payload.message || "We could not verify this account. Check the number and try again.");
           }
-          nameField.value = payload.account_name;
-          nameField.readOnly = true;
-         if (form.id === "account-lookup-form") {
-  document.getElementById("account-dashboard").hidden = false;
-
-  document.getElementById("dashboard-account-name").textContent =
-    payload.account_name || "Not available";
-
-  document.getElementById("dashboard-iuc").textContent =
-    payload.account_number || account;
-
-  document.getElementById("dashboard-balance").textContent =
-    payload.amount_due == null
-      ? "Not reported"
-      : Number.isFinite(Number(payload.amount_due))
-        ? new Intl.NumberFormat("en-GH", {
-            style: "currency",
-            currency: "GHS"
-          }).format(Number(payload.amount_due))
-        : "Not available";
-
-  document.getElementById("dashboard-package").textContent =
-    payload.bouquet || "Not reported";
-
-  document.getElementById("dashboard-subscription-status").textContent =
-    "Not provided by ARHMS";
-
-  document.getElementById("dashboard-expiry").textContent =
-    "Not provided by ARHMS";
-
-  const badge = document.getElementById("account-verification-status");
-  badge.textContent = "Account Verified";
-  badge.style.background = "#dcfce7";
-  badge.style.color = "#087b45";
-}
-// Display verified account information on Subscription Support card
-if (form.id === "subscription-form") {
-
-    const accountCard = document.getElementById("subscription-account-card");
-
-    const serviceName = document.getElementById("selected-subscription-service").value;
-
-    document.getElementById("card-service-name").textContent =
-        serviceName || "Decoder Account";
-
-    document.getElementById("card-customer-name").textContent =
-        payload.account_name || "Not available";
-
-    document.getElementById("card-iuc-number").textContent =
-        payload.account_number || account;
-
-    document.getElementById("card-package").textContent =
-        payload.bouquet || "Not reported";
-
-    document.getElementById("card-balance").textContent =
-        payload.amount_due == null
-            ? "Not reported"
-            : Number.isFinite(Number(payload.amount_due))
-            ? new Intl.NumberFormat("en-GH", {
-                style: "currency",
-                currency: "GHS"
-              }).format(Number(payload.amount_due))
-            : "Not available";
-
-    accountCard.hidden = false;
-}          
-          result.textContent = "Account verified. Registered name has been filled in.";
+          if (nameField) nameField.readOnly = false;
+          const accountCard = form.querySelector(".subscription-account-card");
+          if (accountCard) accountCard.hidden = true;
+          result.textContent = "Account existence checked. Customer details are not displayed.";
           result.style.color = "#087b45";
         } catch (error) {
           result.textContent = error.message || "Verification service is temporarily unavailable.";
@@ -4997,44 +5580,71 @@ if (form.id === "subscription-form") {
     document.getElementById("subscription-form").addEventListener("submit", async event => {
       event.preventDefault();
       const form = event.currentTarget;
-      const button = form.querySelector('[type="submit"]');
+      const category = form.elements.namedItem("support_category").value;
+      const option = subscriptionRequestOptions[category] || subscriptionRequestOptions["General Subscription Enquiry"];
+      if (option.lookupOnly) return;
+
+      const button = document.getElementById("subscription-submit");
+      const service = form.elements.namedItem("selected_service").value;
+      const packageName = option.package ? form.elements.namedItem("package").value.trim() : "";
+      const details = form.elements.namedItem("support_details").value.trim();
+      const paymentMethod = option.payment ? form.elements.namedItem("payment_method").value : "";
+      const transactionReference = option.payment ? form.elements.namedItem("transaction_reference").value.trim() : "";
+      const amountPaid = option.payment ? Number(form.elements.namedItem("amount_paid").value || 0) : 0;
+      const currentPackage = option.currentPackage ? form.elements.namedItem("current_package").value.trim() : "";
+      const errorCode = option.decoderError ? form.elements.namedItem("error_code").value.trim() : "";
+      const errorMessage = option.decoderError ? form.elements.namedItem("error_message").value.trim() : "";
+      const troubleshooting = option.decoderError ? form.elements.namedItem("troubleshooting").value.trim() : "";
+      const activationDetails = option.activation ? form.elements.namedItem("activation_details").value.trim() : "";
+      const problemType = option.decoderProblem ? form.elements.namedItem("problem_type").value : "";
+      const complaint = [
+        "Support category: " + category + ".",
+        currentPackage ? "Current package: " + currentPackage + "." : "",
+        packageName ? "Requested/desired package: " + packageName + "." : "",
+        errorCode ? "Decoder error code: " + errorCode + "." : "",
+        errorMessage ? "Displayed error message: " + errorMessage + "." : "",
+        troubleshooting ? "Troubleshooting already tried: " + troubleshooting : "",
+        activationDetails ? "Activation assistance details: " + activationDetails : "",
+        problemType ? "Decoder problem type: " + problemType + "." : "",
+        details,
+        paymentMethod || transactionReference
+          ? "Previous payment details: " + (paymentMethod || "method not provided") + (transactionReference ? "; reference " + transactionReference : "") + (amountPaid > 0 ? "; amount paid GHS " + amountPaid.toFixed(2) : "") + "."
+          : ""
+      ].filter(Boolean).join("\n");
+
       button.disabled = true;
-      button.textContent = "Submitting Request…";
+      button.textContent = "Submitting Enquiry...";
       const data = {
-  full_name: form.elements.namedItem("full_name").value.trim(),
-  phone: form.elements.namedItem("phone").value.trim(),
-  email: null,
-  service: form.elements.namedItem("service").value + " Subscription",
-  complaint: "Subscription package requested: " + form.elements.namedItem("package").value.trim(),
-  iuc_number: form.elements.namedItem("iuc_number").value.trim(),
-  amount_paid: 0,
-  verification_code: "",
-  arhms_reference:
-  form.elements.namedItem("payment_method").value === "ARHMS"
-    ? form.elements.namedItem("transaction_reference").value.trim() || null
-    : null,
-
-payment_method: form.elements.namedItem("payment_method").value,
-
-transaction_reference:
-  form.elements.namedItem("transaction_reference").value.trim() || null,
-  payment_status: "pending",
-  payment_verified_at: null,
-  verified_by: null
-};
+        full_name: form.elements.namedItem("full_name").value.trim(),
+        phone: form.elements.namedItem("phone").value.trim(),
+        email: null,
+        service: service + " Subscription",
+        complaint,
+        iuc_number: option.account ? form.elements.namedItem("iuc_number").value.trim() : "",
+        amount_paid: amountPaid,
+        verification_code: "",
+        arhms_reference: paymentMethod === "ARHMS" ? transactionReference || null : null,
+        payment_method: paymentMethod || null,
+        transaction_reference: transactionReference || null,
+        payment_status: "pending",
+        payment_verified_at: null,
+        verified_by: null
+      };
       try {
-        await insertRow("support_enquiries", data);
-        setStatus("subscription-status", "Your subscription support request was submitted successfully. No payment was processed and your subscription was not renewed.", "success");
+        const result = await submitSupportEnquiry(data);
+        setStatus("subscription-status", "Your " + service + " " + category.toLowerCase() + " was sent to the support team. No payment was processed and no subscription change was made." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : ""), "success");
         form.reset();
-        const name = form.elements.namedItem("full_name");
-        name.readOnly = false;
+        clearFormValues(subscriptionFormStorageKey);
         form.querySelector(".verification-result").textContent = "";
+        document.getElementById("subscription-account-card").hidden = true;
+        setSelectedSubscriptionService(service);
+        configureSubscriptionRequest(category, service);
       } catch (error) {
-        console.error("Subscription request submission error:", error);
+        console.error("Subscription request submission failed");
         setStatus("subscription-status", "We could not submit your request. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
-        button.textContent = "Submit Subscription Request →";
+        button.textContent = "Submit Support Enquiry";
       }
     });
 
@@ -5042,6 +5652,9 @@ transaction_reference:
       event.preventDefault();
       const form = event.currentTarget;
       const button = form.querySelector('[type="submit"]');
+      const requestType = form.elements.namedItem("request_type").value;
+      const service = form.elements.namedItem("service").value;
+      const isReversal = requestType === "Payment Reversal";
       button.disabled = true;
       button.textContent = "Submitting Complaint…";
       const reference = form.elements.namedItem("transaction_reference").value.trim();
@@ -5053,10 +5666,11 @@ const data = {
   full_name: form.elements.namedItem("full_name").value.trim(),
   phone: form.elements.namedItem("phone").value.trim(),
   email: null,
-  service: "Payment Complaint - " + form.elements.namedItem("service").value,
-  complaint: description + (transactionReference
-    ? "\nTransaction reference: " + transactionReference
-    : ""),
+  service: (isReversal ? "Payment Reversal - " : "Payment Complaint - ") + service,
+  complaint: (isReversal ? "Payment Reversal support enquiry: " : "Payment Complaint: ") + description
+    + "\nPayment method: " + paymentMethod
+    + "\nAmount paid (GHS): " + Number(form.elements.namedItem("amount_paid").value || 0).toFixed(2)
+    + (transactionReference ? "\nTransaction reference: " + transactionReference : ""),
   iuc_number: form.elements.namedItem("iuc_number").value.trim(),
   amount_paid: Number(form.elements.namedItem("amount_paid").value),
   verification_code: "",
@@ -5071,15 +5685,19 @@ const data = {
 };
       try {
         // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
-        await insertRow("support_enquiries", data);
-        setStatus("payment-status", "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment.", "success");
+        const result = await submitSupportEnquiry(data);
+        setStatus("payment-status", isReversal
+          ? "Your payment-reversal support enquiry was submitted for review. No payment was processed or reversed." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "")
+          : "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : ""), "success");
+        clearFormValues(getPaymentFormStorageKey(form));
         form.reset();
+        configurePaymentComplaintRequest({ service, requestType: isReversal ? "Payment Reversal" : "" });
       } catch (error) {
-        console.error("Payment complaint submission error:", error);
-        setStatus("payment-status", "We could not submit your complaint. Please check the details and try again.", "error");
+        console.error("Payment complaint submission failed");
+        setStatus("payment-status", "We could not submit your support enquiry. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
-        button.textContent = "Submit Payment Complaint →";
+        configurePaymentComplaintRequest({ service, requestType: isReversal ? "Payment Reversal" : "" });
       }
     });
 
@@ -5100,15 +5718,15 @@ const data = {
         verification_code: ""
       };
       try {
-        await insertRow("support_enquiries", data);
+        const result = await submitSupportEnquiry(data);
         const isPaymentEnquiry = form.elements.namedItem("service").value === "Payment Enquiry";
         const successMessage = isPaymentEnquiry
-          ? "Your payment-support enquiry was submitted successfully. This website did not process a payment."
-          : "Your enquiry has been submitted successfully.";
+          ? "Your payment-support enquiry was submitted successfully. This website did not process a payment." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "")
+          : "Your enquiry has been submitted successfully." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "");
         setStatus("enquiry-status", successMessage, "success");
         form.reset();
       } catch (error) {
-        console.error("Customer enquiry submission error:", error);
+        console.error("Customer enquiry submission failed");
         setStatus("enquiry-status", "We could not submit your enquiry. Please check the details and try again.", "error");
       } finally {
         button.disabled = false;
@@ -5313,45 +5931,16 @@ function renderPackageTable(service, targetId) {
 // Display packages on both homepages
 renderPackageTable("DStv", "dstv-packages-display");
 renderPackageTable("GOtv", "gotv-packages-display");
+routeFromHash();
 
 // OPEN DStv AND GOtv PACKAGES
 window.openHomePackages = function(service) {
-
-  const homeView = document.getElementById("homeView");
-  const homeFooter = document.getElementById("homeFooter");
-
-  const dstvSection = document.getElementById("dstv-packages-home");
-  const gotvSection = document.getElementById("gotv-packages-home");
-
-  if (!homeView || !dstvSection || !gotvSection) return;
-
   if (service !== "DStv" && service !== "GOtv") return;
-
-  // Switch to dedicated package view
-  homeView.classList.add("packages-mode");
-
-  if (homeFooter) {
-    homeFooter.classList.add("packages-mode");
+  setSelectedSubscriptionService(service);
+  const state = createAppNavigationState("home", "packages", service);
+  if (pushAppNavigationState(state, service === "DStv" ? "#packages-dstv" : "#packages-gotv")) {
+    renderAppNavigationState(state, service === "DStv" ? "dstv-packages-home" : "gotv-packages-home");
   }
-
-  // Display only the selected brand
-  dstvSection.hidden = service !== "DStv";
-  gotvSection.hidden = service !== "GOtv";
-
-  const targetId = service === "DStv"
-    ? "dstv-packages-display"
-    : "gotv-packages-display";
-
-  renderPackageTable(service, targetId);
-
-  const target = service === "DStv"
-    ? dstvSection
-    : gotvSection;
-
-  target.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
 };
   </script>
   <script>
@@ -5359,6 +5948,17 @@ document.addEventListener("DOMContentLoaded", function () {
   const subscriptionForm = document.getElementById("subscription-form");
 
   const selectedCategory = document.getElementById("selected-subscription-category");
+  const subscriptionIuc = document.getElementById("sub-iuc");
+  subscriptionIuc?.addEventListener("input", () => {
+    document.getElementById("subscription-account-card").hidden = true;
+    const result = subscriptionIuc.closest(".field")?.querySelector(".verification-result");
+    if (result) result.textContent = "";
+    const customerName = document.getElementById("sub-name");
+    if (customerName?.readOnly) {
+      customerName.readOnly = false;
+      customerName.value = "";
+    }
+  });
 
   // DStv and GOtv subscription navigation, including direct route entry.
  document.querySelectorAll("#subscription-service-selection .decoder-choice").forEach(button => {

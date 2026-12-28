@@ -1,4 +1,13 @@
 module.exports = async (req, res) => {
+  const { isSameOrigin } = require("../lib/arhms-security");
+
+  if (!isSameOrigin(req)) {
+    return res.status(403).json({
+      success: false,
+      message: "Unsupported request origin"
+    });
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({
       success: false,
@@ -43,14 +52,12 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      account_name: result.data.account_name,
-      account_number: result.data.account_number || account,
-      amount_due: result.data.amount_due ?? null,
-      bouquet: result.data.bouquet ?? null
+      account_found: Boolean(result.success),
+      message: "Account existence was checked. Customer details are not displayed."
     });
 
   } catch (error) {
-    console.error("ARHMS verification error:", error);
+    console.error("ARHMS verification failed");
 
     return res.status(500).json({
       success: false,

@@ -1,9 +1,15 @@
 const { isSameOrigin } = require("../lib/arhms-security");
-const { insertSupportEnquiry } = require("../lib/supabase-server");
+const {
+  insertSupportEnquiry,
+  findSupportEnquiryBySubmissionId
+} = require("../lib/supabase-server");
 const {
   validateSupportSubmission,
-  createCustomerReference
+  createCustomerReference,
+  payloadHash
 } = require("../lib/support-submission");
+
+const inFlightSubmissions = new Map();
 
 function sendError(res, status, message) {
   return res.status(status).json({ success: false, error: message });
@@ -44,7 +50,51 @@ async function handler(req, res) {
   }
 
   try {
-    await insertSupportEnquiry(body.data);
+    const hash = payloadHash(body.data);
+    const existingFlight = inFlightSubmissions.get(body.idempotency_key);
+    if (existingFlight) {
+      if (existingFlight.hash !== hash) {
+        return sendError(res, 409, "This submission identifier was already used for different details.");
+      }
+      const flightResult = await existingFlight.promise;
+      if (!flightResult.success) {
+        return sendError(res, 500, "We could not submit your request. Please try again.");
+      }
+      return res.status(200).json({
+        success: true,
+        duplicate: true,
+        customer_reference: createCustomerReference(body.idempotency_key),
+        message: "Your support enquiry was submitted for review."
+      });
+    }
+
+    const existing = await findSupportEnquiryBySubmissionId(body.idempotency_key);
+    if (existing) {
+      if (payloadHash(existing) !== hash) {
+        return sendError(res, 409, "This submission identifier was already used for different details.");
+      }
+      return res.status(200).json({
+        success: true,
+        duplicate: true,
+        customer_reference: createCustomerReference(body.idempotency_key),
+        message: "Your support enquiry was submitted for review."
+      });
+    }
+
+    let resolveFlight;
+    const flightPromise = new Promise(resolve => { resolveFlight = resolve; });
+    inFlightSubmissions.set(body.idempotency_key, { hash, promise: flightPromise });
+
+    try {
+      await insertSupportEnquiry(body.data);
+      resolveFlight({ success: true });
+    } catch (error) {
+      resolveFlight({ success: false });
+      throw error;
+    } finally {
+      inFlightSubmissions.delete(body.idempotency_key);
+    }
+
     return res.status(201).json({
       success: true,
       customer_reference: createCustomerReference(body.idempotency_key),

@@ -4303,8 +4303,8 @@ alt="Premium Subscription Upgrade">
         <div class="form-layout subscription-full-layout">
           <div class="form-main">
             <div class="eyebrow" style="color:#1761b6">Subscription Services</div>
-          <h1 class="form-title">Subscription Support Request</h1>
-<p class="form-intro">This form sends a support request to our team. It does not process a payment or renew your subscription.</p>
+          <h1 class="form-title" id="subscription-support-heading">Customer Support Request</h1>
+          <p class="form-intro" id="subscription-support-intro">Complete the details below so the support team can review your request.</p>
            
 
 </div>
@@ -4426,7 +4426,7 @@ alt="Premium Subscription Upgrade">
               <div class="form-grid">
               <div class="field full">
   <label for="sub-service-display">
-    Decoder Type <span class="required">*</span>
+    Service Provider <span class="required">*</span>
   </label>
 
   <input
@@ -4500,7 +4500,7 @@ alt="Premium Subscription Upgrade">
               </div>
 
               <div class="field full" id="subscription-payment-fields">
-                <p class="subscription-payment-note">Optional: include these details only if you already made a payment and need help tracing it. This form does not take or process payments.</p>
+                <p class="subscription-payment-note">Include the payment details below only when they are relevant to this request.</p>
                 <label for="payment-method">Previous Payment Method</label>
                 <select id="payment-method" name="payment_method">
                   <option value="">Select if relevant</option>
@@ -4518,6 +4518,7 @@ alt="Premium Subscription Upgrade">
               </div>
 
               <div class="field full" id="subscription-error-fields">
+                <p class="subscription-payment-note">Enter the exact error code and message shown on the screen. If you have tried restarting the decoder or checking its connections, include those actions below.</p>
                 <label for="decoder-error-code">Decoder Error Code <span class="required">*</span></label>
                 <input id="decoder-error-code" name="error_code" type="text" minlength="2" placeholder="For example: E16 or E32">
                 <label for="decoder-error-message" style="margin-top:14px">Displayed Error Message <span class="required">*</span></label>
@@ -4527,11 +4528,13 @@ alt="Premium Subscription Upgrade">
               </div>
 
               <div class="field full" id="subscription-activation-fields">
+                <p class="subscription-payment-note">Activation requests are reviewed by the support team. This form does not activate a decoder or subscription immediately.</p>
                 <label for="activation-request-details">Activation Assistance Details <span class="required">*</span></label>
                 <textarea id="activation-request-details" name="activation_details" minlength="8" rows="5" placeholder="Describe the decoder model and activation problem."></textarea>
               </div>
 
               <div class="field full" id="subscription-decoder-assistance-fields">
+                <p class="subscription-payment-note">Choose the closest issue type, then describe the installation, signal, cable or connection problem in the support details.</p>
                 <label for="decoder-problem-type">Decoder Problem Type <span class="required">*</span></label>
                 <select id="decoder-problem-type" name="problem_type">
                   <option value="">Select the closest problem type</option>
@@ -4551,7 +4554,11 @@ alt="Premium Subscription Upgrade">
               <div class="status-message" id="subscription-status" role="status" hidden></div>
             </form>
           </div>
-          <aside class="form-aside"><h3>Need help with your subscription?</h3><p>Enter your decoder details carefully. Account lookup is used to help confirm the account before you submit your request.</p><div class="aside-checks"><span><b>✓</b> DStv and GOtv account lookup</span><span><b>✓</b> Clear subscription request details</span><span><b>✓</b> Support follow-up information</span></div></aside>
+          <aside class="form-aside">
+            <h3 id="subscription-guide-title">Subscription Support</h3>
+            <p id="subscription-guide-text">Provide clear details so the support team can review your request.</p>
+            <div class="aside-checks" id="subscription-guide-checks"></div>
+          </aside>
         </div>
       </div>
 
@@ -4565,6 +4572,7 @@ alt="Premium Subscription Upgrade">
             <div class="eyebrow" style="color:#1761b6">Payment Assistance</div>
             <h1 id="payment-form-title" class="form-title">Payment Complaints</h1>
             <p id="payment-form-intro" class="form-intro">Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.</p>
+            <p id="payment-reversal-guidance" class="subscription-lookup-note" role="note" hidden>Include the amount paid, payment method and transaction reference shown on your receipt. Do not send a PIN, password or one-time password.</p>
             <form id="paymentComplaintForm">
               <input type="hidden" id="payment-request-type" name="request_type" value="">
               <div class="form-grid">
@@ -4881,57 +4889,92 @@ alt="Premium Subscription Upgrade">
       "Check My Subscription": {
         title: "Check My Subscription",
         intro: "Look up the account details ARHMS returns for your decoder. Subscription status and expiry dates are not available from this lookup.",
-        account: true, accountRequired: true, lookupOnly: true
+        account: true, accountRequired: true, lookupOnly: true, lookupNote: true,
+        guideTitle: "Account details",
+        guideText: "Use the decoder number to confirm the registered account information available through ARHMS.",
+        guideChecks: ["Registered customer name", "Available account package", "Current amount due"]
       },
       "Subscription Renewal Assistance": {
         title: "Renewal Assistance",
         intro: "Send a request for renewal help. This enquiry does not charge your account or renew your subscription.",
-        account: true, accountRequired: true, contact: true, package: true, payment: true, details: true
+        account: true, accountRequired: true, contact: true, package: true, details: true,
+        guideTitle: "Renewal assistance",
+        guideText: "Tell the support team which package you want renewed and how to contact you.",
+        guideChecks: ["Requested package", "Contact information", "Renewal request details"]
       },
       "Subscription Expiry Enquiry": {
         title: "Subscription Expiry Enquiry",
-        intro: "Ask the support team to confirm your expiry date. ARHMS account lookup does not return expiry dates.",
-        account: true, accountRequired: true, contact: true, details: true
+        intro: "Ask the support team to review the expiry date shown on your account or last renewal.",
+        account: true, accountRequired: true, contact: true, details: true,
+        guideTitle: "Expiry enquiry",
+        guideText: "Include the expiry date or renewal period you are checking.",
+        guideChecks: ["Decoder or IUC number", "Renewal period", "Expiry date enquiry"]
       },
       "Verify My Account": {
         title: "Verify My Account",
         intro: "Use the existing ARHMS lookup to confirm the registered name and any package or amount details returned.",
-        account: true, accountRequired: true, lookupOnly: true
+        account: true, accountRequired: true, lookupOnly: true, lookupNote: true,
+        guideTitle: "Account verification",
+        guideText: "Confirm the registered name and available account details before continuing.",
+        guideChecks: ["Customer name", "Smartcard or IUC number", "Available package details"]
       },
       "Subscription Disconnected": {
         title: "Subscription Disconnected",
         intro: "Tell us which decoder is disconnected and how we can reach you. The support team will review your enquiry.",
-        account: true, accountRequired: true, contact: true, details: true
+        account: true, accountRequired: true, contact: true, details: true,
+        guideTitle: "Disconnected subscription",
+        guideText: "Describe when the interruption began and any relevant account information.",
+        guideChecks: ["Service interruption details", "Decoder information", "Support contact"]
       },
       "General Subscription Enquiry": {
         title: "General Subscription Enquiry",
         intro: "Send a question about your subscription. Your decoder number is optional for general questions.",
-        account: true, accountRequired: false, contact: true, details: true
+        account: true, accountRequired: false, contact: true, details: true,
+        guideTitle: "General subscription help",
+        guideText: "Ask a clear question and include only the account details needed for the response.",
+        guideChecks: ["Your question", "Optional decoder number", "Contact information"]
       },
       "Upgrade / Downgrade": {
         title: "Upgrade / Downgrade Request",
         intro: "Tell us which package you currently have and which package you would like. This enquiry does not change your subscription.",
-        account: true, accountRequired: true, contact: true, package: true, currentPackage: true, details: true
+        account: true, accountRequired: true, contact: true, package: true, currentPackage: true, details: true,
+        guideTitle: "Change package",
+        guideText: "Enter both the current package and the package you would prefer.",
+        guideChecks: ["Current package", "Requested package", "Account information"]
       },
       "Subscription Not Activated": {
         title: "Subscription Not Activated",
         intro: "Describe the subscription that has not activated. The support team will review your details; this form does not activate a subscription.",
-        account: true, accountRequired: true, contact: true, payment: true, paymentRequired: true, details: true
+        account: true, accountRequired: true, contact: true, details: true,
+        activationDisclaimer: true,
+        guideTitle: "Activation review",
+        guideText: "Provide the subscription and decoder details needed to investigate why activation has not completed.",
+        guideChecks: ["Activation timeline", "Decoder account", "Subscription details"]
       },
       "Fix Error": {
         title: "Decoder Error Assistance",
-        intro: "Enter the decoder error code or message and describe when it occurs. Account lookup can confirm the account details available from ARHMS.",
-        account: true, accountRequired: true, contact: true, decoderError: true, details: true
+        intro: "Enter the exact error code or message shown on the decoder and describe when it occurs.",
+        account: true, accountRequired: true, contact: true, decoderError: true, details: true,
+        guideTitle: "Decoder error details",
+        guideText: "Accurate error information helps the support team identify the likely cause.",
+        guideChecks: ["Error code", "Displayed message", "Checks already tried"]
       },
       "Activate Decoder": {
         title: "Decoder Activation Assistance",
         intro: "Request help activating your decoder. The support team will review your enquiry; no activation is performed by this form.",
-        account: true, accountRequired: true, contact: true, activation: true, details: true
+        account: true, accountRequired: true, contact: true, activation: true, details: true,
+        activationDisclaimer: true,
+        guideTitle: "Decoder activation",
+        guideText: "Describe the decoder model and the activation issue so the team can review the request.",
+        guideChecks: ["Decoder model", "Activation problem", "Account details"]
       },
       "Decoder Assistance": {
         title: "Decoder Assistance",
-        intro: "Describe your setup, connection, or decoder issue. Your decoder number is optional for general assistance.",
-        account: true, accountRequired: false, contact: true, decoderProblem: true, details: true
+        intro: "Describe your installation, signal, cable or connection issue. Your decoder number is optional.",
+        account: true, accountRequired: false, contact: true, decoderProblem: true, details: true,
+        guideTitle: "Installation and connection",
+        guideText: "Explain what is connected to the decoder and the type of signal or installation problem.",
+        guideChecks: ["Installation or connection", "Signal status", "Cable or hardware details"]
       }
     };
 
@@ -4953,7 +4996,7 @@ alt="Premium Subscription Upgrade">
       setGroup("subscription-contact-fields", !!option.contact, option.contact ? ["full_name", "phone"] : []);
       setGroup("subscription-package-field", !!option.package, option.package ? ["package"] : []);
       setGroup("subscription-current-package-field", !!option.currentPackage, option.currentPackage ? ["current_package"] : []);
-      setGroup("subscription-payment-fields", !!option.payment, option.paymentRequired ? ["payment_method", "amount_paid", "transaction_reference"] : []);
+      setGroup("subscription-payment-fields", false);
       setGroup("subscription-error-fields", !!option.decoderError, option.decoderError ? ["error_code", "error_message", "troubleshooting"] : []);
       setGroup("subscription-activation-fields", !!option.activation, option.activation ? ["activation_details"] : []);
       setGroup("subscription-decoder-assistance-fields", !!option.decoderProblem, option.decoderProblem ? ["problem_type"] : []);
@@ -4968,13 +5011,34 @@ alt="Premium Subscription Upgrade">
       const intro = document.getElementById("subscription-request-intro");
       if (intro) intro.textContent = option.intro;
       const lookupNote = document.getElementById("subscription-lookup-note");
-      if (lookupNote) lookupNote.hidden = !option.account;
+      if (lookupNote) lookupNote.hidden = !option.lookupNote;
       const submit = document.getElementById("subscription-submit");
       if (submit) submit.hidden = !!option.lookupOnly;
       const securityNote = form.querySelector(".form-notice");
       if (securityNote) securityNote.hidden = !!option.lookupOnly;
       const iucRequired = document.getElementById("sub-iuc-required");
       if (iucRequired) iucRequired.hidden = !option.accountRequired;
+      const guideTitle = document.getElementById("subscription-guide-title");
+      if (guideTitle) guideTitle.textContent = option.guideTitle || option.title;
+      const guideText = document.getElementById("subscription-guide-text");
+      if (guideText) guideText.textContent = option.guideText || "Provide clear details so the support team can review your request.";
+      const guideChecks = document.getElementById("subscription-guide-checks");
+      if (guideChecks) {
+        guideChecks.replaceChildren();
+        (option.guideChecks || ["Clear request details", "Verified contact information", "Relevant account information"]).forEach(text => {
+          const item = document.createElement("span");
+          const mark = document.createElement("b");
+          mark.textContent = "✓";
+          item.append(mark, document.createTextNode(text));
+          guideChecks.append(item);
+        });
+      }
+      const activationDisclaimer = form.querySelector("#subscription-activation-fields .subscription-payment-note");
+      if (activationDisclaimer) activationDisclaimer.hidden = !option.activationDisclaimer;
+      const errorDisclaimer = form.querySelector("#subscription-error-fields .subscription-payment-note");
+      if (errorDisclaimer) errorDisclaimer.hidden = !option.decoderError;
+      const decoderDisclaimer = form.querySelector("#subscription-decoder-assistance-fields .subscription-payment-note");
+      if (decoderDisclaimer) decoderDisclaimer.hidden = !option.decoderProblem;
       return option;
     }
 
@@ -5003,6 +5067,8 @@ alt="Premium Subscription Upgrade">
       if (intro) intro.textContent = isReversal
         ? "Send a payment-reversal support enquiry for review. This form does not reverse payments or process transactions."
         : "Tell us about a payment issue so the support team can review it. This form submits an enquiry only; it does not make or reverse payments.";
+      const reversalGuidance = document.getElementById("payment-reversal-guidance");
+      if (reversalGuidance) reversalGuidance.hidden = !isReversal;
       if (submit) submit.textContent = isReversal ? "Submit Payment Reversal Enquiry →" : "Submit Payment Complaint →";
     }
 
@@ -5413,39 +5479,46 @@ document.addEventListener("keydown", event => {
       return "submission-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
     }
 
-    async function insertRow(table, data) {
-      const liveSupabaseClient = window.supabase?.createClient
-        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-        : null;
-      if (!liveSupabaseClient) {
-        throw new Error("The secure submission service is temporarily unavailable.");
-      }
-
+    async function submitSupportEnquiry(data) {
       const fingerprintSource = { ...data, verification_code: "" };
       const fingerprint = await fingerprintSubmission(fingerprintSource);
-      let submitted;
+      let reuseMap = {};
       try {
-        submitted = JSON.parse(localStorage.getItem("multichoice-submitted-support-fingerprints") || "[]");
+        reuseMap = JSON.parse(localStorage.getItem("multichoice-support-submission-ids") || "{}");
       } catch (error) {
-        submitted = [];
+        reuseMap = {};
       }
-      if (!Array.isArray(submitted)) submitted = [];
-      const cutoff = Date.now() - (24 * 60 * 60 * 1000);
-      submitted = submitted.filter(entry =>
-        entry && entry.fingerprint && entry.submittedAt >= cutoff
-      );
+      if (!reuseMap || typeof reuseMap !== "object") reuseMap = {};
 
-      if (submitted.some(entry => entry.fingerprint === fingerprint)) {
-        throw new Error("This identical support enquiry appears to have already been submitted.");
+      let submissionId = reuseMap[fingerprint];
+      if (!submissionId) {
+        submissionId = await createSubmissionId();
+        reuseMap[fingerprint] = submissionId;
+        try {
+          const entries = Object.entries(reuseMap).slice(-100);
+          localStorage.setItem(
+            "multichoice-support-submission-ids",
+            JSON.stringify(Object.fromEntries(entries))
+          );
+        } catch (error) {
+          // The server remains authoritative if browser storage is unavailable.
+        }
       }
-      const { error } = await liveSupabaseClient.from(table).insert([data]);
-      if (error) throw error;
-      submitted.push({ fingerprint, submittedAt: Date.now() });
-      try {
-        localStorage.setItem("multichoice-submitted-support-fingerprints", JSON.stringify(submitted.slice(-100)));
-      } catch (error) {
-        // Browser duplicate protection remains active for this page session.
+
+      data.verification_code = submissionId;
+      const response = await fetch("/api/support-enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idempotency_key: submissionId,
+          data
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.success) {
+        throw new Error(payload.error || "We could not submit your support enquiry.");
       }
+      return payload;
     }
 
     function setStatus(elementId, message, type) {
@@ -5557,11 +5630,9 @@ document.addEventListener("keydown", event => {
         payment_verified_at: null,
         verified_by: null
       };
-      const submissionId = await createSubmissionId();
-      data.verification_code = submissionId;
       try {
-        await insertRow("support_enquiries", data);
-        setStatus("subscription-status", "Your " + service + " " + category.toLowerCase() + " was sent to the support team. No payment was processed and no subscription change was made.", "success");
+        const result = await submitSupportEnquiry(data);
+        setStatus("subscription-status", "Your " + service + " " + category.toLowerCase() + " was sent to the support team. No payment was processed and no subscription change was made." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : ""), "success");
         form.reset();
         clearFormValues(subscriptionFormStorageKey);
         form.querySelector(".verification-result").textContent = "";
@@ -5612,14 +5683,12 @@ const data = {
   payment_verified_at: null,
   verified_by: null
 };
-      const submissionId = await createSubmissionId();
-      data.verification_code = submissionId;
       try {
         // Store complaint requests in the existing support_enquiries table, whose columns are already in use by this portal.
-        await insertRow("support_enquiries", data);
+        const result = await submitSupportEnquiry(data);
         setStatus("payment-status", isReversal
-          ? "Your payment-reversal support enquiry was submitted for review. No payment was processed or reversed."
-          : "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment.", "success");
+          ? "Your payment-reversal support enquiry was submitted for review. No payment was processed or reversed." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "")
+          : "Your payment-support enquiry was submitted for review. This website did not process or reverse a payment." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : ""), "success");
         clearFormValues(getPaymentFormStorageKey(form));
         form.reset();
         configurePaymentComplaintRequest({ service, requestType: isReversal ? "Payment Reversal" : "" });
@@ -5648,14 +5717,12 @@ const data = {
         amount_paid: 0,
         verification_code: ""
       };
-      const submissionId = await createSubmissionId();
-      data.verification_code = submissionId;
       try {
-        await insertRow("support_enquiries", data);
+        const result = await submitSupportEnquiry(data);
         const isPaymentEnquiry = form.elements.namedItem("service").value === "Payment Enquiry";
         const successMessage = isPaymentEnquiry
-          ? "Your payment-support enquiry was submitted successfully. This website did not process a payment."
-          : "Your enquiry has been submitted successfully.";
+          ? "Your payment-support enquiry was submitted successfully. This website did not process a payment." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "")
+          : "Your enquiry has been submitted successfully." + (result.customer_reference ? " Customer reference: " + result.customer_reference + "." : "");
         setStatus("enquiry-status", successMessage, "success");
         form.reset();
       } catch (error) {
